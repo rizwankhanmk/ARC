@@ -1,4 +1,4 @@
-# ARC
+# Bot the Builder
 
 An idea generator for architects at the very start of a project. Group project for MGMT6114, Creative Idea Generation with AI.
 
@@ -6,19 +6,19 @@ An idea generator for architects at the very start of a project. Group project f
 
 ## What it does
 
-ARC walks an architect through five steps:
+The architect makes the first move. Bot pushes it further, argues back, and draws the one you choose. There are four screens:
 
-1. **Ask.** Nine quick questions about the site, the building and the direction.
-2. **Ideas.** Two starting versions, "By the brief" and "Bolder", or your own. Four moves develop the one you pick: change the goal, drop a rule, combine the two, borrow from elsewhere. Every version is kept.
-3. **Check.** Is it new? Would it suit the firm? Does it fit the site? What is fact and what is a guess?
-4. **Better.** One weak spot and one fix. You decide whether to use it.
-5. **Build.** An editable brief (Builder, Users, Idea, Limits, Deliver), then a concept board: site plan, bubble diagram, and a view by day, at night and in rain.
+1. **Welcome.** Sign in, or try as a guest.
+2. **Your work.** Ideas still growing on the left, saved ideas on the right, by name and by who made them.
+3. **Studio.** A working board. The brief sits on the left. You write your own first move, then Bot adds one idea closer to the brief and one bolder. Four sparks develop any note: flip a limit, borrow from far away, argue against it, combine two. Two sliders steer Bot. Every note stays on the board, joined to the one it grew from.
+4. **Sketch.** A drawing of the chosen idea by day, at night and in rain, with a novelty score, whether your firm could build it, what is fact and what is a guess, and one weak spot with a fix.
 
 ## Where it stands
 
-- This is version **ARC1**: the front end only.
-- **Everything runs on sample data.** No real AI is connected and nothing is sent anywhere.
-- One sample case works: a primary school. The firms are made up.
+- This is the **front end only**. It replaced the earlier version, ARC1, which is still in this repo's history.
+- **Everything runs on sample data.** No real AI is connected. Bot's lines are prepared ones for one sample case, a primary school, and the drawing is a simple sample.
+- **Sign-in is not connected.** Both buttons on the welcome page let you straight in.
+- **Saving is per browser.** An idea you save shows only on your own device for now.
 - It is built for a Mac-sized screen. It works on a phone, but that is second-best.
 
 ## How to run it
@@ -27,12 +27,12 @@ Open `index.html` in any browser. There is nothing to install. The whole app is 
 
 ## How to change something
 
-1. Edit `index.html`. The sample content (questions, ideas, moves, fixes) sits at the top of the `<script>` section, under "Sample data".
-2. Open the file in a browser and click through all five steps to check it still works.
+1. Edit `index.html`. The sample content (brief, ideas, sparks, fixes) sits at the top of the `<script>` section.
+2. Open the file in a browser and click through all four screens to check it still works.
 3. Commit with a short message saying what you changed and why.
 
 Please keep to the rules the design follows: one main button per screen, plain words, and never show technique names (such as SCAMPER or TRIZ) to the user.
 
 ## What comes next
 
-Connecting a real AI behind each step. That is not started yet.
+Real sign-in with Google, ideas saved to a shared database, live AI answers in the studio, and a real generated image on the sketch screen.
