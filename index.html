@@ -100,7 +100,7 @@ main.enter-b>:first-child{animation:inB .28s cubic-bezier(.2,.7,.2,1) both}
 [data-look=sketch] .chip{border:2px solid var(--ink)}
 .empty{padding:32px 16px;text-align:center;border:1px dashed var(--muted);border-radius:12px}
 /* studio */
-.studio{display:grid;grid-template-columns:272px minmax(0,1fr) 304px;gap:16px;height:calc(100vh - 144px);min-height:560px}
+.studio{display:grid;grid-template-columns:300px minmax(0,1fr) 304px;gap:16px;height:calc(100vh - 144px);min-height:560px}
 .col{padding:16px;overflow:auto}
 .col h2{margin-bottom:4px}
 .col>.small{margin-bottom:16px}
@@ -114,20 +114,48 @@ main.enter-b>:first-child{animation:inB .28s cubic-bezier(.2,.7,.2,1) both}
 .wires path.dm{fill:var(--wire)}
 .k-own{--kc:var(--n-own)}.k-brief{--kc:var(--n-brief)}.k-bold{--kc:var(--n-bold)}.k-flip{--kc:var(--n-flip)}.k-borrow{--kc:var(--n-borrow)}
 .k-argue{--kc:var(--n-argue)}.k-combine{--kc:var(--n-combine)}.k-fix{--kc:var(--n-fix)}
-.note{position:absolute;width:248px;height:236px;padding:16px;border:var(--bw) solid var(--line);border-radius:14px;text-align:left;background:var(--panel);color:var(--ink);
-  box-shadow:0 1px 2px rgba(28,28,30,.04),0 8px 24px rgba(28,28,30,.06);cursor:pointer;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;gap:8px;transition:transform .2s,box-shadow .2s}
+.note{position:absolute;width:248px;height:260px;border:var(--bw) solid var(--line);border-radius:14px;background:var(--panel);color:var(--ink);
+  box-shadow:0 1px 2px rgba(28,28,30,.04),0 8px 24px rgba(28,28,30,.06);overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
+.pk{flex:1;min-height:0;width:100%;padding:16px 16px 0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;display:flex;flex-direction:column;align-items:flex-start;gap:8px;overflow:hidden}
+.pk p{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.op{align-self:flex-end;min-height:44px;padding:0 16px;border:0;background:none;color:var(--muted);font:600 15px var(--font);cursor:pointer;border-radius:8px}
+.op:hover{color:var(--ink);background:var(--soft)}
+.pk:focus-visible,.op:focus-visible{outline-offset:-3px}
+dialog{max-width:560px;width:calc(100% - 32px);padding:32px;color:var(--ink);box-shadow:var(--float)}
+dialog::backdrop{background:rgba(28,28,30,.35)}
+dialog .tag{display:inline-block;background:var(--kc);color:#1C1C1E;padding:6px 8px;border-radius:6px}
+dialog h2{margin:16px 0 8px}
+dialog p{line-height:1.5;margin-bottom:24px}
+.bh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.bh .btn{min-height:44px}
+.brief h3{font-size:15px;font-weight:700;margin:12px 0 4px;padding-top:12px;border-top:1px solid var(--line)}
+.row{display:block;padding:6px 8px;margin:0 -8px;border-radius:8px;cursor:text}
+.row:hover,.row:focus-within{background:var(--soft)}
+.row span{display:block;font-size:15px;color:var(--muted)}
+.row textarea,.row select{display:block;width:100%;border:0;background:transparent;padding:0;font-size:17px;line-height:1.35;font-weight:600;resize:none;overflow:hidden;min-height:24px}
+.row select{min-height:32px;cursor:pointer}
+.studio.nb{grid-template-columns:minmax(0,1fr) 304px}
+.mid2{display:flex;flex-direction:column;min-width:0;min-height:0;gap:8px}
+.mid2 .table{flex:1;min-height:0}
+.guide{display:flex;align-items:center;gap:8px;min-height:44px}
+.guide .btn{min-height:44px;border-color:var(--line);background:var(--panel)}
+.guide ol{list-style:none;display:flex;gap:4px;margin:0;padding:0;font-size:15px;flex-wrap:wrap}
+.guide li{display:flex;align-items:center;gap:8px;padding:0 12px;min-height:36px;border-radius:10px;color:var(--muted);border:1px solid transparent;white-space:nowrap}
+.guide i{width:22px;height:22px;border-radius:50%;border:1px solid currentColor;display:grid;place-items:center;font:600 12px/1 var(--mono)}
+.guide li.cur{background:var(--panel);border-color:var(--line);color:var(--ink);font-weight:700}
+.guide li.cur i{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
 .note:hover{transform:translateY(-2px)}
 .note .tag{background:var(--kc);color:#1C1C1E;padding:6px 8px;border-radius:6px}
 .note b{font-size:17px;line-height:1.2}
 .note p{font-size:15px;line-height:1.35}
-.note[aria-pressed=true]{outline:2px solid var(--wire);outline-offset:3px}
+.note.on{outline:2px solid var(--wire);outline-offset:3px}
 .note .tick{position:absolute;right:10px;top:10px;width:24px;height:24px;border-radius:50%;background:var(--wire);color:#fff;display:none;place-items:center;font-weight:700;font-size:15px}
-.note[aria-pressed=true] .tick{display:grid}
+.note.on .tick{display:grid}
 [data-look=sketch] .note{background:var(--kc);color:#111;border:2px solid #111;border-radius:2px;box-shadow:4px 4px 0 #111}
 [data-look=sketch] .note .tag{background:transparent;padding:0}
 [data-look=sketch] .note:nth-of-type(odd){transform:rotate(-1deg)}
 [data-look=sketch] .note:nth-of-type(even){transform:rotate(.8deg)}
-[data-look=sketch] .note[aria-pressed=true]{outline:3px solid #111}
+[data-look=sketch] .note.on{outline:3px solid #111}
 [data-look=sketch] .note .tick{background:#111}
 .first{position:absolute;left:50%;top:48px;transform:translateX(-50%);width:444px;max-width:calc(100% - 32px);padding:24px;background:var(--panel);border:var(--bw) solid var(--line);border-radius:16px;box-shadow:var(--float)}
 .glow{position:absolute;left:50%;top:0;width:min(780px,100%);height:420px;transform:translateX(-50%);z-index:-1;pointer-events:none;
@@ -185,7 +213,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--wire);margin:0}
   main{margin:0 8px 8px;padding:8px;border-radius:16px}
   .work,.sketch{grid-template-columns:1fr}
   .hello{padding:24px 8px}
-  .studio{grid-template-columns:1fr;height:auto}
+  .studio,.studio.nb{grid-template-columns:1fr;height:auto}
   .table{height:70vh}
   .link{display:none}
   .pic{position:static}
@@ -202,7 +230,8 @@ input[type=range]{width:100%;height:44px;accent-color:var(--wire);margin:0}
 <div id="app"></div>
 <script>
 const esc=t=>String(t==null?"":t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const NW=248,NH=236;
+const NW=248,NH=260;
+const BGROUPS=[["The site",["sur","plot","face"]],["The building",["type","size","parts","style"]],["The rules",["rules"]]];
 const FIRMS=[
  {n:"Northlight Studio",d:"Small studio. Homes and shops.",fit:"Not on their own",why:"They have not built a school before."},
  {n:"Harbour & Finch",d:"Large practice. Public buildings.",fit:"Yes",why:"Schools are their everyday work."},
@@ -243,7 +272,7 @@ const defBrief=()=>Object.fromEntries(BRIEF.map(b=>[b[0],b[2]]));
 const blank=(name,by)=>({id:"p"+Date.now()+Math.floor(Math.random()*1e4),name,by,at:Date.now(),saved:false,brief:defBrief(),firm:0,notes:[],sel:[],pick:null,cond:"day",fixed:null,bold:50,focus:50,c:{flip:0,borrow:0,argue:0}});
 function seed(){const mk=(name,by,kind,t,x,days,firm)=>Object.assign(blank(name,by),{id:"s-"+by,at:Date.now()-days*864e5,saved:true,sample:true,firm,pick:1,notes:[{id:1,kind,lbl:LBL[kind],t,x,par:[]}]});
  return [mk("Hillside school","Jin","bold",BASE.bold.t,BASE.bold.x,1,1),mk("Courtyard primary","Minh","brief",BASE.brief.t,BASE.brief.x,2,2),mk("Market-roof school","Sean","borrow",BORROW[0].t,BORROW[0].fn,4,0)]}
-let S=(()=>{try{const j=JSON.parse(localStorage.getItem("bot1"));if(j&&j.v===1){j.busy=0;j.toast="";j.dir=0;j.look="studio";if(!j.user)j.scr=0;return j}}catch(e){}return{v:1,user:null,look:"studio",scr:0,cur:null,from:1,projects:seed()}})();
+let S=(()=>{try{const j=JSON.parse(localStorage.getItem("bot1"));if(j&&j.v===1){j.busy=0;j.read=null;j.toast="";j.dir=0;j.look="studio";j.scr=0;j.cur=null;return j}}catch(e){}return{v:1,user:null,look:"studio",scr:0,cur:null,from:1,projects:seed()}})();
 const keep=()=>{try{localStorage.setItem("bot1",JSON.stringify(S))}catch(e){}};
 const P=()=>S.projects.find(p=>p.id===S.cur);
 const N=(p,id)=>p.notes.find(n=>n.id===id);
@@ -335,21 +364,24 @@ const SCR=[
  <ul class="list">${saved.map(p=>{const n=N(p,p.pick);return `<li><button class="item" data-act="see" data-id="${p.id}"><span class="chip k-${n.kind}"></span><span><b>${esc(p.name)}</b><span class="small">${esc(p.by)} · ${when(p.at)}${p.sample?" · sample":""}</span></span><span class="go">Open ›</span></button></li>`}).join("")}</ul></section></div></main>`},
 ()=>{const p=P(),L=lay(p),sel=p.sel,one=sel.length===1,two=sel.length===2,busy=S.busy;
  const wires=p.notes.map(n=>n.par.map(i=>{const a=L.pos[i],b=L.pos[n.id];if(!a||!b)return"";const x1=a.x+NW,y1=a.y+NH/2,x2=b.x-6,y2=b.y+NH/2,m=(x2-x1)/2;const dm=(x,y)=>`<path class="dm" d="M${x-6} ${y}l6-6 6 6-6 6z"/>`;return `<path class="w" d="M${x1+8} ${y1}C${x1+m} ${y1} ${x2-m} ${y2} ${x2-6} ${y2}"/>`+dm(x1+8,y1)+dm(x2-6,y2)}).join("")).join("");
- const notes=p.notes.map(n=>`<button class="note k-${n.kind}" data-act="pick" data-id="${n.id}" aria-pressed="${sel.includes(n.id)}" style="left:${L.pos[n.id].x}px;top:${L.pos[n.id].y}px"><span class="tick" aria-hidden="true">✓</span><span class="tag">${esc(n.lbl)}</span><b>${esc(n.t)}</b><p>${esc(n.x)}</p></button>`).join("");
+ const notes=p.notes.map(n=>`<div class="note k-${n.kind}${sel.includes(n.id)?" on":""}" data-id="${n.id}" style="left:${L.pos[n.id].x}px;top:${L.pos[n.id].y}px"><button class="pk" data-act="pick" data-id="${n.id}" aria-pressed="${sel.includes(n.id)}"><span class="tick" aria-hidden="true">✓</span><span class="tag">${esc(n.lbl)}</span><b>${esc(n.t)}</b><p>${esc(n.x)}</p></button><button class="op" data-act="read" data-id="${n.id}" aria-label="Open the note ${esc(n.t)} in full">Open ›</button></div>`).join("");
+ const st=!p.notes.length?0:!sel.length?1:p.notes.length<=3||!one?2:3;
+ const guide=`<div class="guide">${S.nb?`<button class="btn" data-act="nb">Show brief</button>`:""}<ol aria-label="What to do next">${["Write your move","Pick a note","Play a spark","Draw it"].map((t,i)=>`<li class="${i===st?"cur":""}"${i===st?' aria-current="step"':""}><i>${i<st?"✓":i+1}</i>${t}</li>`).join("")}</ol></div>`;
  const first=`<div class="first"><p class="tag">Your first move</p><h2 style="margin-top:8px">What would you do with this site?</h2>
   <textarea id="mv" aria-label="Your first move" placeholder="Write your own idea first. One or two lines is enough.">${esc(S.draft||"")}</textarea>
   <div class="row"><button class="btn main" data-act="place">Put it on the table</button><button class="btn" data-act="sample">Use a sample move</button></div>
   <p class="small" style="margin-top:16px">Bot waits for you. It only adds ideas after yours is down.</p></div>`;
  const sp=(k,ic,bg,n,s,ok)=>`<button class="spark" data-act="spark" data-k="${k}" ${ok&&!busy?"":"disabled"}><i style="background:var(--n-${bg})" aria-hidden="true">${ic}</i><span><b>${n}</b><small>${s}</small></span></button>`;
  const hint=busy?"Bot is thinking…":!p.notes.length?"Write your first move to begin.":one?`“${esc(N(p,sel[0]).t)}” is picked.`:two?"Two notes picked. Combine them, or pick just one to draw.":"Pick a note to work on.";
- return `<main><div class="studio">
- <aside class="col panel" aria-label="The brief"><h2>The brief</h2><p class="small">What you have to work with. Change anything.</p>
-  <label class="card"><span class="tag">Name of this idea</span><input data-f="name" value="${esc(p.name)}"></label>
-  ${BRIEF.map(b=>`<label class="card"><span class="tag">${b[1]}</span><input data-b="${b[0]}" value="${esc(p.brief[b[0]])}"></label>`).join("")}
-  <label class="card"><span class="tag">Your firm</span><select data-f="firm">${FIRMS.map((f,i)=>`<option value="${i}" ${i==p.firm?"selected":""}>${esc(f.n)}</option>`).join("")}</select></label></aside>
+ return `<main><div class="studio${S.nb?" nb":""}">
+ ${S.nb?"":`<aside class="col panel brief" aria-label="The brief"><div class="bh"><h2>The brief</h2><button class="btn quiet" data-act="nb">Hide</button></div>
+  <label class="row"><span>Name of this idea</span><textarea rows="1" data-f="name">${esc(p.name)}</textarea></label>
+  ${BGROUPS.map(g=>`<h3>${g[0]}</h3>${g[1].map(k=>`<label class="row"><span>${BRIEF.find(b=>b[0]===k)[1]}</span><textarea rows="1" data-b="${k}">${esc(p.brief[k])}</textarea></label>`).join("")}`).join("")}
+  <h3>The firm</h3><label class="row"><span>Your firm</span><select data-f="firm">${FIRMS.map((f,i)=>`<option value="${i}" ${i==p.firm?"selected":""}>${esc(f.n)}</option>`).join("")}</select></label></aside>`}
+ <div class="mid2">${guide}
  <section class="table" aria-label="The table" id="tb"><div class="plane" style="width:${p.notes.length?Math.max(L.W,520)+"px":"100%"};height:${Math.max(L.H,420)}px">
   <svg class="wires" width="${Math.max(L.W,520)}" height="${Math.max(L.H,420)}" aria-hidden="true"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--ink)"/></marker></defs>${wires}</svg>
-  ${p.notes.length?notes:LINK+first}</div></section>
+  ${p.notes.length?notes:LINK+first}</div></section></div>
  <aside class="col panel" aria-label="Sparks"><h2>Sparks</h2><p class="small">${p.notes.length?"Pick a note, then play a spark on it.":"These wake up once your first move is down."}</p>
   <div class="banner">Sample build: Bot's lines are prepared ones.</div>
   ${sp("flip","⇄","flip","Flip a limit","Make a rule the feature.",one)}${sp("borrow","↗","borrow","Borrow from far away","Hawker centre, reef, port.",one)}
@@ -374,10 +406,12 @@ const SCR=[
 ];
 function render(keepScroll){const tb=document.getElementById("tb"),sx=tb&&keepScroll?[tb.scrollLeft,tb.scrollTop]:null;
  document.documentElement.dataset.look=S.look;
- document.getElementById("app").innerHTML=topBar()+SCR[S.scr]()+(S.toast?`<div class="toast panel" role="status">${esc(S.toast)}</div>`:"");
+ document.getElementById("app").innerHTML=topBar()+SCR[S.scr]()+(S.toast?`<div class="toast panel" role="status">${esc(S.toast)}</div>`:"")+(S.read&&P()&&N(P(),S.read)?(n=>`<dialog id="rd" class="panel k-${n.kind}" aria-labelledby="rdt"><span class="tag">${esc(n.lbl)}</span><h2 id="rdt">${esc(n.t)}</h2><p>${esc(n.x)}</p><button class="btn main" data-act="unread">Close</button></dialog>`)(N(P(),S.read)):"");
+ const rd=document.getElementById("rd");rd&&rd.showModal();fit();
  const t2=document.getElementById("tb");if(t2&&sx){t2.scrollLeft=sx[0];t2.scrollTop=sx[1]}
  if(S.dir){const m=document.querySelector("main");m&&m.classList.add(S.dir>0?"enter-f":"enter-b");S.dir=0}keep()}
-function go(n){S.dir=n>S.scr?1:-1;S.scr=n;render();window.scrollTo(0,0)}
+const fit=el=>(el?[el]:[...document.querySelectorAll(".row textarea")]).forEach(t=>{t.style.height="auto";t.style.height=t.scrollHeight+"px"});
+function go(n){S.read=null;S.dir=n>S.scr?1:-1;S.scr=n;render();window.scrollTo(0,0)}
 function toast(m){S.toast=m;render(true);setTimeout(()=>{S.toast="";render(true)},2200)}
 function think(fn){S.busy=1;render(true);setTimeout(()=>{S.busy=0;const n=fn();render(true);if(n){const e=document.querySelector(`.note[data-id="${n.id}"]`);e&&e.scrollIntoView({block:"nearest",inline:"nearest",behavior:"smooth"})}},650)}
 const LINK=`<div class="glow" aria-hidden="true"></div><div class="link" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 22C55 22 45 50 100 50M0 80C55 80 45 50 100 50" vector-effect="non-scaling-stroke"/></svg><i style="left:6px;top:22%"></i><i style="left:6px;top:80%"></i><i style="left:100%;top:50%"></i></div>`;
@@ -390,6 +424,7 @@ const SPARK={
 const ACT={
  in(){S.user={name:"You"};go(1)},guest(){S.user={name:"Guest"};go(1)},
  out(){S.user=null;S.cur=null;go(0)},
+ read(e){S.read=+e.dataset.id;render(true)},unread(){S.read=null;render(true)},nb(){S.nb=!S.nb;render(true)},
  look(){toast("Sketchbook look is coming soon")},
  home(){go(0)},work(){S.cur=null;go(1)},
  nav(e){const n=+e.dataset.n;if(n===1)S.cur=null;go(n)},
@@ -409,7 +444,8 @@ const ACT={
  save(){const p=P();p.saved=true;p.at=Date.now();p.by=S.user.name;S.cur=null;S.dir=-1;S.scr=1;window.scrollTo(0,0);toast("Saved to your work")}};
 document.addEventListener("click",e=>{const b=e.target.closest("[data-act]");if(b&&!b.disabled&&ACT[b.dataset.act])ACT[b.dataset.act](b)});
 document.addEventListener("input",e=>{const t=e.target,p=P();if(t.id==="mv"){S.draft=t.value;return}if(!p)return;
- if(t.dataset.b)p.brief[t.dataset.b]=t.value;else if(t.dataset.f==="name")p.name=t.value||"Untitled";else if(t.dataset.f)p[t.dataset.f]=+t.value;keep()});
+ if(t.dataset.b)p.brief[t.dataset.b]=t.value;else if(t.dataset.f==="name")p.name=t.value.replace(/\n/g," ")||"Untitled";else if(t.dataset.f)p[t.dataset.f]=+t.value;if(t.matches(".row textarea"))fit(t);keep()});
+document.addEventListener("cancel",()=>{S.read=null;render(true)},true);
 render();
 </script>
 </body>
