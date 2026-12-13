@@ -189,6 +189,11 @@ dialog p{line-height:1.5;margin-bottom:24px}
 .sg{border-radius:14px;padding:8px 8px 0;margin:0 -8px 4px;border:2px solid transparent}
 .sg.now{border-color:var(--wire)}
 .sg h4{font:600 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:2px 4px 8px}
+.think{position:fixed;top:24px;left:50%;transform:translateX(-50%);z-index:40;display:flex;align-items:center;gap:10px;min-height:48px;padding:0 20px;border-radius:999px;background:var(--accent);color:var(--on-accent);box-shadow:var(--float);font-size:16px;white-space:nowrap}
+.think i{width:14px;height:14px;border-radius:50%;border:2.5px solid currentColor;border-right-color:transparent;animation:spin .8s linear infinite}
+.think span{font:600 15px/1 var(--mono);min-width:3ch;text-align:right;opacity:.85}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.think i{animation:none;border-right-color:currentColor}}
 .who2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}
 .who2>div{border:var(--bw) solid var(--line);border-radius:10px;padding:12px 14px;min-width:0}
 .who2 h4{display:flex;align-items:center;gap:6px;font-size:15px;font-weight:700;margin:0 0 6px}
@@ -405,7 +410,7 @@ const defBrief=()=>Object.fromEntries(BRIEF.map(b=>[b[0],b[2]]));
 const blank=(name,by)=>({id:"p"+Date.now()+Math.floor(Math.random()*1e4),name,by,at:Date.now(),saved:false,brief:defBrief(),firm:0,notes:[],sel:[],pick:null,cond:"day",fixed:null,bold:50,focus:50,c:{flip:0,borrow:0,argue:0}});
 function seed(){const mk=(name,by,kind,t,x,days,firm)=>Object.assign(blank(name,by),{id:"s-"+by,at:Date.now()-days*864e5,saved:true,sample:true,firm,pick:1,notes:[{id:1,kind,lbl:LBL[kind],t,x,par:[]}]});
  return [mk("Hillside school","Jin","bold",BASE.bold.t,BASE.bold.x,1,1),mk("Courtyard primary","Minh","brief",BASE.brief.t,BASE.brief.x,2,2),mk("Market-roof school","Sean","borrow",BORROW[0].t,BORROW[0].fn,4,0)]}
-let S=(()=>{try{const j=JSON.parse(localStorage.getItem("bot1"));if(j&&j.v===1){j.busy=0;(j.projects||[]).forEach(q=>Object.values(q.img||{}).forEach(o=>{o.busy=0}));j.live=null;j.why="";j.read=null;j.toast="";j.dir=0;j.look="studio";j.scr=0;j.cur=null;return j}}catch(e){}return{v:1,user:null,look:"studio",scr:0,cur:null,from:1,projects:seed()}})();
+let S=(()=>{try{const j=JSON.parse(localStorage.getItem("bot1"));if(j&&j.v===1){j.busy=0;(j.projects||[]).forEach(q=>Object.values(q.img||{}).forEach(o=>{o.busy=0}));j.live=null;j.why="";j.read=null;j.toast="";j.dir=0;j.look="studio";j.scr=0;j.cur=null;j.projects=(j.projects||[]).filter(q=>!q.sample);return j}}catch(e){}return{v:1,user:null,look:"studio",scr:0,cur:null,from:1,projects:[]}})();
 const keep=()=>{try{localStorage.setItem("bot1",JSON.stringify(S))}catch(e){}};
 const P=()=>S.projects.find(p=>p.id===S.cur);
 const N=(p,id)=>p.notes.find(n=>n.id===id);
@@ -527,7 +532,7 @@ const SCR=[
  return `<main><div class="work"><section class="panel"><header><div><h2>Still growing</h2><p class="small">Ideas you have not finished yet.</p></div><button class="btn main" data-act="new">${I(IC.plus)}New idea</button></header>
  ${mine.length?`<ul class="list">${mine.map(p=>card(p,"open",1)).join("")}</ul>`:`<p class="empty small">Nothing here yet. Press <b>New idea</b> to start one.</p>`}</section>
  <section class="panel"><header><div><h2>Saved</h2><p class="small">Finished ideas, by name and by who made them.</p></div></header>
- <ul class="list">${saved.map(p=>card(p,"see",!p.sample&&p.by===S.user.name)).join("")}</ul></section></div></main>`},
+ ${saved.length?`<ul class="list">${saved.map(p=>card(p,"see",!p.sample&&p.by===S.user.name)).join("")}</ul>`:`<p class="empty small">Nothing saved yet. Finish an idea and save it, and it shows here with its picture.</p>`}</section></div></main>`},
 ()=>{const p=P(),L=lay(p),sel=p.sel,one=sel.length===1,two=sel.length===2,busy=S.busy;
  const wires=p.notes.map(n=>n.par.map(i=>{const a=L.pos[i],b=L.pos[n.id];if(!a||!b)return"";const x1=a.x+NW,y1=a.y+NH/2,x2=b.x-6,y2=b.y+NH/2,m=(x2-x1)/2;const dm=(x,y)=>`<path class="dm" d="M${x-6} ${y}l6-6 6 6-6 6z"/>`;return `<path class="w" d="M${x1+8} ${y1}C${x1+m} ${y1} ${x2-m} ${y2} ${x2-6} ${y2}"/>`+dm(x1+8,y1)+dm(x2-6,y2)}).join("")).join("");
  const notes=p.notes.map(n=>`<div class="note k-${n.kind}${sel.includes(n.id)?" on":""}" data-id="${n.id}" style="left:${L.pos[n.id].x}px;top:${L.pos[n.id].y}px"><button class="pk" data-act="pick" data-id="${n.id}" aria-pressed="${sel.includes(n.id)}"><span class="tick" aria-hidden="true">✓</span><span class="tag">${esc(n.lbl)}</span>${n.im?`<img class="nim" src="${n.im}" alt="Sketch">`:""}<b>${esc(n.t)}</b><p>${esc(n.x)}</p></button><button class="op" data-act="read" data-id="${n.id}" aria-label="Open the note ${esc(n.t)} in full" title="Open in full">${I(IC.expand,18)}</button></div>`).join("");
@@ -591,9 +596,12 @@ const SCR=[
   <section class="panel"><h3>${I(IC.warn,18)}One weak spot</h3><p class="weak">${esc(V.w)}</p><p class="fixrow">${I(IC.wrench,18)}<span><b>${p.fixed?"Fix added: ":""}${esc(V.ft)}.</b> ${esc(V.fx)}</span></p>${p.fixed||ro?"":`<button class="btn" data-act="fix" style="margin-top:12px">${I(IC.wrench)}Use this fix</button>`}</section>
  </div></div></main>`}
 ];
+function thinkBar(){const p=P(),im=S.scr===3&&p&&p.img&&p.img[p.pick],b=S.busy?[S.t0,"Bot is thinking"]:im&&im.busy?[im.t0,"Bot is drawing"]:null;
+ return b?`<div class="think" role="status"><i aria-hidden="true"></i><b>${b[1]}…</b><span id="bt" data-t="${b[0]||Date.now()}">${Math.max(0,Math.round((Date.now()-(b[0]||Date.now()))/1000))}s</span></div>`:""}
+setInterval(()=>{const e=document.getElementById("bt");if(e)e.textContent=Math.max(0,Math.round((Date.now()-(+e.dataset.t))/1000))+"s"},250);
 function render(keepScroll){const tb=document.getElementById("tb"),sx=tb&&keepScroll?[tb.scrollLeft,tb.scrollTop]:null;
  document.documentElement.dataset.look=S.look;
- document.getElementById("app").innerHTML=topBar()+SCR[S.scr]()+(S.toast?`<div class="toast panel" role="status">${esc(S.toast)}</div>`:"")+(S.read&&P()&&N(P(),S.read)?(n=>`<dialog id="rd" class="panel k-${n.kind}" aria-labelledby="rdt"><span class="tag">${esc(n.lbl)}</span><h2 id="rdt">${esc(n.t)}</h2>${n.im?`<img class="dim" src="${n.im}" alt="The sketch for this note">`:""}<p>${esc(n.x)}</p><button class="btn main" data-act="unread">Close</button></dialog>`)(N(P(),S.read)):"");
+ document.getElementById("app").innerHTML=topBar()+SCR[S.scr]()+thinkBar()+(S.toast?`<div class="toast panel" role="status">${esc(S.toast)}</div>`:"")+(S.read&&P()&&N(P(),S.read)?(n=>`<dialog id="rd" class="panel k-${n.kind}" aria-labelledby="rdt"><span class="tag">${esc(n.lbl)}</span><h2 id="rdt">${esc(n.t)}</h2>${n.im?`<img class="dim" src="${n.im}" alt="The sketch for this note">`:""}<p>${esc(n.x)}</p><button class="btn main" data-act="unread">Close</button></dialog>`)(N(P(),S.read)):"");
  const rd=document.getElementById("rd");rd&&rd.showModal();fit();
  const t2=document.getElementById("tb");if(t2&&sx){t2.scrollLeft=sx[0];t2.scrollTop=sx[1]}
  if(S.dir){const m=document.querySelector("main");m&&m.classList.add(S.dir>0?"enter-f":"enter-b");S.dir=0}keep()}
@@ -613,14 +621,14 @@ async function ask(action,body,ms){try{const at=await sess(),c=new AbortControll
 const ctx=p=>({brief:Object.fromEntries(BRIEF.map(b=>[b[1],p.brief[b[0]]])),bold:p.bold,focus:p.focus,seen:p.notes.map(n=>n.t)});
 const okCheck=d=>d&&typeof d.score==="number"&&str(d.why)&&str(d.fit)&&str(d.fitWhy)&&strs(d.routes,1)&&strs(d.facts,1)&&strs(d.guesses,1)&&str(d.weak)&&str(d.fixT)&&typeof d.fixX==="string";
 async function gen(p,id){p.img=p.img||{};const sc=p.scene[id],old=p.img[id];if(old&&old.scene===sc&&(old.day||old.busy))return;
- const o=p.img[id]={scene:sc,busy:1},upd=()=>{if(P()===p&&S.scr===3&&p.pick===id)render(true);else keep()},base=Object.assign(ctx(p),{scene:sc});
+ const o=p.img[id]={scene:sc,busy:1,t0:Date.now()},upd=()=>{if(P()===p&&S.scr===3&&p.pick===id)render(true);else keep()},base=Object.assign(ctx(p),{scene:sc});
  const d=await ask("image",Object.assign({cond:"day"},base),170000);
  if(!d||!str(d.url)){o.busy=0;o.err=1;upd();return}
  o.day=d.url;upd();
  await Promise.all(["night","rain"].map(async c=>{const e=await ask("image",Object.assign({cond:c,base:d.path},base),170000);if(e&&str(e.url))o[c]=e.url;upd()}));
  o.busy=0;upd()}
 function toast(m){S.toast=m;render(true);setTimeout(()=>{S.toast="";render(true)},2200)}
-function think(fn){S.busy=1;render(true);const t0=Date.now();Promise.resolve().then(fn).catch(()=>null).then(async n=>{const d=650-(Date.now()-t0);if(d>0)await new Promise(r=>setTimeout(r,d));
+function think(fn){S.busy=1;S.t0=Date.now();render(true);const t0=Date.now();Promise.resolve().then(fn).catch(()=>null).then(async n=>{const d=650-(Date.now()-t0);if(d>0)await new Promise(r=>setTimeout(r,d));
  S.busy=0;render(true);if(n&&n.id){const e=document.querySelector(`.note[data-id="${n.id}"]`);e&&e.scrollIntoView({block:"nearest",inline:"nearest",behavior:"smooth"})}})}
 const LINK=`<div class="glow" aria-hidden="true"></div><div class="link" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 22C55 22 45 50 100 50M0 80C55 80 45 50 100 50" vector-effect="non-scaling-stroke"/></svg><i style="left:6px;top:22%"></i><i style="left:6px;top:80%"></i><i style="left:100%;top:50%"></i></div>`;
 const short=t=>t.replace(/^The /,"").replace(/ school$/,"");
@@ -652,7 +660,7 @@ const ACT={
  spark(e){const p=P(),k=e.dataset.k,a=N(p,p.sel[0]),b=N(p,p.sel[1]);think(async()=>{const d=await ask(k,Object.assign(ctx(p),{note:{t:a.t,x:a.x},other:b?{t:b.t,x:b.x}:null}));
    const n=d&&str(d.t)&&str(d.x)?addNote(p,k,d.t,d.x,k==="combine"?[a.id,b.id]:[a.id]):k==="combine"?SPARK.combine(p,a,b):SPARK[k](p,a);p.sel=[n.id];return n})},
  async draw(){const p=P(),n=N(p,p.sel[0]),f=FIRMS[p.firm];p.chk=p.chk||{};
-  if(!p.chk[n.id]){S.busy=1;render(true);const d=await ask("check",Object.assign(ctx(p),{note:{t:n.t,x:n.x},firm:f.n+". "+f.d}));if(okCheck(d))p.chk[n.id]=d;S.busy=0}
+  if(!p.chk[n.id]){S.busy=1;S.t0=Date.now();render(true);const d=await ask("check",Object.assign(ctx(p),{note:{t:n.t,x:n.x},firm:f.n+". "+f.d}));if(okCheck(d))p.chk[n.id]=d;S.busy=0}
   p.scene=p.scene||{};p.drawn=p.drawn||{};if(!p.scene[n.id]){const k=p.chk[n.id];p.scene[n.id]=k&&str(k.scene)?k.scene:`${n.x} The plot is ${String(p.brief.plot).toLowerCase()}, with ${String(p.brief.sur).toLowerCase()} around it. ${p.brief.size}, ${String(p.brief.style).toLowerCase()} in style.`}
   if(P()!==p)return;p.pick=n.id;p.fixed=null;p.cond="day";S.from=2;go(3)},
  cond(e){P().cond=e.dataset.c;render(true)},
