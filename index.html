@@ -189,6 +189,13 @@ dialog p{line-height:1.5;margin-bottom:24px}
 .sg{border-radius:14px;padding:8px 8px 0;margin:0 -8px 4px;border:2px solid transparent}
 .sg.now{border-color:var(--wire)}
 .sg h4{font:600 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:2px 4px 8px}
+.who2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}
+.who2>div{border:var(--bw) solid var(--line);border-radius:10px;padding:12px 14px;min-width:0}
+.who2 h4{display:flex;align-items:center;gap:6px;font-size:15px;font-weight:700;margin:0 0 6px}
+.who2 p{margin:0 0 4px}
+.who2 img{display:block;width:100%;max-height:90px;object-fit:cover;border-radius:8px;border:var(--bw) solid var(--line);margin-bottom:8px}
+a.btn{text-decoration:none;color:inherit}
+@media (max-width:1100px){.who2{grid-template-columns:1fr}}
 .jr{list-style:none;margin:10px 0 0;padding:0!important}
 .jr li{display:grid;grid-template-columns:14px 1fr;gap:12px;align-items:start;position:relative;padding-bottom:12px}
 .jr li:last-child{padding-bottom:0}
@@ -416,6 +423,7 @@ function newness(p,n){const L=lay(p);return Math.min(95,NEW[n.kind]+(L.d[n.id]||
 const I=(d,z)=>`<svg class="ic" width="${z||20}" height="${z||20}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 const IC={back:'<path d="M15 5l-7 7 7 7"/>',bin:'<path d="M4 7h16M10 7V4h4v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/>',tick:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',cross:'<path d="M6 6l12 12M18 6L6 18"/>',half:'<path d="M5 12h14"/>',
  image:'<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.5"/><path d="M21 16l-5-5-8 8"/>',
+ down:'<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>',
  exit:'<path d="M10 4H5v16h5M14 8l4 4-4 4M18 12H9"/>',palette:'<path d="M12 3a9 9 0 100 18c1.5 0 2-1 2-2s-.5-1.5-.5-2.5S14.500 15 16 15h2a3 3 0 003-3c0-5-4-9-9-9z"/><circle cx="8" cy="10.500" r="1"/><circle cx="12" cy="7.500" r="1"/><circle cx="16" cy="10.500" r="1"/>',
  person:'<circle cx="12" cy="8" r="4"/><path d="M4 20c1.500-4 5-5.500 8-5.500s6.500 1.500 8 5.500"/>',plus:'<path d="M12 5v14M5 12h14"/>',pencil:'<path d="M4 20l1-4L16 5l3 3L8 19l-4 1zM14 7l3 3"/>',bookmark:'<path d="M6 4h12v16l-6-4-6 4z"/>',
  expand:'<path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/>',collapse:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M16 10l-2 2 2 2"/>',
@@ -559,6 +567,9 @@ const SCR=[
  const pic=src?`<img class="shot" src="${esc(src)}" alt="Bot's picture of ${esc(n.t)}, ${p.cond==="day"?"by day":p.cond==="night"?"at night":"in rain"}">`:waiting?`<div class="wait" role="status"><p><i aria-hidden="true"></i><b>Bot is drawing the ${p.cond} view…</b></p><p class="small">This can take a minute. Night and rain are made from the day picture, so they come after it.</p></div>`:view(SHAPE[n.kind],p.cond);
  const cap=src?"Drawn by the image AI from this description.":waiting?"":(im&&im.day?"Bot could not make this view, so this is a sample drawing.":im&&im.err?"Bot could not draw this time, so this is a sample drawing.":"Sample drawing. The real picture is made when Bot is live.");
  const trail=[];for(let x=n,g=0;x&&g<12;x=N(p,x.par[0]),g++)trail.unshift(x);
+ const own=p.notes.find(x=>x.kind==="own"),botN=p.notes.filter(x=>x.kind!=="own"&&x.kind!=="fix"),sparks=botN.filter(x=>!["brief","bold"].includes(x.kind)).length;
+ const who=`<div class="who2"><div><h4>${I(IC.person,16)}You</h4>${own&&own.im?`<img src="${own.im}" alt="Your sketch">`:""}<p>${own?`“${esc(own.x)}”`:"This is a sample idea."}</p><p class="small">${own?`Your own first move${own.im?", with your sketch":""}. You chose ${sparks} spark${sparks===1?"":"s"} and picked this idea.${p.fixed?" You accepted one fix.":""}`:""}</p></div>
+ <div><h4>${I(IC.bolt,16)}Bot</h4><p>Added ${botN.length} note${botN.length===1?"":"s"} to your move.</p><p class="small">${[...new Set(botN.map(x=>x.lbl.replace(/^Bot · /,"")))].join(", ")||"Nothing yet"}. Bot never went first.</p></div></div>`;
  const R=2*Math.PI*30,fitIc=/^yes/i.test(V.fit)?IC.tick:/^part/i.test(V.fit)?IC.half:IC.cross;
  return `<main><div class="sketch"><figure class="pic panel"><div class="bar"><div><p class="tag">${esc(p.name)} · ${esc(n.lbl)}</p><h2 style="margin-top:8px">${esc(n.t)}</h2></div>
   ${drawn?`<div class="seg" role="group" aria-label="Light and weather">${[["day","sun","Day"],["night","moon","Night"],["rain","rain","Rain"]].map(c=>`<button data-act="cond" data-c="${c[0]}" aria-pressed="${p.cond===c[0]}">${I(IC[c[1]],18)}${c[2]}</button>`).join("")}</div>`:""}</div>
@@ -567,13 +578,13 @@ const SCR=[
    <textarea id="sc" aria-label="What Bot will draw">${esc(scene)}</textarea>
    <p class="small"><b>Always the same:</b> a view from the street at eye level, drawn once by day, then the same view at night and in rain. No words or faces in the picture.</p></div>`}
   <div class="act"><p class="small">${p.saved?`Saved by ${esc(p.by)} · ${when(p.at)}`:drawn?"Happy with it? Save it to your work.":"Check what Bot will draw, then draw it."}</p>
-  ${p.saved?`<button class="btn main" data-act="back">Back to your work</button>`:drawn?`<button class="btn" data-act="replan">${I(IC.pencil)}Change</button><button class="btn main" data-act="save">${I(IC.bookmark)}Save this idea</button>`:`<button class="btn main" data-act="make">${I(IC.pencil)}Draw it</button>`}</div></figure>
+  ${p.saved?`<button class="btn main" data-act="back">Back to your work</button>`:drawn?`${src?`<a class="btn" href="${esc(src)}?download=bot-the-builder-${p.cond}" title="Download this picture" aria-label="Download this picture">${I(IC.down)}</a>`:""}<button class="btn" data-act="replan">${I(IC.pencil)}Change</button><button class="btn main" data-act="save">${I(IC.bookmark)}Save this idea</button>`:`<button class="btn main" data-act="make">${I(IC.pencil)}Draw it</button>`}</div></figure>
  <div class="side">
   <div class="duo"><section class="panel"><h3>Novelty</h3><div class="dialrow"><div class="dial" role="img" aria-label="${sc2} out of 100"><svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="30" class="tr"/><circle cx="40" cy="40" r="30" class="vl" stroke-dasharray="${(R*sc2/100).toFixed(1)} ${R.toFixed(1)}" transform="rotate(-90 40 40)"/></svg><b>${sc2}</b></div><p><b>${word}</b><br><span class="small">out of 100</span></p></div>
    <details class="more"><summary>Why this score</summary><p class="small">Bot's guess, not a measurement. ${esc(V.why)}</p></details></section>
   <section class="panel"><h3>${I(IC.building,18)}Can ${esc(f.n)} build it?</h3><p class="fit"><span class="fi">${I(fitIc,16)}</span><b>${esc(V.fit)}</b></p><p class="small">${esc(V.fw)}</p>
    <details class="more"><summary>Next steps</summary><ol>${V.rt.slice(0,3).map(r=>`<li>${esc(r)}</li>`).join("")}</ol></details></section></div>
-  <section class="panel"><h3>${I(IC.far,18)}Creative journey</h3><ol class="jr">${trail.map((x,i)=>`<li><span class="jd" style="background:var(--n-${x.kind})" aria-hidden="true"></span><span><small>${esc(x.lbl)}</small><b>${esc(x.t)}</b></span></li>`).join("")}</ol></section>
+  <section class="panel"><h3>${I(IC.far,18)}Creative journey</h3><ol class="jr">${trail.map((x,i)=>`<li><span class="jd" style="background:var(--n-${x.kind})" aria-hidden="true"></span><span><small>${esc(x.lbl)}</small><b>${esc(x.t)}</b></span></li>`).join("")}</ol><h3 style="margin-top:16px">Who did what</h3>${who}</section>
   <section class="panel"><h3>What do we know for sure?</h3><p class="small">Bot marks what is true today and what still needs checking.</p>
    <div class="know"><div class="kw known"><h4>${I(IC.tick,16)}We know this</h4><ul>${V.f.slice(0,3).map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
    <div class="kw check"><h4><span class="q" aria-hidden="true">?</span>Check this first</h4><ul>${V.g.slice(0,3).map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div></div></section>
