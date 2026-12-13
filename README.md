@@ -10,8 +10,8 @@ The architect makes the first move. Bot pushes it further, argues back, and draw
 
 1. **Welcome.** Sign in, or try as a guest.
 2. **Your work.** Ideas still growing on the left, saved ideas on the right, by name and by who made them.
-3. **Studio.** A working board. The brief sits on the left. You write your own first move, then Bot adds one idea closer to the brief and one bolder. Four sparks develop any note: flip a limit, borrow from far away, argue against it, combine two. Two sliders steer Bot. Every note stays on the board, joined to the one it grew from.
-4. **Sketch.** A drawing of the chosen idea by day, at night and in rain, with a novelty score, whether your firm could build it, what is fact and what is a guess, and one weak spot with a fix.
+3. **Studio.** A working board with six stages across the top: Discover, Explore, Challenge, Develop, Evaluate, Confirm. The brief sits on the left. You write your own first move, or add a sketch that Bot reads, then Bot adds one idea closer to the brief and one bolder. Four sparks develop any note: flip a limit, borrow from far away, argue against it, combine two. Two sliders steer Bot. Every note stays on the board, joined to the one it grew from.
+4. **Sketch.** A drawing of the chosen idea by day, at night and in rain, with the creative journey from your first move, a novelty score, whether your firm could build it, what is fact and what is a guess, and one weak spot with a fix.
 
 ## Where it stands
 
