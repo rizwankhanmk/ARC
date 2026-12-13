@@ -193,6 +193,10 @@ input[type=range]{width:100%;height:44px;accent-color:var(--wire);margin:0}
 .seg button[aria-pressed=true]::before{content:"● ";font-size:10px;vertical-align:2px}
 .pic svg{width:100%;height:auto;display:block;border-radius:10px;border:var(--bw) solid var(--line)}
 .pic figcaption{margin-top:8px}
+.shot{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;display:block;border-radius:10px;border:var(--bw) solid var(--line);background:var(--soft)}
+.wait{aspect-ratio:3/2;display:grid;place-content:center;justify-items:center;text-align:center;gap:8px;padding:32px;border:1px dashed var(--muted);border-radius:10px;background:var(--sheet)}
+.wait i{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--wire);margin-right:8px;animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.25;transform:scale(.7)}}
 .plan{padding:32px;border:1px dashed var(--muted);border-radius:12px;background:var(--sheet)}
 .plan h3{font:var(--hw) 24px/1.2 var(--head);letter-spacing:-.02em;margin:8px 0}
 .plan textarea{display:block;width:100%;min-height:168px;margin:16px 0;padding:16px;border:var(--bw) solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);font-size:17px;line-height:1.5;resize:vertical}
@@ -276,7 +280,7 @@ const defBrief=()=>Object.fromEntries(BRIEF.map(b=>[b[0],b[2]]));
 const blank=(name,by)=>({id:"p"+Date.now()+Math.floor(Math.random()*1e4),name,by,at:Date.now(),saved:false,brief:defBrief(),firm:0,notes:[],sel:[],pick:null,cond:"day",fixed:null,bold:50,focus:50,c:{flip:0,borrow:0,argue:0}});
 function seed(){const mk=(name,by,kind,t,x,days,firm)=>Object.assign(blank(name,by),{id:"s-"+by,at:Date.now()-days*864e5,saved:true,sample:true,firm,pick:1,notes:[{id:1,kind,lbl:LBL[kind],t,x,par:[]}]});
  return [mk("Hillside school","Jin","bold",BASE.bold.t,BASE.bold.x,1,1),mk("Courtyard primary","Minh","brief",BASE.brief.t,BASE.brief.x,2,2),mk("Market-roof school","Sean","borrow",BORROW[0].t,BORROW[0].fn,4,0)]}
-let S=(()=>{try{const j=JSON.parse(localStorage.getItem("bot1"));if(j&&j.v===1){j.busy=0;j.live=null;j.why="";j.read=null;j.toast="";j.dir=0;j.look="studio";j.scr=0;j.cur=null;return j}}catch(e){}return{v:1,user:null,look:"studio",scr:0,cur:null,from:1,projects:seed()}})();
+let S=(()=>{try{const j=JSON.parse(localStorage.getItem("bot1"));if(j&&j.v===1){j.busy=0;(j.projects||[]).forEach(q=>Object.values(q.img||{}).forEach(o=>{o.busy=0}));j.live=null;j.why="";j.read=null;j.toast="";j.dir=0;j.look="studio";j.scr=0;j.cur=null;return j}}catch(e){}return{v:1,user:null,look:"studio",scr:0,cur:null,from:1,projects:seed()}})();
 const keep=()=>{try{localStorage.setItem("bot1",JSON.stringify(S))}catch(e){}};
 const P=()=>S.projects.find(p=>p.id===S.cur);
 const N=(p,id)=>p.notes.find(n=>n.id===id);
@@ -397,9 +401,12 @@ const SCR=[
 ()=>{const p=P(),n=N(p,p.pick),rk=rootKind(p,n),sc=newness(p,n),f=FIRMS[p.firm],cl=CLAIMS[rk],fx=FIXES[rk],ro=p.saved&&p.by!==S.user.name;
  const k=p.chk&&p.chk[n.id],sc2=k?Math.max(0,Math.min(100,Math.round(k.score))):sc,scene=(p.scene&&p.scene[n.id])||n.x,drawn=p.saved||(p.drawn&&p.drawn[n.id]),word=sc2>=75?"Very new":sc2>=55?"Fresh":"Familiar";
  const V=k?{why:k.why,fit:k.fit.replace(/\.$/,""),fw:k.fitWhy,rt:k.routes,f:k.facts,g:k.guesses,w:k.weak,ft:k.fixT.replace(/\.$/,""),fx:k.fixX}:{why:`Sample check. A plain AI's first answer was “${PLAIN}” This idea sits further from that.`,fit:f.fit,fw:f.why,rt:ROUTES[rk],f:cl.f,g:cl.g,w:fx.w,ft:fx.t,fx:fx.x};
+ const im=p.img&&p.img[n.id],src=im&&im[p.cond],waiting=im&&im.busy&&!src;
+ const pic=src?`<img class="shot" src="${esc(src)}" alt="Bot's picture of ${esc(n.t)}, ${p.cond==="day"?"by day":p.cond==="night"?"at night":"in rain"}">`:waiting?`<div class="wait" role="status"><p><i aria-hidden="true"></i><b>Bot is drawing the ${p.cond} view…</b></p><p class="small">This can take a minute. Night and rain are made from the day picture, so they come after it.</p></div>`:view(SHAPE[n.kind],p.cond);
+ const cap=src?"Drawn by the image AI from this description.":waiting?"":(im&&im.day?"Bot could not make this view, so this is a sample drawing.":im&&im.err?"Bot could not draw this time, so this is a sample drawing.":"Sample drawing. The real picture is made when Bot is live.");
  return `<main><div class="sketch"><figure class="pic panel"><div class="bar"><div><p class="tag">${esc(p.name)} · ${esc(n.lbl)}</p><h2 style="margin-top:8px">${esc(n.t)}</h2></div>
   ${drawn?`<div class="seg" role="group" aria-label="Light and weather">${["day","night","rain"].map(c=>`<button data-act="cond" data-c="${c}" aria-pressed="${p.cond===c}">${c[0].toUpperCase()+c.slice(1)}</button>`).join("")}</div>`:""}</div>
-  ${drawn?`${view(SHAPE[n.kind],p.cond)}<figcaption class="small">${esc(scene)}<br>Sample drawing. The real picture comes once the image AI is connected.${p.saved?"":` <button class="lnk" data-act="replan">Change what Bot draws</button>`}</figcaption>`
+  ${drawn?`${pic}<figcaption class="small">${esc(scene)}<br>${cap}${p.saved?"":` <button class="lnk" data-act="replan">Change what Bot draws</button>`}</figcaption>`
   :`<div class="plan"><p class="tag">Before Bot draws</p><h3>What Bot will draw</h3><p class="small">Read it and correct anything that is wrong. Bot draws exactly this.</p>
    <textarea id="sc" aria-label="What Bot will draw">${esc(scene)}</textarea>
    <p class="small"><b>Always the same:</b> a view from the street at eye level, drawn once by day, then the same view at night and in rain. No words or faces in the picture.</p></div>`}</figure>
@@ -428,11 +435,18 @@ async function sess(){let t=null;try{t=JSON.parse(localStorage.getItem("bot1-s")
  if(!r.ok){if(t){try{localStorage.removeItem("bot1-s")}catch(e){}return sess()}throw new Error("signin")}
  const j=await r.json();t={at:j.access_token,rt:j.refresh_token,exp:j.expires_at||Date.now()/1000+3000};
  try{localStorage.setItem("bot1-s",JSON.stringify(t))}catch(e){}return t.at}
-async function ask(action,body){try{const at=await sess(),c=new AbortController(),tm=setTimeout(()=>c.abort(),25000);
+async function ask(action,body,ms){try{const at=await sess(),c=new AbortController(),tm=setTimeout(()=>c.abort(),ms||25000);
  const r=await fetch(SB+"/functions/v1/bot",{method:"POST",signal:c.signal,headers:{apikey:PK,Authorization:"Bearer "+at,"Content-Type":"application/json"},body:JSON.stringify(Object.assign({action},body))});clearTimeout(tm);
  const j=await r.json();if(r.ok&&j.ok&&j.data){S.live=1;return j.data}S.live=0;S.why=j.error||"";return null}catch(e){S.live=0;S.why="net";return null}}
 const ctx=p=>({brief:Object.fromEntries(BRIEF.map(b=>[b[1],p.brief[b[0]]])),bold:p.bold,focus:p.focus,seen:p.notes.map(n=>n.t)});
-const okCheck=d=>d&&typeof d.score==="number"&&str(d.why)&&str(d.fit)&&str(d.fitWhy)&&strs(d.routes,1)&&strs(d.facts,1)&&strs(d.guesses,1)&&str(d.weak)&&str(d.fixT)&&str(d.fixX);
+const okCheck=d=>d&&typeof d.score==="number"&&str(d.why)&&str(d.fit)&&str(d.fitWhy)&&strs(d.routes,1)&&strs(d.facts,1)&&strs(d.guesses,1)&&str(d.weak)&&str(d.fixT)&&typeof d.fixX==="string";
+async function gen(p,id){p.img=p.img||{};const sc=p.scene[id],old=p.img[id];if(old&&old.scene===sc&&(old.day||old.busy))return;
+ const o=p.img[id]={scene:sc,busy:1},upd=()=>{if(P()===p&&S.scr===3&&p.pick===id)render(true);else keep()},base=Object.assign(ctx(p),{scene:sc});
+ const d=await ask("image",Object.assign({cond:"day"},base),170000);
+ if(!d||!str(d.url)){o.busy=0;o.err=1;upd();return}
+ o.day=d.url;upd();
+ await Promise.all(["night","rain"].map(async c=>{const e=await ask("image",Object.assign({cond:c,base:d.path},base),170000);if(e&&str(e.url))o[c]=e.url;upd()}));
+ o.busy=0;upd()}
 function toast(m){S.toast=m;render(true);setTimeout(()=>{S.toast="";render(true)},2200)}
 function think(fn){S.busy=1;render(true);const t0=Date.now();Promise.resolve().then(fn).catch(()=>null).then(async n=>{const d=650-(Date.now()-t0);if(d>0)await new Promise(r=>setTimeout(r,d));
  S.busy=0;render(true);if(n&&n.id){const e=document.querySelector(`.note[data-id="${n.id}"]`);e&&e.scrollIntoView({block:"nearest",inline:"nearest",behavior:"smooth"})}})}
@@ -467,7 +481,7 @@ const ACT={
   p.scene=p.scene||{};p.drawn=p.drawn||{};if(!p.scene[n.id]){const k=p.chk[n.id];p.scene[n.id]=k&&str(k.scene)?k.scene:`${n.x} The plot is ${String(p.brief.plot).toLowerCase()}, with ${String(p.brief.sur).toLowerCase()} around it. ${p.brief.size}, ${String(p.brief.style).toLowerCase()} in style.`}
   if(P()!==p)return;p.pick=n.id;p.fixed=null;p.cond="day";S.from=2;go(3)},
  cond(e){P().cond=e.dataset.c;render(true)},
- make(){const p=P(),t=document.getElementById("sc");if(t&&!t.value.trim()){t.focus();return}p.drawn=p.drawn||{};p.drawn[p.pick]=1;render(true);window.scrollTo(0,0)},
+ make(){const p=P(),t=document.getElementById("sc");if(t&&!t.value.trim()){t.focus();return}p.drawn=p.drawn||{};p.drawn[p.pick]=1;gen(p,p.pick);render(true);window.scrollTo(0,0)},
  replan(){const p=P();if(p.drawn)delete p.drawn[p.pick];render(true)},
  fix(){const p=P(),n=N(p,p.pick),k=p.chk&&p.chk[n.id],fx=k?{t:k.fixT,x:k.fixX}:FIXES[rootKind(p,n)];p.fixed=1;addNote(p,"fix",fx.t,fx.x,[n.id]);render(true)},
  save(){const p=P();p.saved=true;p.at=Date.now();p.by=S.user.name;S.cur=null;S.dir=-1;S.scr=1;window.scrollTo(0,0);toast("Saved to your work")}};
