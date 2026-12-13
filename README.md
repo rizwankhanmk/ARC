@@ -8,24 +8,25 @@ An idea generator for architects at the very start of a project. Group project f
 
 The architect makes the first move. Bot pushes it further, argues back, and draws the one you choose. There are four screens:
 
-1. **Welcome.** Sign in, or try as a guest.
-2. **Your work.** Ideas still growing on the left, saved ideas on the right, by name and by who made them.
-3. **Studio.** A working board with six stages across the top: Discover, Explore, Challenge, Develop, Evaluate, Confirm. The brief sits on the left. You write your own first move, or add a sketch that Bot reads, then Bot adds one idea closer to the brief and one bolder. Four sparks develop any note: flip a limit, borrow from far away, argue against it, combine two. Two sliders steer Bot. Every note stays on the board, joined to the one it grew from.
-4. **Sketch.** A drawing of the chosen idea by day, at night and in rain, with the creative journey from your first move, a novelty score, whether your firm could build it, what is fact and what is a guess, and one weak spot with a fix.
+1. **Welcome.** One button: start as a guest.
+2. **Your work.** Ideas still growing on the left, saved ideas on the right, by name and by who made them. Saved always shows one live example, so nobody starts on an empty page.
+3. **Studio.** A working board with six stages across the top: Discover, Explore, Challenge, Develop, Evaluate, Confirm. Finished stages get a coloured tick, and a score line counts stages, notes and sparks. The brief sits on the left. You write your own first move, or add a sketch that Bot reads, then Bot adds one idea closer to the brief and one bolder. Four sparks develop any note: flip a limit, borrow from far away, argue against it, combine two. For borrow from far away, you pick the place Bot looks: hawker centre, reef, port, theatre, beehive, ship, or surprise me. Two sliders steer Bot. Every note stays on the board, joined to the one it grew from.
+4. **Sketch.** A picture of the chosen idea by day, at night and in rain, which you can download, with the creative journey from your first move, who did what, a novelty score, whether your firm could build it, what is fact and what is a guess, and one weak spot with a fix.
 
 ## Where it stands
 
 - **Bot's ideas are live.** The studio sends your brief and notes to a small server function, which asks an OpenAI model. No key is stored in this repo or in the page.
 - **If Bot cannot be reached, the app falls back to prepared lines** for one sample case, a primary school, and says so in the Sparks panel.
-- **Pictures are not live yet.** The image step is built but needs paid OpenAI credit, so the sketch screen shows a sample drawing for now.
-- **Guest sign-in works. Google sign-in is not connected yet**, so both buttons on the welcome page let you straight in.
-- **Saving is per browser.** An idea you save shows only on your own device for now.
+- **Pictures are live.** The same server function asks a Google Gemini image model for the day view, then redraws that view at night and in rain. If a picture cannot be made, the sketch screen shows a simple drawing instead.
+- **Guest sign-in works. Google sign-in is not connected yet**, so the welcome page offers the guest button only.
+- **Saving is per browser.** An idea you save shows only on your own device for now. The one shared example comes from `example.json` in this repo.
+- While Bot works, a timer at the top shows how many seconds it has taken.
 - There is a daily limit on how much each person, and the whole group, can ask Bot.
 - It is built for a Mac-sized screen. It works on a phone, but that is second-best.
 
 ## How to run it
 
-Open `index.html` in any browser. There is nothing to install. The whole page is that one file; live answers need an internet connection.
+Open `index.html` in any browser. There is nothing to install. The whole page is that one file; live answers need an internet connection. The shared example only loads from the web link, not from a file opened on your computer.
 
 ## How to change something
 
@@ -37,4 +38,4 @@ Please keep to the rules the design follows: one main button per screen, plain w
 
 ## What comes next
 
-Google sign-in, generated day, night and rain pictures, and ideas saved to a shared database.
+Google sign-in, ideas saved to a shared database, and two rounds of testing with people outside the group.
