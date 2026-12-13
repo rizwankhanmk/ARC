@@ -193,6 +193,10 @@ input[type=range]{width:100%;height:44px;accent-color:var(--wire);margin:0}
 .seg button[aria-pressed=true]::before{content:"● ";font-size:10px;vertical-align:2px}
 .pic svg{width:100%;height:auto;display:block;border-radius:10px;border:var(--bw) solid var(--line)}
 .pic figcaption{margin-top:8px}
+.plan{padding:32px;border:1px dashed var(--muted);border-radius:12px;background:var(--sheet)}
+.plan h3{font:var(--hw) 24px/1.2 var(--head);letter-spacing:-.02em;margin:8px 0}
+.plan textarea{display:block;width:100%;min-height:168px;margin:16px 0;padding:16px;border:var(--bw) solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);font-size:17px;line-height:1.5;resize:vertical}
+.lnk{border:0;background:none;padding:0;min-height:44px;color:var(--ink);font:inherit;font-weight:600;text-decoration:underline;cursor:pointer}
 .side{display:grid;gap:16px;align-content:start}
 .side section{padding:24px}
 .side h3{margin-bottom:8px}
@@ -272,7 +276,7 @@ const defBrief=()=>Object.fromEntries(BRIEF.map(b=>[b[0],b[2]]));
 const blank=(name,by)=>({id:"p"+Date.now()+Math.floor(Math.random()*1e4),name,by,at:Date.now(),saved:false,brief:defBrief(),firm:0,notes:[],sel:[],pick:null,cond:"day",fixed:null,bold:50,focus:50,c:{flip:0,borrow:0,argue:0}});
 function seed(){const mk=(name,by,kind,t,x,days,firm)=>Object.assign(blank(name,by),{id:"s-"+by,at:Date.now()-days*864e5,saved:true,sample:true,firm,pick:1,notes:[{id:1,kind,lbl:LBL[kind],t,x,par:[]}]});
  return [mk("Hillside school","Jin","bold",BASE.bold.t,BASE.bold.x,1,1),mk("Courtyard primary","Minh","brief",BASE.brief.t,BASE.brief.x,2,2),mk("Market-roof school","Sean","borrow",BORROW[0].t,BORROW[0].fn,4,0)]}
-let S=(()=>{try{const j=JSON.parse(localStorage.getItem("bot1"));if(j&&j.v===1){j.busy=0;j.read=null;j.toast="";j.dir=0;j.look="studio";j.scr=0;j.cur=null;return j}}catch(e){}return{v:1,user:null,look:"studio",scr:0,cur:null,from:1,projects:seed()}})();
+let S=(()=>{try{const j=JSON.parse(localStorage.getItem("bot1"));if(j&&j.v===1){j.busy=0;j.live=null;j.why="";j.read=null;j.toast="";j.dir=0;j.look="studio";j.scr=0;j.cur=null;return j}}catch(e){}return{v:1,user:null,look:"studio",scr:0,cur:null,from:1,projects:seed()}})();
 const keep=()=>{try{localStorage.setItem("bot1",JSON.stringify(S))}catch(e){}};
 const P=()=>S.projects.find(p=>p.id===S.cur);
 const N=(p,id)=>p.notes.find(n=>n.id===id);
@@ -383,7 +387,7 @@ const SCR=[
   <svg class="wires" width="${Math.max(L.W,520)}" height="${Math.max(L.H,420)}" aria-hidden="true"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--ink)"/></marker></defs>${wires}</svg>
   ${p.notes.length?notes:LINK+first}</div></section></div>
  <aside class="col panel" aria-label="Sparks"><h2>Sparks</h2><p class="small">${p.notes.length?"Pick a note, then play a spark on it.":"These wake up once your first move is down."}</p>
-  <div class="banner">Sample build: Bot's lines are prepared ones.</div>
+  <div class="banner" role="status">${S.live===1?"Bot is live. Its answers are written for your brief.":S.live===0?(/^cap/.test(S.why)?"Today's Bot limit is used up, so these are prepared lines.":"Bot is offline right now, so these are prepared lines."):"Bot answers live when it can reach the AI."}</div>
   ${sp("flip","⇄","flip","Flip a limit","Make a rule the feature.",one)}${sp("borrow","↗","borrow","Borrow from far away","Hawker centre, reef, port.",one)}
   ${sp("argue","!","argue","Argue against it","Bot pushes back.",one)}${sp("combine","+","combine","Combine two","Join two picked notes.",two)}
   <div class="steer"><h3>Steer Bot</h3>
@@ -391,18 +395,22 @@ const SCR=[
    <label>How far to push<input type="range" min="0" max="100" step="10" data-f="bold" value="${p.bold}" aria-label="From safe to bold"><span class="ends"><span>Safe</span><span>Bold</span></span></label></div></aside></div>
  <div class="dock panel"><p aria-live="polite">${hint}</p><button class="btn main" data-act="draw" ${one&&!busy?"":"disabled"}>Draw this one</button></div></main>`},
 ()=>{const p=P(),n=N(p,p.pick),rk=rootKind(p,n),sc=newness(p,n),f=FIRMS[p.firm],cl=CLAIMS[rk],fx=FIXES[rk],ro=p.saved&&p.by!==S.user.name;
- const word=sc>=75?"Very new":sc>=55?"Fresh":"Familiar";
+ const k=p.chk&&p.chk[n.id],sc2=k?Math.max(0,Math.min(100,Math.round(k.score))):sc,scene=(p.scene&&p.scene[n.id])||n.x,drawn=p.saved||(p.drawn&&p.drawn[n.id]),word=sc2>=75?"Very new":sc2>=55?"Fresh":"Familiar";
+ const V=k?{why:k.why,fit:k.fit.replace(/\.$/,""),fw:k.fitWhy,rt:k.routes,f:k.facts,g:k.guesses,w:k.weak,ft:k.fixT.replace(/\.$/,""),fx:k.fixX}:{why:`Sample check. A plain AI's first answer was “${PLAIN}” This idea sits further from that.`,fit:f.fit,fw:f.why,rt:ROUTES[rk],f:cl.f,g:cl.g,w:fx.w,ft:fx.t,fx:fx.x};
  return `<main><div class="sketch"><figure class="pic panel"><div class="bar"><div><p class="tag">${esc(p.name)} · ${esc(n.lbl)}</p><h2 style="margin-top:8px">${esc(n.t)}</h2></div>
-  <div class="seg" role="group" aria-label="Light and weather">${["day","night","rain"].map(c=>`<button data-act="cond" data-c="${c}" aria-pressed="${p.cond===c}">${c[0].toUpperCase()+c.slice(1)}</button>`).join("")}</div></div>
-  ${view(SHAPE[n.kind],p.cond)}<figcaption class="small">${esc(n.x)}<br>Sample drawing. The real picture comes once the image AI is connected.</figcaption></figure>
+  ${drawn?`<div class="seg" role="group" aria-label="Light and weather">${["day","night","rain"].map(c=>`<button data-act="cond" data-c="${c}" aria-pressed="${p.cond===c}">${c[0].toUpperCase()+c.slice(1)}</button>`).join("")}</div>`:""}</div>
+  ${drawn?`${view(SHAPE[n.kind],p.cond)}<figcaption class="small">${esc(scene)}<br>Sample drawing. The real picture comes once the image AI is connected.${p.saved?"":` <button class="lnk" data-act="replan">Change what Bot draws</button>`}</figcaption>`
+  :`<div class="plan"><p class="tag">Before Bot draws</p><h3>What Bot will draw</h3><p class="small">Read it and correct anything that is wrong. Bot draws exactly this.</p>
+   <textarea id="sc" aria-label="What Bot will draw">${esc(scene)}</textarea>
+   <p class="small"><b>Always the same:</b> a view from the street at eye level, drawn once by day, then the same view at night and in rain. No words or faces in the picture.</p></div>`}</figure>
  <div class="side">
-  <section class="panel"><h3>Novelty score</h3><div class="score"><b>${sc}</b><span class="small">out of 100 · ${word}</span></div><div class="meter" role="img" aria-label="${sc} out of 100"><i style="width:${sc}%"></i></div>
-   <p class="small">Bot's guess, not a measurement. A plain AI's first answer was “${PLAIN}” This idea sits further from that.</p></section>
-  <section class="panel"><h3>Can ${esc(f.n)} build it?</h3><p><b>${f.fit}.</b> ${f.why}</p><p class="small" style="margin-top:8px">Three ways in:</p><ol>${ROUTES[rk].map(r=>`<li>${r}</li>`).join("")}</ol></section>
-  <section class="panel"><h3>Fact or guess</h3><ul class="fg">${cl.f.map(x=>`<li><span class="f">✓ FACT</span><span>${x}</span></li>`).join("")}${cl.g.map(x=>`<li><span class="g">? GUESS</span><span>${x}</span></li>`).join("")}</ul></section>
-  <section class="panel"><h3>One weak spot</h3><p class="weak">${fx.w}</p>${p.fixed?`<p><b>Fix added: ${fx.t}.</b> ${fx.x}</p>`:`<p class="small"><b>${fx.t}.</b> ${fx.x}</p>${ro?"":`<button class="btn" data-act="fix" style="margin-top:16px">Use this fix</button>`}`}</section>
+  <section class="panel"><h3>Novelty score</h3><div class="score"><b>${sc2}</b><span class="small">out of 100 · ${word}</span></div><div class="meter" role="img" aria-label="${sc2} out of 100"><i style="width:${sc2}%"></i></div>
+   <p class="small">Bot's guess, not a measurement. ${esc(V.why)}</p></section>
+  <section class="panel"><h3>Can ${esc(f.n)} build it?</h3><p><b>${esc(V.fit)}.</b> ${esc(V.fw)}</p><p class="small" style="margin-top:8px">Three ways in:</p><ol>${V.rt.slice(0,3).map(r=>`<li>${esc(r)}</li>`).join("")}</ol></section>
+  <section class="panel"><h3>Fact or guess</h3><ul class="fg">${V.f.slice(0,3).map(x=>`<li><span class="f">✓ FACT</span><span>${esc(x)}</span></li>`).join("")}${V.g.slice(0,3).map(x=>`<li><span class="g">? GUESS</span><span>${esc(x)}</span></li>`).join("")}</ul></section>
+  <section class="panel"><h3>One weak spot</h3><p class="weak">${esc(V.w)}</p>${p.fixed?`<p><b>Fix added: ${esc(V.ft)}.</b> ${esc(V.fx)}</p>`:`<p class="small"><b>${esc(V.ft)}.</b> ${esc(V.fx)}</p>${ro?"":`<button class="btn" data-act="fix" style="margin-top:16px">Use this fix</button>`}`}</section>
  </div></div>
- <div class="dock panel"><p>${p.saved?`Saved by ${esc(p.by)} · ${when(p.at)}`:"Happy with it? Save it to your work."}</p>${p.saved?`<button class="btn main" data-act="back">Back to your work</button>`:`<button class="btn main" data-act="save">Save this idea</button>`}</div></main>`}
+ <div class="dock panel"><p>${p.saved?`Saved by ${esc(p.by)} · ${when(p.at)}`:drawn?"Happy with it? Save it to your work.":"Check what Bot will draw, then draw it."}</p>${p.saved?`<button class="btn main" data-act="back">Back to your work</button>`:drawn?`<button class="btn main" data-act="save">Save this idea</button>`:`<button class="btn main" data-act="make">Draw it</button>`}</div></main>`}
 ];
 function render(keepScroll){const tb=document.getElementById("tb"),sx=tb&&keepScroll?[tb.scrollLeft,tb.scrollTop]:null;
  document.documentElement.dataset.look=S.look;
@@ -412,8 +420,22 @@ function render(keepScroll){const tb=document.getElementById("tb"),sx=tb&&keepSc
  if(S.dir){const m=document.querySelector("main");m&&m.classList.add(S.dir>0?"enter-f":"enter-b");S.dir=0}keep()}
 const fit=el=>(el?[el]:[...document.querySelectorAll(".row textarea")]).forEach(t=>{t.style.height="auto";t.style.height=t.scrollHeight+"px"});
 function go(n){S.read=null;S.dir=n>S.scr?1:-1;S.scr=n;render();window.scrollTo(0,0)}
+const SB="https://xhktebltkslxzgugdnam.supabase.co",PK="sb_publishable_9cLeuAPU6FVXlL6mDpvtcQ_7BJ1MfRk";
+const str=v=>typeof v==="string"&&v.trim().length>0,strs=(a,n)=>Array.isArray(a)&&a.length>=n&&a.every(str);
+async function sess(){let t=null;try{t=JSON.parse(localStorage.getItem("bot1-s"))}catch(e){}
+ if(t&&t.exp>Date.now()/1000+60)return t.at;
+ const r=await fetch(SB+"/auth/v1/"+(t&&t.rt?"token?grant_type=refresh_token":"signup"),{method:"POST",headers:{apikey:PK,"Content-Type":"application/json"},body:JSON.stringify(t&&t.rt?{refresh_token:t.rt}:{})});
+ if(!r.ok){if(t){try{localStorage.removeItem("bot1-s")}catch(e){}return sess()}throw new Error("signin")}
+ const j=await r.json();t={at:j.access_token,rt:j.refresh_token,exp:j.expires_at||Date.now()/1000+3000};
+ try{localStorage.setItem("bot1-s",JSON.stringify(t))}catch(e){}return t.at}
+async function ask(action,body){try{const at=await sess(),c=new AbortController(),tm=setTimeout(()=>c.abort(),25000);
+ const r=await fetch(SB+"/functions/v1/bot",{method:"POST",signal:c.signal,headers:{apikey:PK,Authorization:"Bearer "+at,"Content-Type":"application/json"},body:JSON.stringify(Object.assign({action},body))});clearTimeout(tm);
+ const j=await r.json();if(r.ok&&j.ok&&j.data){S.live=1;return j.data}S.live=0;S.why=j.error||"";return null}catch(e){S.live=0;S.why="net";return null}}
+const ctx=p=>({brief:Object.fromEntries(BRIEF.map(b=>[b[1],p.brief[b[0]]])),bold:p.bold,focus:p.focus,seen:p.notes.map(n=>n.t)});
+const okCheck=d=>d&&typeof d.score==="number"&&str(d.why)&&str(d.fit)&&str(d.fitWhy)&&strs(d.routes,1)&&strs(d.facts,1)&&strs(d.guesses,1)&&str(d.weak)&&str(d.fixT)&&str(d.fixX);
 function toast(m){S.toast=m;render(true);setTimeout(()=>{S.toast="";render(true)},2200)}
-function think(fn){S.busy=1;render(true);setTimeout(()=>{S.busy=0;const n=fn();render(true);if(n){const e=document.querySelector(`.note[data-id="${n.id}"]`);e&&e.scrollIntoView({block:"nearest",inline:"nearest",behavior:"smooth"})}},650)}
+function think(fn){S.busy=1;render(true);const t0=Date.now();Promise.resolve().then(fn).catch(()=>null).then(async n=>{const d=650-(Date.now()-t0);if(d>0)await new Promise(r=>setTimeout(r,d));
+ S.busy=0;render(true);if(n&&n.id){const e=document.querySelector(`.note[data-id="${n.id}"]`);e&&e.scrollIntoView({block:"nearest",inline:"nearest",behavior:"smooth"})}})}
 const LINK=`<div class="glow" aria-hidden="true"></div><div class="link" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 22C55 22 45 50 100 50M0 80C55 80 45 50 100 50" vector-effect="non-scaling-stroke"/></svg><i style="left:6px;top:22%"></i><i style="left:6px;top:80%"></i><i style="left:100%;top:50%"></i></div>`;
 const short=t=>t.replace(/^The /,"").replace(/ school$/,"");
 const SPARK={
@@ -435,15 +457,22 @@ const ACT={
  sample(){S.draft=SAMPLE_MOVE;render(true);document.getElementById("mv").focus()},
  place(){const p=P(),v=(document.getElementById("mv").value||"").trim();if(!v){document.getElementById("mv").focus();return}
   const w=v.split(/\s+/),own=addNote(p,"own",w.slice(0,5).join(" ")+(w.length>5?"…":""),v,[]);p.sel=[own.id];S.draft="";
-  think(()=>{addNote(p,"brief",BASE.brief.t,BASE.brief.x,[own.id]);return addNote(p,"bold",BASE.bold.t,BASE.bold.x,[own.id])})},
+  think(async()=>{const d=await ask("first",Object.assign(ctx(p),{move:v})),ok=d&&d.brief&&d.bold&&str(d.brief.t)&&str(d.brief.x)&&str(d.bold.t)&&str(d.bold.x),a=ok?d.brief:BASE.brief,b=ok?d.bold:BASE.bold;
+   addNote(p,"brief",a.t,a.x,[own.id]);return addNote(p,"bold",b.t,b.x,[own.id])})},
  pick(e){const p=P(),id=+e.dataset.id,i=p.sel.indexOf(id);if(i>=0)p.sel.splice(i,1);else{p.sel.push(id);if(p.sel.length>2)p.sel.shift()}render(true)},
- spark(e){const p=P(),k=e.dataset.k,a=N(p,p.sel[0]),b=N(p,p.sel[1]);think(()=>{const n=k==="combine"?SPARK.combine(p,a,b):SPARK[k](p,a);p.sel=[n.id];return n})},
- draw(){const p=P();p.pick=p.sel[0];p.fixed=null;p.cond="day";S.from=2;go(3)},
+ spark(e){const p=P(),k=e.dataset.k,a=N(p,p.sel[0]),b=N(p,p.sel[1]);think(async()=>{const d=await ask(k,Object.assign(ctx(p),{note:{t:a.t,x:a.x},other:b?{t:b.t,x:b.x}:null}));
+   const n=d&&str(d.t)&&str(d.x)?addNote(p,k,d.t,d.x,k==="combine"?[a.id,b.id]:[a.id]):k==="combine"?SPARK.combine(p,a,b):SPARK[k](p,a);p.sel=[n.id];return n})},
+ async draw(){const p=P(),n=N(p,p.sel[0]),f=FIRMS[p.firm];p.chk=p.chk||{};
+  if(!p.chk[n.id]){S.busy=1;render(true);const d=await ask("check",Object.assign(ctx(p),{note:{t:n.t,x:n.x},firm:f.n+". "+f.d}));if(okCheck(d))p.chk[n.id]=d;S.busy=0}
+  p.scene=p.scene||{};p.drawn=p.drawn||{};if(!p.scene[n.id]){const k=p.chk[n.id];p.scene[n.id]=k&&str(k.scene)?k.scene:`${n.x} The plot is ${String(p.brief.plot).toLowerCase()}, with ${String(p.brief.sur).toLowerCase()} around it. ${p.brief.size}, ${String(p.brief.style).toLowerCase()} in style.`}
+  if(P()!==p)return;p.pick=n.id;p.fixed=null;p.cond="day";S.from=2;go(3)},
  cond(e){P().cond=e.dataset.c;render(true)},
- fix(){const p=P(),n=N(p,p.pick),fx=FIXES[rootKind(p,n)];p.fixed=1;addNote(p,"fix",fx.t,fx.x,[n.id]);render(true)},
+ make(){const p=P(),t=document.getElementById("sc");if(t&&!t.value.trim()){t.focus();return}p.drawn=p.drawn||{};p.drawn[p.pick]=1;render(true);window.scrollTo(0,0)},
+ replan(){const p=P();if(p.drawn)delete p.drawn[p.pick];render(true)},
+ fix(){const p=P(),n=N(p,p.pick),k=p.chk&&p.chk[n.id],fx=k?{t:k.fixT,x:k.fixX}:FIXES[rootKind(p,n)];p.fixed=1;addNote(p,"fix",fx.t,fx.x,[n.id]);render(true)},
  save(){const p=P();p.saved=true;p.at=Date.now();p.by=S.user.name;S.cur=null;S.dir=-1;S.scr=1;window.scrollTo(0,0);toast("Saved to your work")}};
 document.addEventListener("click",e=>{const b=e.target.closest("[data-act]");if(b&&!b.disabled&&ACT[b.dataset.act])ACT[b.dataset.act](b)});
-document.addEventListener("input",e=>{const t=e.target,p=P();if(t.id==="mv"){S.draft=t.value;return}if(!p)return;
+document.addEventListener("input",e=>{const t=e.target,p=P();if(t.id==="mv"){S.draft=t.value;return}if(!p)return;if(t.id==="sc"){p.scene=p.scene||{};p.scene[p.pick]=t.value;keep();return}
  if(t.dataset.b)p.brief[t.dataset.b]=t.value;else if(t.dataset.f==="name")p.name=t.value.replace(/\n/g," ")||"Untitled";else if(t.dataset.f)p[t.dataset.f]=+t.value;if(t.matches(".row textarea"))fit(t);keep()});
 document.addEventListener("cancel",()=>{S.read=null;render(true)},true);
 render();
