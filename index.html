@@ -303,6 +303,33 @@ input[type=range]{width:100%;height:44px;accent-color:var(--wire);margin:0}
 .dr{display:flex;gap:12px;justify-content:flex-end;flex-wrap:wrap;margin-top:16px}
 .toast.fin{display:grid;gap:10px;justify-items:center;padding:16px 24px}
 .toast .dots{display:flex;gap:6px}.toast .dots i{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;color:#1C1C1E}
+.rr{display:grid;grid-template-columns:1fr auto 56px;gap:8px;align-items:center;padding:8px 0;border-top:var(--bw) solid var(--line)}
+.rr:first-of-type{margin-top:12px}
+.pips{display:flex;gap:4px}
+.pips button{width:44px;height:44px;border-radius:50%;border:var(--bw) solid var(--line);background:var(--panel);color:var(--muted);font:600 15px/1 var(--mono);cursor:pointer;transition:background .2s,color .2s}
+.pips button.on{background:var(--ink);border-color:var(--ink);color:var(--panel)}
+.pips button[aria-pressed=true]{box-shadow:0 0 0 2px var(--panel),0 0 0 4px var(--wire)}
+.pips button[disabled]{cursor:default}
+.bs{font:600 11px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-align:right;white-space:nowrap}.bs b{font-size:17px;color:var(--ink);margin-left:4px}
+.rsum{margin:12px 0 0;padding:12px;border-radius:12px;background:var(--soft);font-size:15px}
+.vd{margin-top:12px;padding-top:12px;border-top:var(--bw) solid var(--line)}.vd>span{display:block;font-weight:600;margin-bottom:8px}
+.vb{display:flex;flex-wrap:wrap;gap:8px}
+.vb button{min-height:44px;padding:0 14px;border-radius:999px;border:var(--bw) solid var(--line);background:var(--panel);color:var(--ink);font:500 15px/1 var(--sans);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.vb button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--panel);font-weight:600}
+.vb button[disabled]{cursor:default;opacity:.7}.vb button[disabled][aria-pressed=true]{opacity:1}
+@media (max-width:520px){.rr{grid-template-columns:1fr 56px}.rr>span:first-child{grid-column:1/-1}.pips button{width:40px;height:44px}}
+@media (prefers-reduced-motion:reduce){.pips button{transition:none}}
+.sheet{display:none}
+@media print{@page{margin:16mm}
+ html,body{background:#fff!important}#app>*:not(main),main>*:not(.sheet){display:none!important}main{padding:0!important;margin:0!important;max-width:none!important}
+ .sheet{display:block;color:#111;font:11pt/1.45 var(--sans)}
+ .sheet header{border-bottom:1.5pt solid #111;padding-bottom:8pt;margin-bottom:12pt}.sheet header p{margin:0;font:600 8.5pt/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#555}
+ .sheet h1{font-size:24pt;margin:4pt 0;color:#111}.sheet h2{font:600 12pt/1.3 var(--sans);margin:14pt 0 4pt;color:#111;break-after:avoid}
+ .sheet p,.sheet li{margin:0 0 4pt}.sheet ol,.sheet ul{margin:0 0 4pt;padding-left:16pt}.sheet .mut{color:#555}
+ .sheet dl{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:2pt 16pt}.sheet dl div{display:grid;grid-template-columns:90pt 1fr;gap:8pt}.sheet dt{color:#555}.sheet dd{margin:0}
+ .sheet img{display:block;max-width:100%;max-height:85mm;margin:6pt 0;border:.5pt solid #999}.sheet img.sm{max-height:45mm}
+ .sheet table{border-collapse:collapse;margin:4pt 0}.sheet th,.sheet td{border:.5pt solid #999;padding:3pt 10pt;text-align:left}
+ .sheet .keep{break-inside:avoid}}
 .vs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0 8px}
 .vs>div{padding:12px;border:var(--bw) dashed var(--line);border-radius:12px}
 .vs>div.you{border-style:solid;border-color:var(--ink)}
@@ -635,9 +662,9 @@ const SCR=[
    <label>What matters more<input type="range" min="0" max="100" step="10" data-f="focus" value="${p.focus}" aria-label="From function to looks"><span class="ends"><span>${I(IC.plan,16)}Function</span><span>Looks${I(IC.eye,16)}</span></span></label>
    <label>How far to push<input type="range" min="0" max="100" step="10" data-f="bold" value="${p.bold}" aria-label="From safe to bold"><span class="ends"><span>${I(IC.shield,16)}Safe</span><span>Bold${I(IC.bolt,16)}</span></span></label></div></aside></div>
  ${S.nudge&&one&&!busy?`<div class="dock panel ng"><p aria-live="polite"><b>You have not tested this idea yet.</b> Play a spark on it first?</p><button class="btn" data-act="draw">Draw anyway</button></div>`:DOCK}</main>`},
-()=>{const p=P(),n=N(p,p.pick),rk=rootKind(p,n),sc=newness(p,n),f=FIRMS[p.firm],cl=CLAIMS[rk],fx=FIXES[rk],ro=p.saved&&p.by!==S.user.name;
+()=>{const p=P(),n=N(p,p.pick),rk=rootKind(p,n),sc=newness(p,n),f=FIRMS[p.firm],G=FB(p),cl=G.CLAIMS[rk],fx=G.FIXES[rk],ro=p.saved&&p.by!==S.user.name;
  const k=p.chk&&p.chk[n.id],sc2=k?Math.max(0,Math.min(100,Math.round(k.score))):sc,scene=(p.scene&&p.scene[n.id])||n.x,drawn=p.saved||(p.drawn&&p.drawn[n.id]),word=sc2>=75?"Very new":sc2>=55?"Fresh":"Familiar";
- const V=k?{why:k.why,fit:k.fit.replace(/\.$/,""),fw:k.fitWhy,rt:k.routes,f:k.facts,g:k.guesses,w:k.weak,ft:k.fixT.replace(/\.$/,""),fx:k.fixX}:{why:`Sample check. A plain AI's first answer was “${PLAIN}” This idea sits further from that.`,fit:f.fit,fw:f.why,rt:ROUTES[rk],f:cl.f,g:cl.g,w:fx.w,ft:fx.t,fx:fx.x};
+ const V=k?{why:k.why,fit:k.fit.replace(/\.$/,""),fw:k.fitWhy,rt:k.routes,f:k.facts,g:k.guesses,w:k.weak,ft:k.fixT.replace(/\.$/,""),fx:k.fixX}:{why:`Sample check. A plain AI's first answer was “${G.PLAIN}” This idea sits further from that.`,fit:f.fit,fw:G===SCH?f.why:"This is a sample answer. Bot gives a real one when it is live.",rt:G.ROUTES[rk],f:cl.f,g:cl.g,w:fx.w,ft:fx.t,fx:fx.x};
  const im=p.img&&p.img[n.id],src=im&&im[p.cond],dg=p.cond==="massing"||p.cond==="section",waiting=im&&(im.busy||im["b_"+p.cond])&&!src,CN={day:"by day",night:"at night",rain:"in rain",massing:"as a massing model",section:"as a section"};
  const pic=src?`<img class="shot" src="${esc(src)}" alt="Bot's picture of ${esc(n.t)}, ${CN[p.cond]}">`:waiting?`<div class="wait" role="status"><p><i aria-hidden="true"></i><b>Bot is drawing the ${p.cond} view…</b></p><p class="small">${dg?"This is drawn from the day picture, so it shows the same building.":"This can take a minute. Night and rain are made from the day picture, so they come after it."}</p></div>`:view(SHAPE[n.kind],dg?"day":p.cond);
  const cap=src?(dg?"Drawn by the image AI from the day picture. A first-ideas diagram, not a measured drawing.":"Drawn by the image AI from this description."):waiting?"":(im&&im.day?"Bot could not make this view, so this is a sample drawing.":im&&im.err?"Bot could not draw this time, so this is a sample drawing.":"Sample drawing. The real picture is made when Bot is live.");
@@ -645,6 +672,10 @@ const SCR=[
  const mineN=p.notes.filter(x=>x.mine).length,own=p.notes.find(x=>x.kind==="own"&&!x.mine)||p.notes.find(x=>x.kind==="own"),botN=p.notes.filter(x=>x.kind!=="own"&&x.kind!=="fix"),sparks=botN.filter(x=>!["brief","bold"].includes(x.kind)).length;
  const who=`<div class="who2"><div><h4>${I(IC.person,16)}You</h4>${own&&own.im?`<img src="${own.im}" alt="Your sketch">`:""}<p>${own?`“${esc(own.x)}”`:"This is a sample idea."}</p><p class="small">${own?`Your own first move${own.im?", with your sketch":""}. You chose ${sparks} spark${sparks===1?"":"s"} and picked this idea.${mineN?` You added ${mineN} more idea${mineN===1?"":"s"} of your own.`:""}${p.fixed?" You accepted one fix.":""}`:""}</p>${p.why&&str(p.why[n.id])?`<p class="whyq"><small>Why you picked it</small>“${esc(p.why[n.id])}”</p>`:""}</div>
  <div><h4>${I(IC.bolt,16)}Bot</h4><p>Added ${botN.length} note${botN.length===1?"":"s"} to your move.</p><p class="small">${[...new Set(botN.map(x=>x.lbl.replace(/^Bot · /,"")))].join(", ")||"Nothing yet"}. Bot never went first.</p></div></div>`;
+ const c5=v=>Math.max(1,Math.min(5,Math.round(v))),RQ=[["n","How new is it?"],["b","How buildable is it?"],["f","Does it fit the brief?"]],BS={n:c5(sc2/20),b:/^yes/i.test(V.fit)?5:/^part/i.test(V.fit)?3:2,f:k&&typeof k.brief==="number"&&k.brief>0?c5(k.brief):0},YR=(p.rate||{})[n.id]||{},lock=ro||p.example;
+ const done=RQ.filter(q=>YR[q[0]]&&BS[q[0]]),gap=done.map(q=>[Math.abs(YR[q[0]]-BS[q[0]]),q]).sort((a,b)=>b[0]-a[0])[0];
+ const rate=`<section class="panel" id="rt"><h3>${I(IC.person,18)}Your score</h3><p class="small">${lock?"The architect's own scores, beside Bot's guess.":"Score it yourself, from 1 to 5. Bot's guess sits beside yours."}</p>${RQ.map(q=>`<div class="rr"><span>${q[1]}</span><span class="pips" role="group" aria-label="${q[1]} Your score, 1 to 5">${[1,2,3,4,5].map(v=>`<button data-act="rate" data-q="${q[0]}" data-v="${v}" aria-pressed="${YR[q[0]]===v}" class="${YR[q[0]]>=v?"on":""}" ${lock?"disabled":""} aria-label="${v} out of 5">${v}</button>`).join("")}</span><span class="bs">Bot <b>${BS[q[0]]||"–"}</b></span></div>`).join("")}
+  ${done.length===3||(done.length===2&&!BS.f&&YR.f)?`<p class="rsum">${gap&&gap[0]>=2?`<b>Biggest gap: ${gap[1][1].replace(/\?$/,"").toLowerCase()}.</b> You gave ${YR[gap[1][0]]}, Bot gave ${BS[gap[1][0]]}. Worth a second look.`:"<b>You and Bot roughly agree.</b> No score is more than one point apart."}</p>`:""}${k?"":`<p class="small">Bot's numbers here are sample values, because Bot was not live for this check.</p>`}</section>`;
  const R=2*Math.PI*30,fitIc=/^yes/i.test(V.fit)?IC.tick:/^part/i.test(V.fit)?IC.half:IC.cross;
  return `<main><div class="sketch"><figure class="pic panel"><div class="bar"><div><p class="tag">${esc(p.name)} · ${esc(n.lbl)}</p><h2 style="margin-top:8px">${esc(n.t)}</h2></div>
   ${drawn?`<div class="seg" role="group" aria-label="Views">${[["day","sun","Day"],["night","moon","Night"],["rain","rain","Rain"]].concat(im&&im.day?[["massing","boxes","Massing"],["section","plan","Section"]].filter(c=>im[c[0]]||(!p.example&&!ro)):[]).map(c=>`<button data-act="cond" data-c="${c[0]}" aria-pressed="${p.cond===c[0]}">${I(IC[c[1]],18)}${c[2]}</button>`).join("")}</div>`:""}</div>
@@ -659,13 +690,23 @@ const SCR=[
    <details class="more"><summary>Why this score</summary><p class="small">Bot's guess, not a measurement. ${esc(V.why)}</p></details></section>
   <section class="panel"><h3>${I(IC.building,18)}Can ${esc(f.n)} build it?</h3><p class="fit"><span class="fi">${I(fitIc,16)}</span><b>${esc(V.fit)}</b></p><p class="small">${esc(V.fw)}</p>
    <details class="more"><summary>Next steps</summary><ol>${V.rt.slice(0,3).map(r=>`<li>${esc(r)}</li>`).join("")}</ol></details></section></div>
-  <section class="panel"><h3>${I(IC.far,18)}Creative journey</h3><ol class="jr">${trail.map((x,i)=>`<li><span class="jd" style="background:var(--n-${x.kind})" aria-hidden="true"></span><span><small>${esc(x.lbl)}</small><b>${esc(x.t)}</b></span></li>`).join("")}</ol><h3 style="margin-top:16px">Who did what</h3>${who}</section>
-  ${p.plain||!p.saved?`<section class="panel" id="pl"><h3>${I(IC.merge,18)}Against a plain AI</h3>${p.plain?`<div class="vs"><div><h4>Plain AI, brief only${p.plain.pre?" · prepared":""}</h4><b>${esc(p.plain.t)}</b><p>${esc(p.plain.x)}</p></div><div class="you"><h4>Your idea, with Bot</h4><b>${esc(n.t)}</b><p>${esc(n.x)}</p></div></div><p class="small">${p.plain.pre?"Bot could not be reached, so the plain answer is a prepared line.":"The same AI, given only the brief and no first move from you."}</p>`:`<p class="small">See what the same AI suggests when it gets only the brief, with no first move from you.</p><button class="btn" data-act="plain" ${S.busy?"disabled":""}>See what a plain AI would say</button>`}</section>`:""}
+  ${drawn?rate:""}
+  <section class="panel"><h3>${I(IC.far,18)}Creative journey</h3><ol class="jr">${trail.map((x,i)=>`<li><span class="jd" style="background:var(--n-${x.kind})" aria-hidden="true"></span><span><small>${esc(x.lbl)}</small><b>${esc(x.t)}</b></span></li>`).join("")}</ol><h3 style="margin-top:16px">Who did what</h3>${who}${drawn?`<button class="btn" data-act="sheet" style="margin-top:16px">${I(IC.down)}Print the idea sheet</button>`:""}</section>
+  ${p.plain||!p.saved?`<section class="panel" id="pl"><h3>${I(IC.merge,18)}Against a plain AI</h3>${p.plain?`<div class="vs"><div><h4>Plain AI, brief only${p.plain.pre?" · prepared":""}</h4><b>${esc(p.plain.t)}</b><p>${esc(p.plain.x)}</p></div><div class="you"><h4>Your idea, with Bot</h4><b>${esc(n.t)}</b><p>${esc(n.x)}</p></div></div><p class="small">${p.plain.pre?"Bot could not be reached, so the plain answer is a prepared line.":"The same AI, given only the brief and no first move from you."}</p><div class="vd"><span id="vq">Which idea is more original?</span><div class="vb" role="group" aria-labelledby="vq">${[["you","Yours, with Bot"],["plain","The plain AI"],["same","About the same"]].map(x=>`<button data-act="verdict" data-v="${x[0]}" aria-pressed="${p.verdict===x[0]}" ${lock?"disabled":""}>${p.verdict===x[0]?I(IC.tick,16):""}${x[1]}</button>`).join("")}</div></div>`:`<p class="small">See what the same AI suggests when it gets only the brief, with no first move from you.</p><button class="btn" data-act="plain" ${S.busy?"disabled":""}>See what a plain AI would say</button>`}</section>`:""}
   <section class="panel"><h3>What do we know for sure?</h3><p class="small">Bot marks what is true today and what still needs checking.</p>
    <div class="know"><div class="kw known"><h4>${I(IC.tick,16)}We know this</h4><ul>${V.f.slice(0,3).map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
    <div class="kw check"><h4><span class="q" aria-hidden="true">?</span>Check this first</h4><ul>${V.g.slice(0,3).map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div></div></section>
   <section class="panel"><h3>${I(IC.warn,18)}One weak spot</h3><p class="weak">${esc(V.w)}</p><p class="fixrow">${I(IC.wrench,18)}<span><b>${p.fixed?"Fix added: ":""}${esc(V.ft)}.</b> ${esc(V.fx)}</span></p>${p.fixed||ro?"":`<button class="btn" data-act="fix" style="margin-top:12px">${I(IC.wrench)}Use this fix</button>`}</section>
- </div></div></main>`}
+ </div></div>${drawn?(()=>{const VW={you:"The architect judged their own idea, made with Bot, to be more original.",plain:"The architect judged the plain AI's idea to be more original.",same:"The architect judged the two about the same."},all=p.notes.slice().sort((a,b)=>a.id-b.id);
+  return `<article class="sheet" aria-hidden="true"><header><p>Bot the Builder · idea sheet</p><h1>${esc(p.name)}</h1><p>${esc(p.by||S.user.name)} · ${when(p.at)}${p.saved?"":" · not saved yet"}</p></header>
+  <section><h2>1. The brief</h2><dl>${BRIEF.filter(b=>str(p.brief[b[0]])).map(b=>`<div><dt>${b[1]}</dt><dd>${esc(p.brief[b[0]])}</dd></div>`).join("")}<div><dt>Firm</dt><dd>${esc(f.n)}</dd></div></dl></section>
+  <section><h2>2. The architect's first move</h2>${own?`<p>“${esc(own.x)}”</p>`:"<p>None recorded.</p>"}${own&&own.im?`<img class="sm" src="${own.im}" alt="">`:""}${p.skd?`<p class="mut">How Bot read the sketch: ${esc(p.skd)}</p>`:""}</section>
+  <section><h2>3. Every note on the board, in order</h2><ol>${all.map(x=>`<li><b>${esc(x.lbl)}${x.pre?" (prepared line)":""}: ${esc(x.t)}.</b> ${esc(x.x)}${x.par.length?` <span class="mut">Built on: ${x.par.map(i=>N(p,i)).filter(Boolean).map(q=>esc(q.t)).join(" + ")}.</span>`:""}</li>`).join("")}</ol></section>
+  <section class="keep"><h2>4. The idea that was picked</h2><p><b>${esc(n.t)}.</b> ${esc(n.x)}</p><p><b>Why the architect picked it:</b> ${p.why&&str(p.why[n.id])?"“"+esc(p.why[n.id])+"”":"No reason was written down."}</p>${im&&im.day?`<img src="${esc(im.day)}" alt="">`:""}</section>
+  <section class="keep"><h2>5. Scores, out of 5</h2><table><tr><th></th><th>Architect</th><th>Bot</th></tr>${RQ.map(q=>`<tr><td>${q[1]}</td><td>${YR[q[0]]||"not scored"}</td><td>${BS[q[0]]||"no score"}</td></tr>`).join("")}</table><p class="mut">Bot's novelty guess: ${sc2} out of 100. ${esc(V.why)} Bot's scores are its own guesses, not measurements.${k?"":" Bot was not live for this check, so its values are samples."}</p></section>
+  <section class="keep"><h2>6. What is known, and what is not</h2><p><b>Known:</b></p><ul>${V.f.slice(0,3).map(x=>`<li>${esc(x)}</li>`).join("")}</ul><p><b>Still to check:</b></p><ul>${V.g.slice(0,3).map(x=>`<li>${esc(x)}</li>`).join("")}</ul><p><b>Weakest spot:</b> ${esc(V.w)} <b>Fix ${p.fixed?"accepted":"offered"}:</b> ${esc(V.ft)}. ${esc(V.fx)}</p><p><b>Can ${esc(f.n)} build it?</b> ${esc(V.fit)}. ${esc(V.fw)}</p></section>
+  <section class="keep"><h2>7. Against a plain AI</h2>${p.plain?`<p><b>Plain AI, brief only${p.plain.pre?" (prepared line)":""}: ${esc(p.plain.t)}.</b> ${esc(p.plain.x)}</p><p>${p.verdict?VW[p.verdict]:"The architect did not record which was more original."}</p>`:"<p>The comparison was not run.</p>"}</section>
+  <section class="keep"><h2>8. Who did what</h2><p><b>Architect:</b> wrote the first move${own&&own.im?" with a sketch":""}, chose ${sparks} spark${sparks===1?"":"s"}${mineN?`, added ${mineN} more idea${mineN===1?"":"s"} of their own`:""}${p.fixed?", accepted one fix":""} and picked the final idea.</p><p><b>Bot:</b> added ${botN.length} note${botN.length===1?"":"s"} (${[...new Set(botN.map(x=>x.lbl.replace(/^Bot · /,"")))].join(", ")||"none"}). Bot never went first.</p></section></article>`})():""}</main>`}
 ];
 function thinkBar(){const p=P(),im=S.scr===3&&p&&p.img&&p.img[p.pick],b=S.busy?[S.t0,"Bot is thinking"]:im&&im.busy?[im.t0,"Bot is drawing"]:null;
  return b?`<div class="think" role="status"><i aria-hidden="true"></i><b>${b[1]}…</b><span id="bt" data-t="${b[0]||Date.now()}">${Math.max(0,Math.round((Date.now()-(b[0]||Date.now()))/1000))}s</span></div>`:""}
@@ -704,12 +745,36 @@ function toast(m,ms){S.toast=m;render(true);setTimeout(()=>{if(S.toast===m){S.to
 function think(fn){S.busy=1;S.t0=Date.now();render(true);const t0=Date.now();Promise.resolve().then(fn).catch(()=>null).then(async n=>{const d=650-(Date.now()-t0);if(d>0)await new Promise(r=>setTimeout(r,d));
  S.busy=0;render(true);if(n&&n.id){const e=document.querySelector(`.note[data-id="${n.id}"]`);e&&e.scrollIntoView({block:"nearest",inline:"nearest",behavior:"smooth"})}})}
 const LINK=`<div class="glow" aria-hidden="true"></div><div class="link" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 22C55 22 45 50 100 50M0 80C55 80 45 50 100 50" vector-effect="non-scaling-stroke"/></svg><i style="left:6px;top:22%"></i><i style="left:6px;top:80%"></i><i style="left:100%;top:50%"></i></div>`;
+const GEN={BASE:{brief:{t:"Around a courtyard",x:"The main rooms wrap one central courtyard, with the largest shared space beside the main entrance."},
+  bold:{t:"The open ground",x:"The biggest space goes up on the roof, and the ground becomes a public place the neighbourhood can walk through."}},
+ FLIP:[{c:"the shape of the plot",t:"The plot draws the plan",safe:"Follow the edge of the plot with one thin building, and keep the middle open.",bold:"Push the building hard against one edge, and give the whole of the rest to one big outdoor room."},
+  {c:"the strictest rule",t:"The rule is the feature",safe:"Repeat the strictest rule across the whole building, so it reads as a pattern and not a limit.",bold:"Build the whole front out of that one rule, and make it the thing people remember."},
+  {c:"what must stay",t:"Built around what stays",safe:"Bend the building around what must stay, and give each kept thing its own small court.",bold:"Lift the main room on stilts above what must stay, so it sits under the building like a garden."},
+  {c:"the height limit",t:"Low on purpose",safe:"Keep it low and wide, and use the roof as one more floor.",bold:"Sink the largest room half a storey into the ground, so its roof becomes the front lawn."}],
+ BORROW:[{t:"The market roof",fn:"One big airy roof with many small rooms under it. Rain or sun, the middle always works.",ae:"A wide floating roof on a rhythm of thin columns, open on all sides."},
+  {t:"The reef",fn:"Small rooms cluster around shared nooks, like a reef. Each group of users gets its own cluster.",ae:"A deep, layered outer wall full of shady niches and planted ledges."},
+  {t:"The stacking frame",fn:"Rooms are units on a fixed frame, so the building can grow or shrink year by year.",ae:"Bold coloured boxes on an open steel frame, one colour for each use."},
+  {t:"Front and backstage",fn:"A calm front of house for visitors, and a busy backstage behind it where the work happens.",ae:"One tall hall with a stage edge, where daily life spills out like a set change."},
+  {t:"The hive",fn:"Six-sided rooms pack tightly, so every room shares a wall and no corridor is wasted.",ae:"A honeycomb of deep six-sided openings that glow warm at dusk."},
+  {t:"The decks",fn:"Every room is small and works hard, and each level opens onto a long shared deck.",ae:"Long shaded decks with rails and canvas run round every floor."}],
+ ROUTES:{brief:["Reuse a courtyard layout they already know, at this size.","Team up with a specialist in this building type.","Send one designer to study recent projects of this kind."],
+  bold:["Start with a smaller roof space they have built before.","Team up with a structural engineer for the roof.","Train the team on public access and safety rules."],
+  own:["Start from the closest project they have already built.","Bring in a specialist for the unfamiliar part.","Give one person time to study similar buildings."]},
+ CLAIMS:{brief:{f:["Courtyard layouts bring daylight and air to both sides of a room.","An entrance beside the largest shared space lets visitors come in without crossing the building."],g:["The courtyard will be cool enough at midday.","One entrance can handle the busiest hour."]},
+  bold:{f:["Usable roofs have been built on many buildings in dense cities.","Raising a large space frees the ground for other uses."],g:["The roof can carry the load at a fair cost.","People will accept a public place beside the building."]},
+  own:{f:["The brief sets the plot and its fixed rules.","Buildings in hot climates need shade and moving air."],g:["The idea fits the plot.","The idea fits the budget.","People will use it the way we hope."]}},
+ FIXES:{brief:{w:"The courtyard may be hot and noisy at midday.",t:"The shaded court",x:"Tall trees and a light canopy shade the courtyard, and soft ground soaks up noise."},
+  bold:{w:"A usable roof is heavy and costly to build.",t:"The light roof",x:"Use a light deck on a steel frame, and keep the heavy parts on the ground."},
+  own:{w:"We do not yet know if it fits the plot and the budget.",t:"Test it small",x:"Try the idea on one part first, then grow it if it works."}},
+ PLAIN:"Add more green spaces.",PLAINX:{t:"A green courtyard building",x:"Arrange the main rooms around a central courtyard with plenty of natural light. Add green spaces, flexible areas and sustainable materials to create a welcoming place."}};
+const SCH={BASE,FLIP,BORROW,ROUTES,CLAIMS,FIXES,PLAIN,PLAINX};
+const FB=p=>/school/i.test(String(p.brief&&p.brief.type||"school"))?SCH:GEN;
 const short=t=>t.replace(/^The /,"").replace(/ school$/,"");
 const SPARK={
- flip(p,n){const f=FLIP[p.c.flip++%FLIP.length];return addNote(p,"flip",f.t,`Flipped ${f.c}. `+(p.bold>=50?f.bold:f.safe),[n.id])},
- borrow(p,n,s){const b=s>=0?BORROW[s]:BORROW[p.c.borrow++%BORROW.length];return addNote(p,"borrow",b.t,`Borrowed from ${b.c}. `+(p.focus>=50?b.ae:b.fn),[n.id])},
+ flip(p,n){const F=FB(p).FLIP,f=F[p.c.flip++%F.length];return addNote(p,"flip",f.t,`Flipped ${f.c}. `+(p.bold>=50?f.bold:f.safe),[n.id])},
+ borrow(p,n,s){const i=s>=0?s:p.c.borrow++%BORROW.length,b=FB(p).BORROW[i];return addNote(p,"borrow",b.t,`Borrowed from ${BORROW[i].c}. `+(p.focus>=50?b.ae:b.fn),[n.id])},
  argue(p,n){const a=ARGUE[p.c.argue++%ARGUE.length];return addNote(p,"argue",a.t,a.x,[n.id])},
- combine(p,a,b){const pair=[a.kind,b.kind].sort().join();return addNote(p,"combine",`${short(a.t)} + ${short(b.t)}`,pair==="bold,brief"?"The classroom block is lifted one storey, so the park can run underneath it.":`Keep the main move of “${a.t}” and add the best part of “${b.t}”.`,[a.id,b.id])}};
+ combine(p,a,b){const pair=[a.kind,b.kind].sort().join();return addNote(p,"combine",`${short(a.t)} + ${short(b.t)}`,pair==="bold,brief"&&FB(p)===SCH?"The classroom block is lifted one storey, so the park can run underneath it.":`Keep the main move of “${a.t}” and add the best part of “${b.t}”.`,[a.id,b.id])}};
 const ACT={
  in(){if(GOOGLE){location.href=SB+"/auth/v1/authorize?provider=google&redirect_to="+encodeURIComponent(location.origin+location.pathname);return}S.user={name:"You"};go(1)},guest(){S.user={name:"Guest"};go(1)},
  out(){try{localStorage.removeItem("bot1-s")}catch(e){}S.user=null;S.cur=null;go(0)},
@@ -728,7 +793,7 @@ const ACT={
  unsk(){S.sk="";render(true)},
  place(){const p=P(),sk=S.sk||"",v=(document.getElementById("mv").value||"").trim()||(sk?"My sketch, with no words yet.":"");if(!v){document.getElementById("mv").focus();return}
   S.nb=1;const w=v.split(/\s+/),own=addNote(p,"own",w.slice(0,5).join(" ")+(w.length>5?"…":""),v,[]);if(sk)own.im=sk;p.sel=[own.id];S.draft="";S.sk="";
-  think(async()=>{const d=await ask("first",Object.assign(ctx(p),{move:v},sk?{sketch:sk}:{})),ok=d&&d.brief&&d.bold&&str(d.brief.t)&&str(d.brief.x)&&str(d.bold.t)&&str(d.bold.x),a=ok?d.brief:BASE.brief,b=ok?d.bold:BASE.bold;
+  think(async()=>{const d=await ask("first",Object.assign(ctx(p),{move:v},sk?{sketch:sk}:{})),ok=d&&d.brief&&d.bold&&str(d.brief.t)&&str(d.brief.x)&&str(d.bold.t)&&str(d.bold.x),a=ok?d.brief:FB(p).BASE.brief,b=ok?d.bold:FB(p).BASE.bold;
    const n1=addNote(p,"brief",a.t,a.x,[own.id]),n2=addNote(p,"bold",b.t,b.x,[own.id]);if(ok){n1.nw=nwv(a.new);n2.nw=nwv(b.new);if(str(d.sk))p.skd=String(d.sk).slice(0,300);S.say=str(d.say)?String(d.say).slice(0,80):SAY.first}else{n1.pre=n2.pre=1;S.say=SAY.first;miss()}return n2})},
  pick(e){S.nudge=0;const p=P(),id=+e.dataset.id,i=p.sel.indexOf(id);if(i>=0)p.sel.splice(i,1);else{p.sel.push(id);if(p.sel.length>2)p.sel.shift()}render(true)},
  mine(){S.add=!S.add;render(true);const t=document.getElementById("mn");t&&t.focus()},
@@ -737,7 +802,10 @@ const ACT={
  spark(e){const p=P(),k=e.dataset.k,a=N(p,p.sel[0]),b=N(p,p.sel[1]),si=e.dataset.s===undefined?-1:+e.dataset.s;S.far=0;S.nudge=0;think(async()=>{const d=await ask(k,Object.assign(ctx(p),{note:{t:a.t,x:a.x},other:b?{t:b.t,x:b.x}:null},si>=0?{source:BORROW[si].c}:{}));
    const ok=d&&str(d.t)&&str(d.x),n=ok?addNote(p,k,d.t,d.x,k==="combine"?[a.id,b.id]:[a.id]):k==="combine"?SPARK.combine(p,a,b):SPARK[k](p,a,si);if(ok){n.nw=nwv(d.new);S.say=str(d.say)?String(d.say).slice(0,80):SAY[k]}else{n.pre=1;S.say=SAY[k];miss()}p.sel=[n.id];return n})},
  rm(){const p=P(),n=N(p,S.read);S.read=null;if(!n||(n.kind==="own"&&!n.mine)||p.saved)return render(true);p.notes.forEach(q=>{if(q.par.includes(n.id))q.par=[...new Set(q.par.filter(i=>i!==n.id).concat(n.par))]});p.notes=p.notes.filter(q=>q!==n);p.sel=p.sel.filter(i=>i!==n.id);if(p.pick===n.id)p.pick=null;toast("Note removed")},
- async plain(){const p=P();S.busy=1;S.t0=Date.now();render(true);const d=await ask("plain",ctx(p));p.plain=d&&str(d.t)&&str(d.x)?{t:d.t,x:d.x}:Object.assign({pre:1},PLAINX);S.busy=0;render(true);const e=document.getElementById("pl");e&&e.scrollIntoView({block:"nearest",behavior:"smooth"})},
+ rate(e){const p=P();p.rate=p.rate||{};const r=p.rate[p.pick]=p.rate[p.pick]||{},q=e.dataset.q,v=+e.dataset.v;if(r[q]===v)delete r[q];else r[q]=v;render(true)},
+ verdict(e){const p=P();p.verdict=p.verdict===e.dataset.v?null:e.dataset.v;render(true)},
+ sheet(){window.print()},
+ async plain(){const p=P();S.busy=1;S.t0=Date.now();render(true);const d=await ask("plain",ctx(p));p.plain=d&&str(d.t)&&str(d.x)?{t:d.t,x:d.x}:Object.assign({pre:1},FB(p).PLAINX);S.busy=0;render(true);const e=document.getElementById("pl");e&&e.scrollIntoView({block:"nearest",behavior:"smooth"})},
  async draw(){const p=P(),n=N(p,p.sel[0]),f=FIRMS[p.firm];p.chk=p.chk||{};
   if(!S.nudge&&!p.notes.some(q=>["flip","argue","borrow","combine"].includes(q.kind))){S.nudge=1;render(true);return}S.nudge=0;
   if(!p.chk[n.id]){S.busy=1;S.t0=Date.now();render(true);const d=await ask("check",Object.assign(ctx(p),{note:{t:n.t,x:n.x},firm:f.n+". "+f.d}));if(okCheck(d))p.chk[n.id]=d;S.busy=0}
