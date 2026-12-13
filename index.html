@@ -28,7 +28,7 @@
 }
 *{box-sizing:border-box}
 html,body{margin:0}
-body{font:17px/1.45 var(--font);color:var(--ink);background:var(--canvas);min-height:100vh}
+body{font:17px/1.45 var(--font);color:var(--ink);background:var(--canvas);min-height:100vh;display:flow-root}
 main{margin:0 16px 16px;padding:16px;border-radius:28px;min-height:calc(100vh - 112px);background-color:var(--sheet);
   background-image:radial-gradient(circle,var(--dot) 1px,transparent 1.5px);background-size:var(--gap) var(--gap)}
 [data-look=sketch] main{background-image:radial-gradient(circle,var(--dot) 1.6px,transparent 1.9px);border-radius:8px}
@@ -81,12 +81,13 @@ main.enter-b>:first-child{animation:inB .28s cubic-bezier(.2,.7,.2,1) both}
 .who{display:flex;align-items:center;gap:8px;font-size:15px;white-space:nowrap}
 .who i{width:32px;height:32px;border-radius:50%;background:var(--n-borrow);color:#1C1C1E;display:grid;place-items:center;font-style:normal;font-weight:700}
 /* welcome */
-.hello{max-width:1240px;margin:0 auto;padding:48px 16px 16px;text-align:center}
-.hello h1{font-size:clamp(40px,6vw,76px);line-height:1.06}
-.hello .lead{font-size:22px;line-height:1.4;color:var(--muted);max-width:520px;margin:24px auto 32px}
-.hello .cta{display:grid;gap:12px;max-width:440px;margin:0 auto 16px}
+.home{height:calc(100vh - 112px);min-height:0;overflow:hidden;display:flex}
+.hello{flex:1;max-width:1240px;margin:0 auto;padding:24px 16px 0;text-align:center;display:flex;flex-direction:column;min-height:0}
+.hello h1{font-size:clamp(36px,5.2vw,68px);line-height:1.06}
+.hello .lead{font-size:22px;line-height:1.4;color:var(--muted);max-width:520px;margin:16px auto 24px}
+.hello .cta{display:grid;gap:12px;width:100%;max-width:440px;margin:0 auto 12px}
 .hello .btn{width:100%}
-.hello svg{width:100%;height:auto;display:block;margin-top:8px}
+.hello svg{flex:1 1 0;min-height:0;height:0;width:100%;display:block;margin-top:8px}
 /* your work */
 .work{max-width:1200px;margin:16px auto;display:grid;grid-template-columns:1fr 1fr;gap:32px}
 .work section{padding:32px}
@@ -94,6 +95,10 @@ main.enter-b>:first-child{animation:inB .28s cubic-bezier(.2,.7,.2,1) both}
 .list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .item{width:100%;text-align:left;display:flex;align-items:center;gap:16px;padding:16px;min-height:72px;border:var(--bw) solid var(--line);border-radius:12px;background:var(--panel);cursor:pointer}
 .item:hover{background:var(--soft)}
+.it{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.it .item{flex:1;min-width:0;width:auto}
+.it .btn{min-height:44px}
+.sure{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-left:auto}
 .item b{display:block}
 .item .go{margin-left:auto;font-weight:600;white-space:nowrap}
 .chip{width:40px;height:40px;border-radius:8px;flex:none;background:var(--kc,var(--n-own))}
@@ -220,7 +225,9 @@ input[type=range]{width:100%;height:44px;accent-color:var(--wire);margin:0}
 @media (max-width:960px){
   main{margin:0 8px 8px;padding:8px;border-radius:16px}
   .work,.sketch{grid-template-columns:1fr}
-  .hello{padding:24px 8px}
+  .home{height:auto;overflow:visible;display:block}
+  .hello{padding:24px 8px;display:block}
+  .hello svg{height:auto}
   .studio,.studio.nb{grid-template-columns:1fr;height:auto}
   .table{height:70vh}
   .link{display:none}
@@ -352,6 +359,7 @@ function view(shape,cond){
  <path d="M0 364h800v136H0z" fill="${C.g}"/>${b}${glow}<path d="M0 364h800" stroke="${C.ln}" stroke-width="2"/>${tree(40,440,1.3)}${rain}</svg>`}
 
 /* screens */
+const delBtn=p=>S.del===p.id?`<span class="sure"><span class="small">Delete it for good?</span><button class="btn" data-act="delyes" data-id="${p.id}">Yes, delete</button><button class="btn quiet" data-act="delno">Keep</button></span>`:`<button class="btn quiet" data-act="del" data-id="${p.id}" aria-label="Delete ${esc(p.name)}">Delete</button>`;
 function topBar(){const p=P(),u=S.user;
  const back=S.scr===2?`<button class="btn quiet" data-act="back">‹ Your work</button>`:S.scr===3?`<button class="btn quiet" data-act="back">‹ ${S.from===2?"The table":"Your work"}</button>`:"";
  const can=i=>i<S.scr&&(i===0||(i===1&&u)||(i===2&&S.from===2&&p&&!p.saved));
@@ -360,16 +368,16 @@ function topBar(){const p=P(),u=S.user;
  <button class="btn quiet" data-act="look">Look: Studio</button>
  ${u?`<div class="who"><i aria-hidden="true">${esc(u.name[0])}</i><span>${esc(u.name)}</span></div><button class="btn quiet" data-act="out">Sign out</button>`:""}</header>`}
 const SCR=[
-()=>`<main><div class="hello"><h1>Your idea first.<br>Bot builds on it.</h1>
+()=>`<main class="home"><div class="hello"><h1>Your idea first.<br>Bot builds on it.</h1>
  <p class="lead">The working board where architects and Bot think, argue and draw together</p>
  ${S.user?`<div class="cta"><button class="btn main" data-act="work">Go to your work</button></div><p class="small">You are signed in as ${esc(S.user.name)}.</p>`:`<div class="cta"><button class="btn main" data-act="in">Sign in with Google</button><button class="btn" data-act="guest">Try as a guest</button></div>
- <p class="small">Sample build. Sign-in is not connected yet, so both buttons let you straight in.</p>`}${HERO}</div></main>`,
+ <p class="small">${GOOGLE?"Sign in with your Google account, or look around as a guest.":"Google sign-in is not connected yet, so both buttons let you straight in."}</p>`}${HERO}</div></main>`,
 ()=>{const mine=S.projects.filter(p=>!p.saved),saved=S.projects.filter(p=>p.saved).sort((a,b)=>b.at-a.at);
  return `<main><div class="work"><section class="panel"><header><div><h2>Still growing</h2><p class="small">Ideas you have not finished yet.</p></div><button class="btn main" data-act="new">New idea</button></header>
- ${mine.length?`<ul class="list">${mine.map(p=>`<li><button class="item" data-act="open" data-id="${p.id}"><span class="chip" ></span><span><b>${esc(p.name)}</b><span class="small">${p.notes.length} note${p.notes.length===1?"":"s"} on the table · ${when(p.at)}</span></span><span class="go">Continue ›</span></button></li>`).join("")}</ul>`
+ ${mine.length?`<ul class="list">${mine.map(p=>`<li class="it"><button class="item" data-act="open" data-id="${p.id}"><span class="chip" ></span><span><b>${esc(p.name)}</b><span class="small">${p.notes.length} note${p.notes.length===1?"":"s"} on the table · ${when(p.at)}</span></span><span class="go">Continue ›</span></button>${delBtn(p)}</li>`).join("")}</ul>`
   :`<p class="empty small">Nothing here yet. Press <b>New idea</b> to start one.</p>`}</section>
  <section class="panel"><header><div><h2>Saved</h2><p class="small">Finished ideas, by name and by who made them.</p></div></header>
- <ul class="list">${saved.map(p=>{const n=N(p,p.pick);return `<li><button class="item" data-act="see" data-id="${p.id}"><span class="chip k-${n.kind}"></span><span><b>${esc(p.name)}</b><span class="small">${esc(p.by)} · ${when(p.at)}${p.sample?" · sample":""}</span></span><span class="go">Open ›</span></button></li>`}).join("")}</ul></section></div></main>`},
+ <ul class="list">${saved.map(p=>{const n=N(p,p.pick);return `<li class="it"><button class="item" data-act="see" data-id="${p.id}"><span class="chip k-${n.kind}"></span><span><b>${esc(p.name)}</b><span class="small">${esc(p.by)} · ${when(p.at)}${p.sample?" · sample":""}</span></span><span class="go">Open ›</span></button>${p.sample||p.by!==S.user.name?"":delBtn(p)}</li>`}).join("")}</ul></section></div></main>`},
 ()=>{const p=P(),L=lay(p),sel=p.sel,one=sel.length===1,two=sel.length===2,busy=S.busy;
  const wires=p.notes.map(n=>n.par.map(i=>{const a=L.pos[i],b=L.pos[n.id];if(!a||!b)return"";const x1=a.x+NW,y1=a.y+NH/2,x2=b.x-6,y2=b.y+NH/2,m=(x2-x1)/2;const dm=(x,y)=>`<path class="dm" d="M${x-6} ${y}l6-6 6 6-6 6z"/>`;return `<path class="w" d="M${x1+8} ${y1}C${x1+m} ${y1} ${x2-m} ${y2} ${x2-6} ${y2}"/>`+dm(x1+8,y1)+dm(x2-6,y2)}).join("")).join("");
  const notes=p.notes.map(n=>`<div class="note k-${n.kind}${sel.includes(n.id)?" on":""}" data-id="${n.id}" style="left:${L.pos[n.id].x}px;top:${L.pos[n.id].y}px"><button class="pk" data-act="pick" data-id="${n.id}" aria-pressed="${sel.includes(n.id)}"><span class="tick" aria-hidden="true">✓</span><span class="tag">${esc(n.lbl)}</span><b>${esc(n.t)}</b><p>${esc(n.x)}</p></button><button class="op" data-act="read" data-id="${n.id}" aria-label="Open the note ${esc(n.t)} in full">Open ›</button></div>`).join("");
@@ -426,7 +434,7 @@ function render(keepScroll){const tb=document.getElementById("tb"),sx=tb&&keepSc
  const t2=document.getElementById("tb");if(t2&&sx){t2.scrollLeft=sx[0];t2.scrollTop=sx[1]}
  if(S.dir){const m=document.querySelector("main");m&&m.classList.add(S.dir>0?"enter-f":"enter-b");S.dir=0}keep()}
 const fit=el=>(el?[el]:[...document.querySelectorAll(".row textarea")]).forEach(t=>{t.style.height="auto";t.style.height=t.scrollHeight+"px"});
-function go(n){S.read=null;S.dir=n>S.scr?1:-1;S.scr=n;render();window.scrollTo(0,0)}
+function go(n){S.read=null;S.del=null;S.dir=n>S.scr?1:-1;S.scr=n;render();window.scrollTo(0,0)}
 const SB="https://xhktebltkslxzgugdnam.supabase.co",PK="sb_publishable_9cLeuAPU6FVXlL6mDpvtcQ_7BJ1MfRk";
 const str=v=>typeof v==="string"&&v.trim().length>0,strs=(a,n)=>Array.isArray(a)&&a.length>=n&&a.every(str);
 async function sess(){let t=null;try{t=JSON.parse(localStorage.getItem("bot1-s"))}catch(e){}
@@ -458,11 +466,13 @@ const SPARK={
  argue(p,n){const a=ARGUE[p.c.argue++%ARGUE.length];return addNote(p,"argue",a.t,a.x,[n.id])},
  combine(p,a,b){const pair=[a.kind,b.kind].sort().join();return addNote(p,"combine",`${short(a.t)} + ${short(b.t)}`,pair==="bold,brief"?"The classroom block is lifted one storey, so the park can run underneath it.":`Keep the main move of “${a.t}” and add the best part of “${b.t}”.`,[a.id,b.id])}};
 const ACT={
- in(){S.user={name:"You"};go(1)},guest(){S.user={name:"Guest"};go(1)},
- out(){S.user=null;S.cur=null;go(0)},
+ in(){if(GOOGLE){location.href=SB+"/auth/v1/authorize?provider=google&redirect_to="+encodeURIComponent(location.origin+location.pathname);return}S.user={name:"You"};go(1)},guest(){S.user={name:"Guest"};go(1)},
+ out(){try{localStorage.removeItem("bot1-s")}catch(e){}S.user=null;S.cur=null;go(0)},
  read(e){S.read=+e.dataset.id;render(true)},unread(){S.read=null;render(true)},nb(){S.nb=!S.nb;render(true)},
  look(){toast("Sketchbook look is coming soon")},
- home(){go(0)},work(){S.cur=null;go(1)},
+ home(){go(0)},
+ del(e){S.del=e.dataset.id;render(true)},delno(){S.del=null;render(true)},
+ delyes(e){S.projects=S.projects.filter(q=>q.id!==e.dataset.id);S.del=null;render(true)},work(){S.cur=null;go(1)},
  nav(e){const n=+e.dataset.n;if(n===1)S.cur=null;go(n)},
  new(){const p=blank("Untitled school",S.user.name);S.projects.unshift(p);S.cur=p.id;S.draft="";go(2)},
  open(e){S.cur=e.dataset.id;S.draft="";go(2)},
@@ -489,6 +499,13 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-act]");if(
 document.addEventListener("input",e=>{const t=e.target,p=P();if(t.id==="mv"){S.draft=t.value;return}if(!p)return;if(t.id==="sc"){p.scene=p.scene||{};p.scene[p.pick]=t.value;keep();return}
  if(t.dataset.b)p.brief[t.dataset.b]=t.value;else if(t.dataset.f==="name")p.name=t.value.replace(/\n/g," ")||"Untitled";else if(t.dataset.f)p[t.dataset.f]=+t.value;if(t.matches(".row textarea"))fit(t);keep()});
 document.addEventListener("cancel",()=>{S.read=null;render(true)},true);
+let GOOGLE=false;
+fetch(SB+"/auth/v1/settings",{headers:{apikey:PK}}).then(r=>r.json()).then(j=>{GOOGLE=!!(j.external&&j.external.google);if(S.scr===0)render(true)}).catch(()=>{});
+(()=>{const h=new URLSearchParams(location.hash.slice(1));if(h.get("error_description")){history.replaceState(null,"",location.pathname);setTimeout(()=>toast("Google sign-in did not finish. Try again, or go in as a guest."),300);return}
+ const at=h.get("access_token");if(!at)return;
+ try{localStorage.setItem("bot1-s",JSON.stringify({at,rt:h.get("refresh_token"),exp:+h.get("expires_at")||Date.now()/1000+3000}))}catch(e){}
+ history.replaceState(null,"",location.pathname);S.user={name:"You"};S.scr=1;
+ fetch(SB+"/auth/v1/user",{headers:{apikey:PK,Authorization:"Bearer "+at}}).then(r=>r.json()).then(u=>{const m=u.user_metadata||{},nm=String(m.full_name||m.name||u.email||"You").split(/[ @]/)[0];S.projects.forEach(q=>{if(!q.sample&&q.by==="You")q.by=nm});S.user={name:nm};render(true)}).catch(()=>{})})();
 render();
 </script>
 </body>
