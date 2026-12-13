@@ -10,7 +10,7 @@ The architect makes the first move. Bot pushes it further, argues back, and draw
 
 1. **Welcome.** One button: start as a guest.
 2. **Your work.** Ideas still growing on the left, saved ideas on the right, by name and by who made them. Saved always shows one live example, so nobody starts on an empty page.
-3. **Studio.** A working board with six stages across the top: Discover, Explore, Challenge, Develop, Evaluate, Confirm. Finished stages get a coloured tick, and a score line counts stages, notes and sparks. The brief sits on the left. You write your own first move, or add a sketch that Bot reads and keeps in mind for every later step, then Bot adds one idea closer to the brief and one bolder. Four sparks develop any note: flip a limit, borrow from far away, argue against it, combine two. For borrow from far away, you pick the place Bot looks: hawker centre, reef, port, theatre, beehive, ship, or surprise me. After each move Bot adds a short remark, a meter shows how new the picked note is, and a small line suggests the next spark to try. Two sliders steer Bot. Open any Bot note to remove it. When you pick the one to draw, you can say why in your own words, and that reason shows on the Sketch page. Every note stays on the board, joined to the one it grew from.
+3. **Studio.** A working board with six stages across the top: Discover, Explore, Challenge, Develop, Evaluate, Confirm. Finished stages get a coloured tick, and a score line counts stages, notes and sparks. The brief sits on the left, including the location (with a small map) and the plot size, and folds away once your first move is down so the board gets the room. You write your own first move, or add a sketch that Bot reads and keeps in mind for every later step, then Bot adds one idea closer to the brief and one bolder. Four sparks develop any note: flip a limit, borrow from far away, argue against it, combine two. For borrow from far away, you pick the place Bot looks: hawker centre, reef, port, theatre, beehive, ship, or surprise me. After each move Bot adds a short remark, a meter shows how new the picked note is, and a small line suggests the next spark to try. Two sliders steer Bot. Open any Bot note to remove it. If you try to draw before playing any spark, the app asks you to test the idea first, though you can draw anyway. When you pick the one to draw, you can say why in your own words, and that reason shows on the Sketch page. Every note stays on the board, joined to the one it grew from.
 4. **Sketch.** A picture of the chosen idea by day, at night and in rain, which you can download, with the creative journey from your first move, who did what, a comparison with what a plain AI says for the same brief, a novelty score, whether your firm could build it, what is fact and what is a guess, and one weak spot with a fix.
 
 ## Where it stands
@@ -25,6 +25,10 @@ The architect makes the first move. Bot pushes it further, argues back, and draw
 - While Bot works, a timer at the top shows how many seconds it has taken.
 - There is a daily limit on how much each person, and the whole group, can ask Bot.
 - It is built for a Mac-sized screen. It works on a phone, but that is second-best.
+
+## Testing so far
+
+Round one, 13 Dec: a practising architect ran four projects of her own. She asked for a more prominent board, plot size and a real location, and more visuals inside the work. She also never played a spark, which led to the nudge before drawing. Plot size, location with a map, the wider board and the nudge are built. Massing and section views and visual starter prompts are not built yet.
 
 ## How to run it
 

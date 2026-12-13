@@ -115,7 +115,7 @@ main.enter-b>:first-child{animation:inB .28s cubic-bezier(.2,.7,.2,1) both}
 [data-look=sketch] .chip{border:2px solid var(--ink)}
 .empty{padding:32px 16px;text-align:center;border:1px dashed var(--muted);border-radius:12px}
 /* studio */
-.studio{display:grid;grid-template-columns:300px minmax(0,1fr) 304px;gap:16px;height:calc(100vh - 144px);min-height:560px}
+.studio{display:grid;grid-template-columns:256px minmax(0,1fr) 280px;gap:16px;height:calc(100vh - 144px);min-height:560px}
 .col{padding:16px;overflow:auto}
 .col h2{margin-bottom:4px}
 .col>.small{margin-bottom:16px}
@@ -149,7 +149,9 @@ dialog p{line-height:1.5;margin-bottom:24px}
 .row span{display:block;font-size:15px;color:var(--muted)}
 .row textarea,.row select{display:block;width:100%;border:0;background:transparent;padding:0;font-size:17px;line-height:1.35;font-weight:600;resize:none;overflow:hidden;min-height:24px}
 .row select{min-height:32px;cursor:pointer}
-.studio.nb{grid-template-columns:minmax(0,1fr) 304px}
+.studio.nb{grid-template-columns:minmax(0,1fr) 280px}
+.mapw{margin:4px 0 12px 28px}.mapw iframe{width:100%;height:140px;border:var(--bw) solid var(--line);border-radius:10px;display:block;background:var(--soft)}.mapw a{font-size:13px;color:var(--muted)}
+.row textarea::placeholder{color:var(--muted);font-weight:400}
 .mid2{display:flex;flex-direction:column;min-width:0;min-height:0;gap:8px}
 .mid2 .table{flex:1;min-height:0}
 .guide{display:flex;align-items:center;gap:8px;min-height:44px}
@@ -182,7 +184,7 @@ dialog p{line-height:1.5;margin-bottom:24px}
 @media (max-width:960px){.sband{flex-direction:column;align-items:flex-start;gap:12px;padding:16px}.sband h1{font-size:28px}.studio{height:auto}}
 .guide{align-items:flex-start}
 .guide ol{gap:8px}
-.gw{min-width:0}
+.gw{min-width:0;flex:1}.sband .guide{display:flex;gap:12px;align-items:center}.sband .guide>.btn{flex:none;white-space:nowrap}
 .gh{font-size:15px;color:var(--muted);margin:6px 0 0 12px}
 .gh b{color:var(--ink)}
 .guide ol.six{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;max-width:900px;flex-wrap:nowrap}
@@ -280,6 +282,7 @@ a.btn{text-decoration:none;color:inherit}
 input[type=range]{width:100%;height:44px;accent-color:var(--wire);margin:0}
 .dock{position:fixed;left:50%;bottom:32px;transform:translateX(-50%);z-index:6;display:flex;align-items:center;gap:16px;padding:8px 8px 8px 24px;max-width:calc(100vw - 32px);box-shadow:var(--float)}
 .dock p{font-size:15px;min-width:0}
+.dock.ng p{max-width:360px}.dock.ng .btn{white-space:nowrap;flex:none}
 .dock.wy .btn{white-space:nowrap;flex:none}.dock.wy p{max-width:240px}
 .whyi{font:inherit;font-size:15px;min-height:44px;width:260px;padding:0 12px;border:var(--bw) solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
 .whyi::placeholder{color:var(--muted)}
@@ -418,12 +421,13 @@ input[type=range]{width:100%;height:44px;accent-color:var(--wire);margin:0}
 <script>
 const esc=t=>String(t==null?"":t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const NW=248,NH=260;
-const BGROUPS=[["The site",["sur","plot","face"]],["The building",["type","size","parts","style"]],["The rules",["rules"]]];
+const BGROUPS=[["The site",["loc","area","sur","plot","face"]],["The building",["type","size","parts","style"]],["The rules",["rules"]]];
 const FIRMS=[
  {n:"Northlight Studio",d:"Small studio. Homes and shops.",fit:"Not on their own",why:"They have not built a school before."},
  {n:"Harbour & Finch",d:"Large practice. Public buildings.",fit:"Yes",why:"Schools are their everyday work."},
  {n:"Fieldwork",d:"Landscape-led. Parks and campuses.",fit:"Partly",why:"Strong on the outdoor parts, newer to classroom blocks."}];
-const BRIEF=[["type","Building","School"],["sur","Around the plot","A park and low-rise homes"],["plot","The plot","Sloping"],["face","Long side faces","North–south"],
+const PH={loc:"e.g. Indiranagar, Bangalore",area:"e.g. 30 × 40 m, or 1,200 m²"};
+const BRIEF=[["loc","Location",""],["area","Plot size",""],["type","Building","School"],["sur","Around the plot","A park and low-rise homes"],["plot","The plot","Sloping"],["face","Long side faces","North–south"],
  ["size","Size","3 storeys, 1,200 students"],["parts","Must have","Hall, library, canteen, sports field"],["style","Style","Tropical"],["rules","Fixed rules","Classrooms face north–south. Keep the existing trees."]];
 const LBL={own:"Your move",brief:"Bot · closer to the brief",bold:"Bot · bolder",flip:"Bot · flipped a limit",borrow:"Bot · borrowed",argue:"Bot · pushes back",combine:"Bot · combined",fix:"Fix"};
 const SAMPLE_MOVE="Put the classrooms along the top of the slope, and let the hall and canteen step down towards the park.";
@@ -488,14 +492,14 @@ const IC={back:'<path d="M15 5l-7 7 7 7"/>',bin:'<path d="M4 7h16M10 7V4h4v3M6 7
  person:'<circle cx="12" cy="8" r="4"/><path d="M4 20c1.500-4 5-5.500 8-5.500s6.500 1.500 8 5.500"/>',plus:'<path d="M12 5v14M5 12h14"/>',pencil:'<path d="M4 20l1-4L16 5l3 3L8 19l-4 1zM14 7l3 3"/>',bookmark:'<path d="M6 4h12v16l-6-4-6 4z"/>',
  expand:'<path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/>',collapse:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M16 10l-2 2 2 2"/>',
  sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.500 1.500M17.500 17.500L19 19M19 5l-1.500 1.500M6.500 17.500L5 19"/>',moon:'<path d="M20 14.500A8 8 0 119.500 4a6.500 6.500 0 0010.500 10.500z"/>',rain:'<path d="M7 15a4 4 0 010-8 5.500 5.500 0 0110.500 1.500A3.300 3.300 0 0117 15zM8 18l-1 3M12 18l-1 3M16 18l-1 3"/>',
- flip:'<path d="M4 8h13l-3-3M20 16H7l3 3"/>',stall:'<path d="M3 10l2-5h14l2 5M3 10a3 3 0 006 0 3 3 0 006 0 3 3 0 006 0M5 13v7h14v-7"/>',reef:'<path d="M12 21v-7M12 14c0-4-4-4-4-9M12 14c0-4 4-4 4-9M12 17c-3 0-5-2-6-5M12 17c3 0 5-2 6-5M4 21h16"/>',boxes:'<path d="M3 13h8v7H3zM13 13h8v7h-8zM8 4h8v7H8z"/>',stage:'<path d="M3 4h18M5 4v16M19 4v16M5 4c0 5 2 8 5 9M19 4c0 5-2 8-5 9M3 20h18"/>',hive:'<path d="M12 3l7 4v8l-7 4-7-4V7zM12 8l3 2v4l-3 2-3-2v-4z"/>',ship:'<path d="M3 15h18l-3 5H6zM7 15v-5h10v5M12 10V4M12 5l5 3"/>',dice:'<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9v.1M15 9v.1M12 12v.1M9 15v.1M15 15v.1"/>',far:'<path d="M5 19L19 5M10 5h9v9"/>',argue:'<path d="M4 5h16v11H10l-5 4v-4H4zM12 8v3.500M12 13.800v.2"/>',merge:'<circle cx="9" cy="12" r="5"/><circle cx="15" cy="12" r="5"/>',
+ flip:'<path d="M4 8h13l-3-3M20 16H7l3 3"/>',map:'<path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14"/>',stall:'<path d="M3 10l2-5h14l2 5M3 10a3 3 0 006 0 3 3 0 006 0 3 3 0 006 0M5 13v7h14v-7"/>',reef:'<path d="M12 21v-7M12 14c0-4-4-4-4-9M12 14c0-4 4-4 4-9M12 17c-3 0-5-2-6-5M12 17c3 0 5-2 6-5M4 21h16"/>',boxes:'<path d="M3 13h8v7H3zM13 13h8v7h-8zM8 4h8v7H8z"/>',stage:'<path d="M3 4h18M5 4v16M19 4v16M5 4c0 5 2 8 5 9M19 4c0 5-2 8-5 9M3 20h18"/>',hive:'<path d="M12 3l7 4v8l-7 4-7-4V7zM12 8l3 2v4l-3 2-3-2v-4z"/>',ship:'<path d="M3 15h18l-3 5H6zM7 15v-5h10v5M12 10V4M12 5l5 3"/>',dice:'<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9v.1M15 9v.1M12 12v.1M9 15v.1M15 15v.1"/>',far:'<path d="M5 19L19 5M10 5h9v9"/>',argue:'<path d="M4 5h16v11H10l-5 4v-4H4zM12 8v3.500M12 13.800v.2"/>',merge:'<circle cx="9" cy="12" r="5"/><circle cx="15" cy="12" r="5"/>',
  plan:'<rect x="4" y="4" width="16" height="16" rx="1"/><path d="M4 12h9M13 4v16M13 15h7"/>',eye:'<path d="M2 12s3.500-6.500 10-6.500S22 12 22 12s-3.500 6.500-10 6.500S2 12 2 12z"/><circle cx="12" cy="12" r="2.500"/>',shield:'<path d="M12 3l7 3v6c0 4.500-3 7.500-7 9-4-1.500-7-4.500-7-9V6z"/>',bolt:'<path d="M13 3L5 13h6l-1 8 8-10h-6z"/>',
  pin:'<path d="M12 21s7-6 7-11a7 7 0 10-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.500"/>',slope:'<path d="M3 19h18M3 19L21 8v11"/>',compass:'<circle cx="12" cy="12" r="9"/><path d="M15.500 8.500l-2 5-5 2 2-5z"/>',
  building:'<path d="M5 21V5l8-2v18M13 9h6v12M3 21h18M8 8h2M8 12h2M8 16h2"/>',ruler:'<path d="M3 17L17 3l4 4L7 21zM7 13l2 2M10 10l2 2M13 7l2 2"/>',list:'<path d="M10 6h10M10 12h10M10 18h10M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/>',
  leaf:'<path d="M5 19c0-9 5-14 15-14 0 10-5 15-14 14M5 19c3-5 6-8 10-10"/>',lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/>',tag:'<path d="M4 4h8l8 8-8 8-8-8z"/><circle cx="8.500" cy="8.500" r="1.200"/>',case:'<rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V5h6v3M3 13h18"/>',
  warn:'<path d="M12 4l9 16H3zM12 10v4M12 17v.2"/>',wrench:'<path d="M15 5.500a4 4 0 004 5L10.500 19a2.100 2.100 0 01-3-3L16 7.500"/><path d="M15 5.500l3 3"/>'};
 Object.keys(IC).forEach(k=>{IC[k]=IC[k].replace(/(\d)\.(\d)00/g,"$1.$2")});
-const RI={sur:"pin",plot:"slope",face:"compass",type:"building",size:"ruler",parts:"list",style:"leaf",rules:"lock"};
+const RI={loc:"map",area:"plan",sur:"pin",plot:"slope",face:"compass",type:"building",size:"ruler",parts:"list",style:"leaf",rules:"lock"};
 const isDark=()=>S.theme?S.theme==="dark":matchMedia("(prefers-color-scheme:dark)").matches;
 function applyTheme(){if(S.theme)document.documentElement.dataset.theme=S.theme;else delete document.documentElement.dataset.theme}
 const TOOLS=`<svg viewBox="0 0 420 104" preserveAspectRatio="xMaxYMid slice"><g fill="none" stroke="var(--wire)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
@@ -603,12 +607,13 @@ const SCR=[
   <p class="small" style="margin-top:16px">Bot waits for you. It only adds ideas after yours is down.</p></div>`;
  const sp=(k,ic,bg,n,s,ok)=>`<button class="spark" data-act="spark" data-k="${k}" ${ok&&!busy?"":"disabled"}><i style="background:var(--n-${bg})" aria-hidden="true">${ic}</i><span><b>${n}</b><small>${s}</small></span></button>`;
  const hint=busy?"Bot is thinking…":!p.notes.length?"Write your first move to begin.":one?`“${esc(N(p,sel[0]).t)}” is picked.`:two?"Two notes picked. Combine them, or pick just one to draw.":"Pick a note to work on.";
+ const DOCK=`<div class="dock panel${one&&p.notes.length>1&&!busy?" wy":""}"><p aria-live="polite">${hint}</p>${one&&p.notes.length>1&&!busy?`<input class="whyi" type="text" maxlength="160" data-w="${sel[0]}" value="${esc((p.why||{})[sel[0]]||"")}" placeholder="Why this one? (optional)" aria-label="Why did you pick this one? Optional">`:""}<button class="btn main" data-act="draw" ${one&&!busy?"":"disabled"}>${I(IC.pencil)}Draw this one</button></div>`;
  return `<main class="stu"><section class="sband panel" aria-label="The studio"><div class="art" aria-hidden="true">${TOOLS}</div>
  <div class="st"><p class="tag">Studio · ${esc(p.name)}</p><h1>The studio</h1></div>${guide}<i class="strip" aria-hidden="true"></i></section>
  <div class="studio${S.nb?" nb":""}">
  ${S.nb?"":`<aside class="col panel brief" aria-label="The brief"><div class="bh"><h2>The brief</h2><button class="ib" data-act="nb" title="Hide the brief" aria-label="Hide the brief">${I(IC.collapse)}</button></div>
   <label class="row">${I(IC.tag,18)}<span>Name of this idea</span><textarea rows="1" data-f="name">${esc(p.name)}</textarea></label>
-  ${BGROUPS.map(g=>`<h3>${g[0]}</h3>${g[1].map(k=>`<label class="row">${I(IC[RI[k]],18)}<span>${BRIEF.find(b=>b[0]===k)[1]}</span><textarea rows="1" data-b="${k}">${esc(p.brief[k])}</textarea></label>`).join("")}`).join("")}
+  ${BGROUPS.map(g=>`<h3>${g[0]}</h3>${g[1].map(k=>`<label class="row">${I(IC[RI[k]],18)}<span>${BRIEF.find(b=>b[0]===k)[1]}</span><textarea rows="1" data-b="${k}"${PH[k]?` placeholder="${PH[k]}"`:""}>${esc(p.brief[k]||"")}</textarea></label>${k==="loc"&&String(p.brief.loc||"").trim().length>2?`<div class="mapw"><iframe title="Map of ${esc(p.brief.loc)}" loading="lazy" referrerpolicy="no-referrer" src="https://www.google.com/maps?q=${encodeURIComponent(p.brief.loc)}&output=embed"></iframe><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.brief.loc)}" target="_blank" rel="noopener">Open in Google Maps</a></div>`:""}`).join("")}`).join("")}
   <h3>The firm</h3><label class="row">${I(IC.case,18)}<span>Your firm</span><select data-f="firm">${FIRMS.map((f,i)=>`<option value="${i}" ${i==p.firm?"selected":""}>${esc(f.n)}</option>`).join("")}</select></label></aside>`}
  <div class="mid2">
  <section class="table" aria-label="The table" id="tb"><div class="plane" style="width:${p.notes.length?Math.max(L.W,520)+"px":"100%"};height:${Math.max(L.H,420)}px">
@@ -617,11 +622,11 @@ const SCR=[
  <aside class="col panel" aria-label="Sparks"><h2>Sparks</h2><p class="small">${p.notes.length?"Pick a note, then play a spark on it.":"These wake up once your first move is down."}</p>
   ${p.notes.length?(()=>{const m=N(p,sel[0]),v=one&&m?newness(p,m):0,left=[["flip","Flip a limit"],["argue","Argue against it"],["borrow","Borrow from far away"],["combine","Combine two"]].filter(x=>!has(x[0]));return `${S.say?`<p class="say"><b>Bot</b>${esc(S.say)}</p>`:""}<div class="nwm"><span>How new is this</span><b>${one&&m?v:"–"}</b><i aria-hidden="true"><i style="width:${v}%"></i></i><small>${left.length?`Try next: ${left[0][1]}`:"All four sparks played."}</small></div>`})():""}
   <div class="banner" role="status"${S.live===1&&S.say&&p.notes.length?" hidden":""}>${S.live===1?"Bot is live. Its answers are written for your brief.":S.live===0?(/^cap/.test(S.why)?"Today's Bot limit is used up, so these are prepared lines.":"Bot is offline right now, so these are prepared lines."):"Bot answers live when it can reach the AI."}</div>
-  <div class="sg${st===2?" now":""}"><h4>Challenge</h4>${sp("flip",I(IC.flip),"flip","Flip a limit","Make a rule the feature.",one)}${sp("argue",I(IC.argue),"argue","Argue against it","Bot pushes back.",one)}</div><div class="sg${st===3?" now":""}"><h4>Develop</h4><button class="spark" data-act="far" aria-expanded="${S.far&&one?"true":"false"}" ${one&&!busy?"":"disabled"}><i style="background:var(--n-borrow)" aria-hidden="true">${I(IC.far)}</i><span><b>Borrow from far away</b><small>${S.far&&one?"Pick a place below.":"You pick the place."}</small></span></button>${S.far&&one&&!busy?`<div class="tiles"><p>Where should Bot look?</p><div class="tg">${SRC.map((x,i)=>`<button class="tile" data-act="spark" data-k="borrow" data-s="${i}">${I(IC[x[1]],22)}${x[0]}</button>`).join("")}<button class="tile any" data-act="spark" data-k="borrow">${I(IC.dice,18)}Surprise me</button></div></div>`:""}${sp("combine",I(IC.merge),"combine","Combine two","Join two picked notes.",two)}</div>
+  <div class="sg${st===2||S.nudge?" now":""}"><h4>Challenge</h4>${sp("flip",I(IC.flip),"flip","Flip a limit","Make a rule the feature.",one)}${sp("argue",I(IC.argue),"argue","Argue against it","Bot pushes back.",one)}</div><div class="sg${st===3||S.nudge?" now":""}"><h4>Develop</h4><button class="spark" data-act="far" aria-expanded="${S.far&&one?"true":"false"}" ${one&&!busy?"":"disabled"}><i style="background:var(--n-borrow)" aria-hidden="true">${I(IC.far)}</i><span><b>Borrow from far away</b><small>${S.far&&one?"Pick a place below.":"You pick the place."}</small></span></button>${S.far&&one&&!busy?`<div class="tiles"><p>Where should Bot look?</p><div class="tg">${SRC.map((x,i)=>`<button class="tile" data-act="spark" data-k="borrow" data-s="${i}">${I(IC[x[1]],22)}${x[0]}</button>`).join("")}<button class="tile any" data-act="spark" data-k="borrow">${I(IC.dice,18)}Surprise me</button></div></div>`:""}${sp("combine",I(IC.merge),"combine","Combine two","Join two picked notes.",two)}</div>
   <div class="steer"><h3>Steer Bot</h3>
    <label>What matters more<input type="range" min="0" max="100" step="10" data-f="focus" value="${p.focus}" aria-label="From function to looks"><span class="ends"><span>${I(IC.plan,16)}Function</span><span>Looks${I(IC.eye,16)}</span></span></label>
    <label>How far to push<input type="range" min="0" max="100" step="10" data-f="bold" value="${p.bold}" aria-label="From safe to bold"><span class="ends"><span>${I(IC.shield,16)}Safe</span><span>Bold${I(IC.bolt,16)}</span></span></label></div></aside></div>
- <div class="dock panel${one&&p.notes.length>1&&!busy?" wy":""}"><p aria-live="polite">${hint}</p>${one&&p.notes.length>1&&!busy?`<input class="whyi" type="text" maxlength="160" data-w="${sel[0]}" value="${esc((p.why||{})[sel[0]]||"")}" placeholder="Why this one? (optional)" aria-label="Why did you pick this one? Optional">`:""}<button class="btn main" data-act="draw" ${one&&!busy?"":"disabled"}>${I(IC.pencil)}Draw this one</button></div></main>`},
+ ${S.nudge&&one&&!busy?`<div class="dock panel ng"><p aria-live="polite"><b>You have not tested this idea yet.</b> Play a spark on it first?</p><button class="btn" data-act="draw">Draw anyway</button></div>`:DOCK}</main>`},
 ()=>{const p=P(),n=N(p,p.pick),rk=rootKind(p,n),sc=newness(p,n),f=FIRMS[p.firm],cl=CLAIMS[rk],fx=FIXES[rk],ro=p.saved&&p.by!==S.user.name;
  const k=p.chk&&p.chk[n.id],sc2=k?Math.max(0,Math.min(100,Math.round(k.score))):sc,scene=(p.scene&&p.scene[n.id])||n.x,drawn=p.saved||(p.drawn&&p.drawn[n.id]),word=sc2>=75?"Very new":sc2>=55?"Fresh":"Familiar";
  const V=k?{why:k.why,fit:k.fit.replace(/\.$/,""),fw:k.fitWhy,rt:k.routes,f:k.facts,g:k.guesses,w:k.weak,ft:k.fixT.replace(/\.$/,""),fx:k.fixX}:{why:`Sample check. A plain AI's first answer was “${PLAIN}” This idea sits further from that.`,fit:f.fit,fw:f.why,rt:ROUTES[rk],f:cl.f,g:cl.g,w:fx.w,ft:fx.t,fx:fx.x};
@@ -659,12 +664,12 @@ function thinkBar(){const p=P(),im=S.scr===3&&p&&p.img&&p.img[p.pick],b=S.busy?[
 setInterval(()=>{const e=document.getElementById("bt");if(e)e.textContent=Math.max(0,Math.round((Date.now()-(+e.dataset.t))/1000))+"s"},250);
 function render(keepScroll){const tb=document.getElementById("tb"),sx=tb&&keepScroll?[tb.scrollLeft,tb.scrollTop]:null;
  document.documentElement.dataset.look=S.look;
- document.getElementById("app").innerHTML=topBar()+SCR[S.scr]()+thinkBar()+(S.toast?`<div class="toast panel${/^Idea complete/.test(S.toast)?" fin":""}" role="status">${/^Idea complete/.test(S.toast)?`<span class="dots" aria-hidden="true">${["own","brief","bold","flip","borrow","argue"].map(c=>`<i style="background:var(--n-${c})">${I(IC.tick,14)}</i>`).join("")}</span>`:""}${esc(S.toast)}</div>`:"")+(S.read&&P()&&N(P(),S.read)?(n=>`<dialog id="rd" class="panel k-${n.kind}" aria-labelledby="rdt"><span class="tag">${esc(n.lbl)}</span><h2 id="rdt">${esc(n.t)}</h2>${n.im?`<img class="dim" src="${n.im}" alt="The sketch for this note">`:""}<p>${esc(n.x)}</p><div class="dr">${n.kind!=="own"&&!P().saved&&S.scr===2?`<button class="btn" data-act="rm">${I(IC.bin)}Remove this note</button>`:""}<button class="btn main" data-act="unread">Close</button></div></dialog>`)(N(P(),S.read)):"");
+ document.getElementById("app").innerHTML=topBar()+SCR[S.scr]()+thinkBar()+(S.toast?`<div class="toast panel${/^Idea complete/.test(S.toast)?" fin":""}" role="status">${/^Idea complete/.test(S.toast)?`<span class="dots" aria-hidden="true">${["own","brief","bold","flip","borrow","argue"].map((c,i)=>(S.fin||[])[i]===0?`<i style="background:var(--soft);border:1px dashed var(--line)"></i>`:`<i style="background:var(--n-${c})">${I(IC.tick,14)}</i>`).join("")}</span>`:""}${esc(S.toast)}</div>`:"")+(S.read&&P()&&N(P(),S.read)?(n=>`<dialog id="rd" class="panel k-${n.kind}" aria-labelledby="rdt"><span class="tag">${esc(n.lbl)}</span><h2 id="rdt">${esc(n.t)}</h2>${n.im?`<img class="dim" src="${n.im}" alt="The sketch for this note">`:""}<p>${esc(n.x)}</p><div class="dr">${n.kind!=="own"&&!P().saved&&S.scr===2?`<button class="btn" data-act="rm">${I(IC.bin)}Remove this note</button>`:""}<button class="btn main" data-act="unread">Close</button></div></dialog>`)(N(P(),S.read)):"");
  const rd=document.getElementById("rd");rd&&rd.showModal();fit();
  const t2=document.getElementById("tb");if(t2&&sx){t2.scrollLeft=sx[0];t2.scrollTop=sx[1]}
  if(S.dir){const m=document.querySelector("main");m&&m.classList.add(S.dir>0?"enter-f":"enter-b");S.dir=0}keep()}
 const fit=el=>(el?[el]:[...document.querySelectorAll(".row textarea")]).forEach(t=>{t.style.height="auto";t.style.height=t.scrollHeight+"px"});
-function go(n){S.read=null;S.del=null;S.dir=n>S.scr?1:-1;S.scr=n;render();window.scrollTo(0,0)}
+function go(n){S.nudge=0;S.read=null;S.del=null;S.dir=n>S.scr?1:-1;S.scr=n;render();window.scrollTo(0,0)}
 const SB="https://xhktebltkslxzgugdnam.supabase.co",PK="sb_publishable_9cLeuAPU6FVXlL6mDpvtcQ_7BJ1MfRk";
 const str=v=>typeof v==="string"&&v.trim().length>0,strs=(a,n)=>Array.isArray(a)&&a.length>=n&&a.every(str);
 async function sess(){let t=null;try{t=JSON.parse(localStorage.getItem("bot1-s"))}catch(e){}
@@ -678,7 +683,7 @@ async function ask(action,body,ms){try{const at=await sess(),c=new AbortControll
  const j=await r.json();if(r.ok&&j.ok&&j.data){S.live=1;return j.data}S.live=0;S.why=j.error||"";return null}catch(e){S.live=0;S.why="net";return null}}
 const SAY={first:"Good start. Two ways to grow it.",flip:"Rules make good features.",borrow:"Odd place to look. It works.",argue:"I pushed back. Your turn.",combine:"Two ideas, one stronger one."},nwv=v=>typeof v==="number"&&v>0?Math.max(5,Math.min(98,Math.round(v))):0,miss=()=>setTimeout(()=>toast("Bot could not answer just now, so this is a prepared line."),750);
 const PLAINX={t:"A green courtyard school",x:"Arrange the classrooms around a central courtyard with plenty of natural light. Add green spaces, flexible learning areas and sustainable materials to create a welcoming place to learn."};
-const ctx=p=>({sk:p.skd||"",brief:Object.fromEntries(BRIEF.map(b=>[b[1],p.brief[b[0]]])),bold:p.bold,focus:p.focus,seen:p.notes.map(n=>n.t)});
+const ctx=p=>({sk:p.skd||"",brief:Object.fromEntries(BRIEF.map(b=>[b[1],p.brief[b[0]]]).filter(x=>String(x[1]||"").trim())),bold:p.bold,focus:p.focus,seen:p.notes.map(n=>n.t)});
 const okCheck=d=>d&&typeof d.score==="number"&&str(d.why)&&str(d.fit)&&str(d.fitWhy)&&strs(d.routes,1)&&strs(d.facts,1)&&strs(d.guesses,1)&&str(d.weak)&&str(d.fixT)&&typeof d.fixX==="string";
 async function gen(p,id){p.img=p.img||{};const sc=p.scene[id],old=p.img[id];if(old&&old.scene===sc&&(old.day||old.busy))return;
  const o=p.img[id]={scene:sc,busy:1,t0:Date.now()},upd=()=>{if(P()===p&&S.scr===3&&p.pick===id)render(true);else keep()},base=Object.assign(ctx(p),{scene:sc});
@@ -713,16 +718,17 @@ const ACT={
  sample(){S.draft=SAMPLE_MOVE;render(true);document.getElementById("mv").focus()},
  unsk(){S.sk="";render(true)},
  place(){const p=P(),sk=S.sk||"",v=(document.getElementById("mv").value||"").trim()||(sk?"My sketch, with no words yet.":"");if(!v){document.getElementById("mv").focus();return}
-  const w=v.split(/\s+/),own=addNote(p,"own",w.slice(0,5).join(" ")+(w.length>5?"…":""),v,[]);if(sk)own.im=sk;p.sel=[own.id];S.draft="";S.sk="";
+  S.nb=1;const w=v.split(/\s+/),own=addNote(p,"own",w.slice(0,5).join(" ")+(w.length>5?"…":""),v,[]);if(sk)own.im=sk;p.sel=[own.id];S.draft="";S.sk="";
   think(async()=>{const d=await ask("first",Object.assign(ctx(p),{move:v},sk?{sketch:sk}:{})),ok=d&&d.brief&&d.bold&&str(d.brief.t)&&str(d.brief.x)&&str(d.bold.t)&&str(d.bold.x),a=ok?d.brief:BASE.brief,b=ok?d.bold:BASE.bold;
    const n1=addNote(p,"brief",a.t,a.x,[own.id]),n2=addNote(p,"bold",b.t,b.x,[own.id]);if(ok){n1.nw=nwv(a.new);n2.nw=nwv(b.new);if(str(d.sk))p.skd=String(d.sk).slice(0,300);S.say=str(d.say)?String(d.say).slice(0,80):SAY.first}else{n1.pre=n2.pre=1;S.say=SAY.first;miss()}return n2})},
- pick(e){const p=P(),id=+e.dataset.id,i=p.sel.indexOf(id);if(i>=0)p.sel.splice(i,1);else{p.sel.push(id);if(p.sel.length>2)p.sel.shift()}render(true)},
+ pick(e){S.nudge=0;const p=P(),id=+e.dataset.id,i=p.sel.indexOf(id);if(i>=0)p.sel.splice(i,1);else{p.sel.push(id);if(p.sel.length>2)p.sel.shift()}render(true)},
  far(){S.far=!S.far;render(true);const t=document.querySelector(".tiles");if(t)t.scrollIntoView({block:"nearest"})},
- spark(e){const p=P(),k=e.dataset.k,a=N(p,p.sel[0]),b=N(p,p.sel[1]),si=e.dataset.s===undefined?-1:+e.dataset.s;S.far=0;think(async()=>{const d=await ask(k,Object.assign(ctx(p),{note:{t:a.t,x:a.x},other:b?{t:b.t,x:b.x}:null},si>=0?{source:BORROW[si].c}:{}));
+ spark(e){const p=P(),k=e.dataset.k,a=N(p,p.sel[0]),b=N(p,p.sel[1]),si=e.dataset.s===undefined?-1:+e.dataset.s;S.far=0;S.nudge=0;think(async()=>{const d=await ask(k,Object.assign(ctx(p),{note:{t:a.t,x:a.x},other:b?{t:b.t,x:b.x}:null},si>=0?{source:BORROW[si].c}:{}));
    const ok=d&&str(d.t)&&str(d.x),n=ok?addNote(p,k,d.t,d.x,k==="combine"?[a.id,b.id]:[a.id]):k==="combine"?SPARK.combine(p,a,b):SPARK[k](p,a,si);if(ok){n.nw=nwv(d.new);S.say=str(d.say)?String(d.say).slice(0,80):SAY[k]}else{n.pre=1;S.say=SAY[k];miss()}p.sel=[n.id];return n})},
  rm(){const p=P(),n=N(p,S.read);S.read=null;if(!n||n.kind==="own"||p.saved)return render(true);p.notes.forEach(q=>{if(q.par.includes(n.id))q.par=[...new Set(q.par.filter(i=>i!==n.id).concat(n.par))]});p.notes=p.notes.filter(q=>q!==n);p.sel=p.sel.filter(i=>i!==n.id);if(p.pick===n.id)p.pick=null;toast("Note removed")},
  async plain(){const p=P();S.busy=1;S.t0=Date.now();render(true);const d=await ask("plain",ctx(p));p.plain=d&&str(d.t)&&str(d.x)?{t:d.t,x:d.x}:Object.assign({pre:1},PLAINX);S.busy=0;render(true);const e=document.getElementById("pl");e&&e.scrollIntoView({block:"nearest",behavior:"smooth"})},
  async draw(){const p=P(),n=N(p,p.sel[0]),f=FIRMS[p.firm];p.chk=p.chk||{};
+  if(!S.nudge&&!p.notes.some(q=>["flip","argue","borrow","combine"].includes(q.kind))){S.nudge=1;render(true);return}S.nudge=0;
   if(!p.chk[n.id]){S.busy=1;S.t0=Date.now();render(true);const d=await ask("check",Object.assign(ctx(p),{note:{t:n.t,x:n.x},firm:f.n+". "+f.d}));if(okCheck(d))p.chk[n.id]=d;S.busy=0}
   p.scene=p.scene||{};p.drawn=p.drawn||{};if(!p.scene[n.id]){const k=p.chk[n.id];p.scene[n.id]=k&&str(k.scene)?k.scene:`${n.x} The plot is ${String(p.brief.plot).toLowerCase()}, with ${String(p.brief.sur).toLowerCase()} around it. ${p.brief.size}, ${String(p.brief.style).toLowerCase()} in style.`}
   if(P()!==p)return;p.pick=n.id;p.fixed=null;p.cond="day";S.from=2;go(3)},
@@ -730,11 +736,11 @@ const ACT={
  make(){const p=P(),t=document.getElementById("sc");if(t&&!t.value.trim()){t.focus();return}p.drawn=p.drawn||{};p.drawn[p.pick]=1;gen(p,p.pick);render(true);window.scrollTo(0,0)},
  replan(){const p=P();if(p.drawn)delete p.drawn[p.pick];render(true)},
  fix(){const p=P(),n=N(p,p.pick),k=p.chk&&p.chk[n.id],fx=k?{t:k.fixT,x:k.fixX}:FIXES[rootKind(p,n)];p.fixed=1;addNote(p,"fix",fx.t,fx.x,[n.id]);render(true)},
- save(){const p=P();p.saved=true;p.at=Date.now();p.by=S.user.name;S.cur=null;S.dir=-1;S.scr=1;window.scrollTo(0,0);const ns=p.notes.filter(n=>["flip","argue","borrow","combine"].includes(n.kind)).length;toast(`Idea complete · 6 stages · ${p.notes.length} notes · ${ns} spark${ns===1?"":"s"}`,4000)}};
+ save(){const p=P();p.saved=true;p.at=Date.now();p.by=S.user.name;S.cur=null;S.dir=-1;S.scr=1;window.scrollTo(0,0);const ns=p.notes.filter(n=>["flip","argue","borrow","combine"].includes(n.kind)).length;const hk=(...k)=>p.notes.some(n=>k.includes(n.kind));S.fin=[1,1,hk("flip","argue")?1:0,hk("borrow","combine")?1:0,1,1];toast(`Idea complete · ${S.fin.reduce((a,b)=>a+b)} of 6 stages · ${p.notes.length} notes · ${ns} spark${ns===1?"":"s"}`,4000)}};
 document.addEventListener("click",e=>{const b=e.target.closest("[data-act]");if(b&&!b.disabled&&ACT[b.dataset.act])ACT[b.dataset.act](b)});
 document.addEventListener("input",e=>{const t=e.target,p=P();if(t.id==="mv"){S.draft=t.value;return}if(!p)return;if(t.id==="sc"){p.scene=p.scene||{};p.scene[p.pick]=t.value;keep();return}
  if(t.dataset.w){p.why=p.why||{};p.why[t.dataset.w]=t.value;keep();return}if(t.dataset.b)p.brief[t.dataset.b]=t.value;else if(t.dataset.f==="name")p.name=t.value.replace(/\n/g," ")||"Untitled";else if(t.dataset.f)p[t.dataset.f]=+t.value;if(t.matches(".row textarea"))fit(t);keep()});
-document.addEventListener("change",e=>{const t=e.target;if(t.id!=="skf"||!t.files||!t.files[0])return;const f=t.files[0];if(!/^image\//.test(f.type)){toast("Please choose a picture file.");return}
+document.addEventListener("change",e=>{const t=e.target;if(t.dataset&&t.dataset.b==="loc"){render(true);return}if(t.id!=="skf"||!t.files||!t.files[0])return;const f=t.files[0];if(!/^image\//.test(f.type)){toast("Please choose a picture file.");return}
  const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{const k=Math.min(1,900/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);const g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,c.width,c.height);g.drawImage(im,0,0,c.width,c.height);S.sk=c.toDataURL("image/jpeg",.8);URL.revokeObjectURL(u);const m=document.getElementById("mv");if(m)S.draft=m.value;render(true)};im.onerror=()=>{URL.revokeObjectURL(u);toast("That picture could not be opened.")};im.src=u});
 document.addEventListener("cancel",()=>{S.read=null;render(true)},true);
 let GOOGLE=false;
