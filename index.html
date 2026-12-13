@@ -85,6 +85,12 @@ main.enter-b>:first-child{animation:inB .28s cubic-bezier(.2,.7,.2,1) both}
 .hello{flex:1;max-width:1240px;margin:0 auto;padding:24px 16px 0;text-align:center;display:flex;flex-direction:column;min-height:0}
 .hello h1{font-size:clamp(36px,5.2vw,68px);line-height:1.06}
 .hello .lead{font-size:22px;line-height:1.4;color:var(--muted);max-width:520px;margin:16px auto 24px}
+.hello svg.arc{display:none}
+@media (min-width:961px){
+  .hello .lead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}
+  .hello svg.arc{display:block;flex:none;height:auto;width:min(900px,100%);margin:10px auto 18px;overflow:visible}
+  .arc text{font-size:22px;letter-spacing:.012em;fill:var(--muted)}
+}
 .hello .cta{display:grid;gap:12px;width:100%;max-width:440px;margin:0 auto 12px}
 .hello .btn{width:100%}
 .hello svg{flex:1 1 0;min-height:0;height:0;width:100%;display:block;margin-top:8px}
@@ -444,7 +450,7 @@ function topBar(){const p=P(),u=S.user;
  ${u?`<div class="who"><i aria-hidden="true">${esc(u.name[0])}</i><span>${esc(u.name)}</span></div><button class="ib" data-act="out" title="Sign out" aria-label="Sign out">${I(IC.exit)}</button>`:""}</header>`}
 const SCR=[
 ()=>`<main class="home"><div class="hello"><h1>Your idea first.<br>Bot builds on it.</h1>
- <p class="lead">The working board where architects and Bot think, argue and draw together</p>
+ <p class="lead">The working board where architects and Bot think, argue and draw together</p><svg class="arc" viewBox="0 0 900 64" aria-hidden="true"><path id="arcp" d="M10 58 Q450 10 890 58" fill="none"/><text><textPath href="#arcp" startOffset="50%" text-anchor="middle">The working board where architects and Bot think, argue and draw together</textPath></text></svg>
  ${S.user?`<div class="cta"><button class="btn main" data-act="work">Go to your work</button></div><p class="small">You are signed in as ${esc(S.user.name)}.</p>`:`<div class="cta"><button class="btn main" data-act="in">${GMARK}Sign in with Google</button><button class="btn" data-act="guest">${I(IC.person)}Try as a guest</button></div>
  <p class="small">${GOOGLE?"Sign in with your Google account, or look around as a guest.":"Google sign-in is not connected yet, so both buttons let you straight in."}</p>`}${HERO}</div></main>`,
 ()=>{const mine=S.projects.filter(p=>!p.saved),saved=S.projects.filter(p=>p.saved).sort((a,b)=>b.at-a.at);
