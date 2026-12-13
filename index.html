@@ -280,6 +280,24 @@ a.btn{text-decoration:none;color:inherit}
 input[type=range]{width:100%;height:44px;accent-color:var(--wire);margin:0}
 .dock{position:fixed;left:50%;bottom:32px;transform:translateX(-50%);z-index:6;display:flex;align-items:center;gap:16px;padding:8px 8px 8px 24px;max-width:calc(100vw - 32px);box-shadow:var(--float)}
 .dock p{font-size:15px;min-width:0}
+.say{font-size:15px;margin:0 0 8px;padding:8px 12px;border-radius:12px 12px 12px 4px;background:var(--n-bold);color:#1C1C1E}
+.say b{font:600 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;display:block;margin-bottom:4px}
+.nwm{display:grid;grid-template-columns:1fr auto;gap:4px 8px;align-items:baseline;font-size:15px;margin:0 0 12px;padding:8px 12px 10px;border:var(--bw) solid var(--line);border-radius:12px}
+.nwm b{font:var(--hw) 22px/1 var(--head)}
+.nwm>i{grid-column:1/-1;height:8px;border-radius:4px;background:var(--soft);overflow:hidden;display:block}
+.nwm>i>i{display:block;height:100%;border-radius:4px;background:var(--wire);transition:width .3s}
+.nwm small{grid-column:1/-1;font-size:13px;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){.nwm>i>i{transition:none}}
+.dr{display:flex;gap:12px;justify-content:flex-end;flex-wrap:wrap;margin-top:16px}
+.toast.fin{display:grid;gap:10px;justify-items:center;padding:16px 24px}
+.toast .dots{display:flex;gap:6px}.toast .dots i{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;color:#1C1C1E}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0 8px}
+.vs>div{padding:12px;border:var(--bw) dashed var(--line);border-radius:12px}
+.vs>div.you{border-style:solid;border-color:var(--ink)}
+.vs h4{font:600 11px/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+.vs p{font-size:15px;margin:4px 0 0}
+#pl .btn{margin-top:12px}
+@media (max-width:960px){.vs{grid-template-columns:1fr}}
 .banner{font-size:15px;padding:8px 12px;border-radius:8px;background:var(--soft);margin-bottom:16px}
 /* sketch */
 .sketch{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(320px,1fr);gap:16px;max-width:1400px;margin:0 auto;padding-bottom:104px}
@@ -453,8 +471,8 @@ function lay(p){const d={},cols={},pos={};let W=0,H=0;
  p.notes.forEach(n=>{d[n.id]=n.par.length?Math.max(...n.par.map(i=>d[i]||0))+1:0;(cols[d[n.id]]=cols[d[n.id]]||[]).push(n)});
  Object.keys(cols).forEach(k=>cols[k].forEach((n,i)=>{const q=pos[n.id]={x:24+k*(NW+72),y:24+i*(NH+28)};W=Math.max(W,q.x+NW+48);H=Math.max(H,q.y+NH+48)}));
  return{pos,W,H,d}}
-function addNote(p,kind,t,x,par){const n={id:p.notes.length+1,kind,lbl:LBL[kind],t,x,par:par||[]};p.notes.push(n);return n}
-function newness(p,n){const L=lay(p);return Math.min(95,NEW[n.kind]+(L.d[n.id]||0)*4+(n.kind==="flip"&&p.bold>=50?8:0))}
+function addNote(p,kind,t,x,par){const n={id:p.notes.reduce((m,q)=>Math.max(m,q.id),0)+1,kind,lbl:LBL[kind],t,x,par:par||[]};p.notes.push(n);return n}
+function newness(p,n){if(n.nw>0)return n.nw;const L=lay(p);return Math.min(95,NEW[n.kind]+(L.d[n.id]||0)*4+(n.kind==="flip"&&p.bold>=50?8:0))}
 
 /* drawings */
 const I=(d,z)=>`<svg class="ic" width="${z||20}" height="${z||20}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
@@ -567,7 +585,7 @@ const SCR=[
  ${saved.length?`<ul class="list">${saved.map(p=>card(p,"see",!p.example&&p.by===S.user.name)).join("")}</ul>`:`<p class="empty small">Nothing saved yet. Finish an idea and save it, and it shows here with its picture.</p>`}</section></div></main>`},
 ()=>{const p=P(),L=lay(p),sel=p.sel,one=sel.length===1,two=sel.length===2,busy=S.busy;
  const wires=p.notes.map(n=>n.par.map(i=>{const a=L.pos[i],b=L.pos[n.id];if(!a||!b)return"";const x1=a.x+NW,y1=a.y+NH/2,x2=b.x-6,y2=b.y+NH/2,m=(x2-x1)/2;const dm=(x,y)=>`<path class="dm" d="M${x-6} ${y}l6-6 6 6-6 6z"/>`;return `<path class="w" d="M${x1+8} ${y1}C${x1+m} ${y1} ${x2-m} ${y2} ${x2-6} ${y2}"/>`+dm(x1+8,y1)+dm(x2-6,y2)}).join("")).join("");
- const notes=p.notes.map(n=>`<div class="note k-${n.kind}${sel.includes(n.id)?" on":""}" data-id="${n.id}" style="left:${L.pos[n.id].x}px;top:${L.pos[n.id].y}px"><button class="pk" data-act="pick" data-id="${n.id}" aria-pressed="${sel.includes(n.id)}"><span class="tick" aria-hidden="true">✓</span><span class="tag">${esc(n.lbl)}</span>${n.im?`<img class="nim" src="${n.im}" alt="Sketch">`:""}<b>${esc(n.t)}</b><p>${esc(n.x)}</p></button><button class="op" data-act="read" data-id="${n.id}" aria-label="Open the note ${esc(n.t)} in full" title="Open in full">${I(IC.expand,18)}</button></div>`).join("");
+ const notes=p.notes.map(n=>`<div class="note k-${n.kind}${sel.includes(n.id)?" on":""}" data-id="${n.id}" style="left:${L.pos[n.id].x}px;top:${L.pos[n.id].y}px"><button class="pk" data-act="pick" data-id="${n.id}" aria-pressed="${sel.includes(n.id)}"><span class="tick" aria-hidden="true">✓</span><span class="tag">${esc(n.lbl)}${n.pre?" · prepared":""}</span>${n.im?`<img class="nim" src="${n.im}" alt="Sketch">`:""}<b>${esc(n.t)}</b><p>${esc(n.x)}</p></button><button class="op" data-act="read" data-id="${n.id}" aria-label="Open the note ${esc(n.t)} in full" title="Open in full">${I(IC.expand,18)}</button></div>`).join("");
  const has=(...k)=>p.notes.some(n=>k.includes(n.kind));
  const st=!p.notes.length?0:p.notes.length<=3&&!has("flip","argue","borrow","combine")?1:!has("flip","argue")?2:!has("borrow","combine")?3:one?5:4;
  const STG=[["Discover","Write your own first move. Bot waits for you."],["Explore","Bot added one idea closer to the brief and one bolder. Pick a note."],["Challenge","Test the picked note: flip a limit, or let Bot argue against it."],["Develop","Grow it: borrow from far away, or combine two notes."],["Evaluate","Pick the one note you believe in most."],["Confirm","Happy with it? Draw this one."]];
@@ -592,7 +610,8 @@ const SCR=[
   <svg class="wires" width="${Math.max(L.W,520)}" height="${Math.max(L.H,420)}" aria-hidden="true"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--ink)"/></marker></defs>${wires}</svg>
   ${p.notes.length?notes:LINK+first}</div></section></div>
  <aside class="col panel" aria-label="Sparks"><h2>Sparks</h2><p class="small">${p.notes.length?"Pick a note, then play a spark on it.":"These wake up once your first move is down."}</p>
-  <div class="banner" role="status">${S.live===1?"Bot is live. Its answers are written for your brief.":S.live===0?(/^cap/.test(S.why)?"Today's Bot limit is used up, so these are prepared lines.":"Bot is offline right now, so these are prepared lines."):"Bot answers live when it can reach the AI."}</div>
+  ${p.notes.length?(()=>{const m=N(p,sel[0]),v=one&&m?newness(p,m):0,left=[["flip","Flip a limit"],["argue","Argue against it"],["borrow","Borrow from far away"],["combine","Combine two"]].filter(x=>!has(x[0]));return `${S.say?`<p class="say"><b>Bot</b>${esc(S.say)}</p>`:""}<div class="nwm"><span>How new is this</span><b>${one&&m?v:"–"}</b><i aria-hidden="true"><i style="width:${v}%"></i></i><small>${left.length?`Try next: ${left[0][1]}`:"All four sparks played."}</small></div>`})():""}
+  <div class="banner" role="status"${S.live===1&&S.say&&p.notes.length?" hidden":""}>${S.live===1?"Bot is live. Its answers are written for your brief.":S.live===0?(/^cap/.test(S.why)?"Today's Bot limit is used up, so these are prepared lines.":"Bot is offline right now, so these are prepared lines."):"Bot answers live when it can reach the AI."}</div>
   <div class="sg${st===2?" now":""}"><h4>Challenge</h4>${sp("flip",I(IC.flip),"flip","Flip a limit","Make a rule the feature.",one)}${sp("argue",I(IC.argue),"argue","Argue against it","Bot pushes back.",one)}</div><div class="sg${st===3?" now":""}"><h4>Develop</h4><button class="spark" data-act="far" aria-expanded="${S.far&&one?"true":"false"}" ${one&&!busy?"":"disabled"}><i style="background:var(--n-borrow)" aria-hidden="true">${I(IC.far)}</i><span><b>Borrow from far away</b><small>${S.far&&one?"Pick a place below.":"You pick the place."}</small></span></button>${S.far&&one&&!busy?`<div class="tiles"><p>Where should Bot look?</p><div class="tg">${SRC.map((x,i)=>`<button class="tile" data-act="spark" data-k="borrow" data-s="${i}">${I(IC[x[1]],22)}${x[0]}</button>`).join("")}<button class="tile any" data-act="spark" data-k="borrow">${I(IC.dice,18)}Surprise me</button></div></div>`:""}${sp("combine",I(IC.merge),"combine","Combine two","Join two picked notes.",two)}</div>
   <div class="steer"><h3>Steer Bot</h3>
    <label>What matters more<input type="range" min="0" max="100" step="10" data-f="focus" value="${p.focus}" aria-label="From function to looks"><span class="ends"><span>${I(IC.plan,16)}Function</span><span>Looks${I(IC.eye,16)}</span></span></label>
@@ -623,6 +642,7 @@ const SCR=[
   <section class="panel"><h3>${I(IC.building,18)}Can ${esc(f.n)} build it?</h3><p class="fit"><span class="fi">${I(fitIc,16)}</span><b>${esc(V.fit)}</b></p><p class="small">${esc(V.fw)}</p>
    <details class="more"><summary>Next steps</summary><ol>${V.rt.slice(0,3).map(r=>`<li>${esc(r)}</li>`).join("")}</ol></details></section></div>
   <section class="panel"><h3>${I(IC.far,18)}Creative journey</h3><ol class="jr">${trail.map((x,i)=>`<li><span class="jd" style="background:var(--n-${x.kind})" aria-hidden="true"></span><span><small>${esc(x.lbl)}</small><b>${esc(x.t)}</b></span></li>`).join("")}</ol><h3 style="margin-top:16px">Who did what</h3>${who}</section>
+  ${p.plain||!p.saved?`<section class="panel" id="pl"><h3>${I(IC.merge,18)}Against a plain AI</h3>${p.plain?`<div class="vs"><div><h4>Plain AI, brief only${p.plain.pre?" · prepared":""}</h4><b>${esc(p.plain.t)}</b><p>${esc(p.plain.x)}</p></div><div class="you"><h4>Your idea, with Bot</h4><b>${esc(n.t)}</b><p>${esc(n.x)}</p></div></div><p class="small">${p.plain.pre?"Bot could not be reached, so the plain answer is a prepared line.":"The same AI, given only the brief and no first move from you."}</p>`:`<p class="small">See what the same AI suggests when it gets only the brief, with no first move from you.</p><button class="btn" data-act="plain" ${S.busy?"disabled":""}>See what a plain AI would say</button>`}</section>`:""}
   <section class="panel"><h3>What do we know for sure?</h3><p class="small">Bot marks what is true today and what still needs checking.</p>
    <div class="know"><div class="kw known"><h4>${I(IC.tick,16)}We know this</h4><ul>${V.f.slice(0,3).map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
    <div class="kw check"><h4><span class="q" aria-hidden="true">?</span>Check this first</h4><ul>${V.g.slice(0,3).map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div></div></section>
@@ -634,7 +654,7 @@ function thinkBar(){const p=P(),im=S.scr===3&&p&&p.img&&p.img[p.pick],b=S.busy?[
 setInterval(()=>{const e=document.getElementById("bt");if(e)e.textContent=Math.max(0,Math.round((Date.now()-(+e.dataset.t))/1000))+"s"},250);
 function render(keepScroll){const tb=document.getElementById("tb"),sx=tb&&keepScroll?[tb.scrollLeft,tb.scrollTop]:null;
  document.documentElement.dataset.look=S.look;
- document.getElementById("app").innerHTML=topBar()+SCR[S.scr]()+thinkBar()+(S.toast?`<div class="toast panel" role="status">${esc(S.toast)}</div>`:"")+(S.read&&P()&&N(P(),S.read)?(n=>`<dialog id="rd" class="panel k-${n.kind}" aria-labelledby="rdt"><span class="tag">${esc(n.lbl)}</span><h2 id="rdt">${esc(n.t)}</h2>${n.im?`<img class="dim" src="${n.im}" alt="The sketch for this note">`:""}<p>${esc(n.x)}</p><button class="btn main" data-act="unread">Close</button></dialog>`)(N(P(),S.read)):"");
+ document.getElementById("app").innerHTML=topBar()+SCR[S.scr]()+thinkBar()+(S.toast?`<div class="toast panel${/^Idea complete/.test(S.toast)?" fin":""}" role="status">${/^Idea complete/.test(S.toast)?`<span class="dots" aria-hidden="true">${["own","brief","bold","flip","borrow","argue"].map(c=>`<i style="background:var(--n-${c})">${I(IC.tick,14)}</i>`).join("")}</span>`:""}${esc(S.toast)}</div>`:"")+(S.read&&P()&&N(P(),S.read)?(n=>`<dialog id="rd" class="panel k-${n.kind}" aria-labelledby="rdt"><span class="tag">${esc(n.lbl)}</span><h2 id="rdt">${esc(n.t)}</h2>${n.im?`<img class="dim" src="${n.im}" alt="The sketch for this note">`:""}<p>${esc(n.x)}</p><div class="dr">${n.kind!=="own"&&!P().saved&&S.scr===2?`<button class="btn" data-act="rm">${I(IC.bin)}Remove this note</button>`:""}<button class="btn main" data-act="unread">Close</button></div></dialog>`)(N(P(),S.read)):"");
  const rd=document.getElementById("rd");rd&&rd.showModal();fit();
  const t2=document.getElementById("tb");if(t2&&sx){t2.scrollLeft=sx[0];t2.scrollTop=sx[1]}
  if(S.dir){const m=document.querySelector("main");m&&m.classList.add(S.dir>0?"enter-f":"enter-b");S.dir=0}keep()}
@@ -651,7 +671,9 @@ async function sess(){let t=null;try{t=JSON.parse(localStorage.getItem("bot1-s")
 async function ask(action,body,ms){try{const at=await sess(),c=new AbortController(),tm=setTimeout(()=>c.abort(),ms||25000);
  const r=await fetch(SB+"/functions/v1/bot",{method:"POST",signal:c.signal,headers:{apikey:PK,Authorization:"Bearer "+at,"Content-Type":"application/json"},body:JSON.stringify(Object.assign({action},body))});clearTimeout(tm);
  const j=await r.json();if(r.ok&&j.ok&&j.data){S.live=1;return j.data}S.live=0;S.why=j.error||"";return null}catch(e){S.live=0;S.why="net";return null}}
-const ctx=p=>({brief:Object.fromEntries(BRIEF.map(b=>[b[1],p.brief[b[0]]])),bold:p.bold,focus:p.focus,seen:p.notes.map(n=>n.t)});
+const SAY={first:"Good start. Two ways to grow it.",flip:"Rules make good features.",borrow:"Odd place to look. It works.",argue:"I pushed back. Your turn.",combine:"Two ideas, one stronger one."},nwv=v=>typeof v==="number"&&v>0?Math.max(5,Math.min(98,Math.round(v))):0,miss=()=>setTimeout(()=>toast("Bot could not answer just now, so this is a prepared line."),750);
+const PLAINX={t:"A green courtyard school",x:"Arrange the classrooms around a central courtyard with plenty of natural light. Add green spaces, flexible learning areas and sustainable materials to create a welcoming place to learn."};
+const ctx=p=>({sk:p.skd||"",brief:Object.fromEntries(BRIEF.map(b=>[b[1],p.brief[b[0]]])),bold:p.bold,focus:p.focus,seen:p.notes.map(n=>n.t)});
 const okCheck=d=>d&&typeof d.score==="number"&&str(d.why)&&str(d.fit)&&str(d.fitWhy)&&strs(d.routes,1)&&strs(d.facts,1)&&strs(d.guesses,1)&&str(d.weak)&&str(d.fixT)&&typeof d.fixX==="string";
 async function gen(p,id){p.img=p.img||{};const sc=p.scene[id],old=p.img[id];if(old&&old.scene===sc&&(old.day||old.busy))return;
  const o=p.img[id]={scene:sc,busy:1,t0:Date.now()},upd=()=>{if(P()===p&&S.scr===3&&p.pick===id)render(true);else keep()},base=Object.assign(ctx(p),{scene:sc});
@@ -660,7 +682,7 @@ async function gen(p,id){p.img=p.img||{};const sc=p.scene[id],old=p.img[id];if(o
  o.day=d.url;upd();
  await Promise.all(["night","rain"].map(async c=>{const e=await ask("image",Object.assign({cond:c,base:d.path},base),170000);if(e&&str(e.url))o[c]=e.url;upd()}));
  o.busy=0;upd()}
-function toast(m){S.toast=m;render(true);setTimeout(()=>{S.toast="";render(true)},2200)}
+function toast(m,ms){S.toast=m;render(true);setTimeout(()=>{if(S.toast===m){S.toast="";render(true)}},ms||2200)}
 function think(fn){S.busy=1;S.t0=Date.now();render(true);const t0=Date.now();Promise.resolve().then(fn).catch(()=>null).then(async n=>{const d=650-(Date.now()-t0);if(d>0)await new Promise(r=>setTimeout(r,d));
  S.busy=0;render(true);if(n&&n.id){const e=document.querySelector(`.note[data-id="${n.id}"]`);e&&e.scrollIntoView({block:"nearest",inline:"nearest",behavior:"smooth"})}})}
 const LINK=`<div class="glow" aria-hidden="true"></div><div class="link" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 22C55 22 45 50 100 50M0 80C55 80 45 50 100 50" vector-effect="non-scaling-stroke"/></svg><i style="left:6px;top:22%"></i><i style="left:6px;top:80%"></i><i style="left:100%;top:50%"></i></div>`;
@@ -688,11 +710,13 @@ const ACT={
  place(){const p=P(),sk=S.sk||"",v=(document.getElementById("mv").value||"").trim()||(sk?"My sketch, with no words yet.":"");if(!v){document.getElementById("mv").focus();return}
   const w=v.split(/\s+/),own=addNote(p,"own",w.slice(0,5).join(" ")+(w.length>5?"…":""),v,[]);if(sk)own.im=sk;p.sel=[own.id];S.draft="";S.sk="";
   think(async()=>{const d=await ask("first",Object.assign(ctx(p),{move:v},sk?{sketch:sk}:{})),ok=d&&d.brief&&d.bold&&str(d.brief.t)&&str(d.brief.x)&&str(d.bold.t)&&str(d.bold.x),a=ok?d.brief:BASE.brief,b=ok?d.bold:BASE.bold;
-   addNote(p,"brief",a.t,a.x,[own.id]);return addNote(p,"bold",b.t,b.x,[own.id])})},
+   const n1=addNote(p,"brief",a.t,a.x,[own.id]),n2=addNote(p,"bold",b.t,b.x,[own.id]);if(ok){n1.nw=nwv(a.new);n2.nw=nwv(b.new);if(str(d.sk))p.skd=String(d.sk).slice(0,300);S.say=str(d.say)?String(d.say).slice(0,80):SAY.first}else{n1.pre=n2.pre=1;S.say=SAY.first;miss()}return n2})},
  pick(e){const p=P(),id=+e.dataset.id,i=p.sel.indexOf(id);if(i>=0)p.sel.splice(i,1);else{p.sel.push(id);if(p.sel.length>2)p.sel.shift()}render(true)},
  far(){S.far=!S.far;render(true);const t=document.querySelector(".tiles");if(t)t.scrollIntoView({block:"nearest"})},
  spark(e){const p=P(),k=e.dataset.k,a=N(p,p.sel[0]),b=N(p,p.sel[1]),si=e.dataset.s===undefined?-1:+e.dataset.s;S.far=0;think(async()=>{const d=await ask(k,Object.assign(ctx(p),{note:{t:a.t,x:a.x},other:b?{t:b.t,x:b.x}:null},si>=0?{source:BORROW[si].c}:{}));
-   const n=d&&str(d.t)&&str(d.x)?addNote(p,k,d.t,d.x,k==="combine"?[a.id,b.id]:[a.id]):k==="combine"?SPARK.combine(p,a,b):SPARK[k](p,a,si);p.sel=[n.id];return n})},
+   const ok=d&&str(d.t)&&str(d.x),n=ok?addNote(p,k,d.t,d.x,k==="combine"?[a.id,b.id]:[a.id]):k==="combine"?SPARK.combine(p,a,b):SPARK[k](p,a,si);if(ok){n.nw=nwv(d.new);S.say=str(d.say)?String(d.say).slice(0,80):SAY[k]}else{n.pre=1;S.say=SAY[k];miss()}p.sel=[n.id];return n})},
+ rm(){const p=P(),n=N(p,S.read);S.read=null;if(!n||n.kind==="own"||p.saved)return render(true);p.notes.forEach(q=>{if(q.par.includes(n.id))q.par=[...new Set(q.par.filter(i=>i!==n.id).concat(n.par))]});p.notes=p.notes.filter(q=>q!==n);p.sel=p.sel.filter(i=>i!==n.id);if(p.pick===n.id)p.pick=null;toast("Note removed")},
+ async plain(){const p=P();S.busy=1;S.t0=Date.now();render(true);const d=await ask("plain",ctx(p));p.plain=d&&str(d.t)&&str(d.x)?{t:d.t,x:d.x}:Object.assign({pre:1},PLAINX);S.busy=0;render(true);const e=document.getElementById("pl");e&&e.scrollIntoView({block:"nearest",behavior:"smooth"})},
  async draw(){const p=P(),n=N(p,p.sel[0]),f=FIRMS[p.firm];p.chk=p.chk||{};
   if(!p.chk[n.id]){S.busy=1;S.t0=Date.now();render(true);const d=await ask("check",Object.assign(ctx(p),{note:{t:n.t,x:n.x},firm:f.n+". "+f.d}));if(okCheck(d))p.chk[n.id]=d;S.busy=0}
   p.scene=p.scene||{};p.drawn=p.drawn||{};if(!p.scene[n.id]){const k=p.chk[n.id];p.scene[n.id]=k&&str(k.scene)?k.scene:`${n.x} The plot is ${String(p.brief.plot).toLowerCase()}, with ${String(p.brief.sur).toLowerCase()} around it. ${p.brief.size}, ${String(p.brief.style).toLowerCase()} in style.`}
@@ -701,7 +725,7 @@ const ACT={
  make(){const p=P(),t=document.getElementById("sc");if(t&&!t.value.trim()){t.focus();return}p.drawn=p.drawn||{};p.drawn[p.pick]=1;gen(p,p.pick);render(true);window.scrollTo(0,0)},
  replan(){const p=P();if(p.drawn)delete p.drawn[p.pick];render(true)},
  fix(){const p=P(),n=N(p,p.pick),k=p.chk&&p.chk[n.id],fx=k?{t:k.fixT,x:k.fixX}:FIXES[rootKind(p,n)];p.fixed=1;addNote(p,"fix",fx.t,fx.x,[n.id]);render(true)},
- save(){const p=P();p.saved=true;p.at=Date.now();p.by=S.user.name;S.cur=null;S.dir=-1;S.scr=1;window.scrollTo(0,0);toast("Saved to your work")}};
+ save(){const p=P();p.saved=true;p.at=Date.now();p.by=S.user.name;S.cur=null;S.dir=-1;S.scr=1;window.scrollTo(0,0);const ns=p.notes.filter(n=>["flip","argue","borrow","combine"].includes(n.kind)).length;toast(`Idea complete · 6 stages · ${p.notes.length} notes · ${ns} spark${ns===1?"":"s"}`,4000)}};
 document.addEventListener("click",e=>{const b=e.target.closest("[data-act]");if(b&&!b.disabled&&ACT[b.dataset.act])ACT[b.dataset.act](b)});
 document.addEventListener("input",e=>{const t=e.target,p=P();if(t.id==="mv"){S.draft=t.value;return}if(!p)return;if(t.id==="sc"){p.scene=p.scene||{};p.scene[p.pick]=t.value;keep();return}
  if(t.dataset.b)p.brief[t.dataset.b]=t.value;else if(t.dataset.f==="name")p.name=t.value.replace(/\n/g," ")||"Untitled";else if(t.dataset.f)p[t.dataset.f]=+t.value;if(t.matches(".row textarea"))fit(t);keep()});
