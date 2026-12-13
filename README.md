@@ -15,15 +15,17 @@ The architect makes the first move. Bot pushes it further, argues back, and draw
 
 ## Where it stands
 
-- This is the **front end only**. It replaced the earlier version, ARC1, which is still in this repo's history.
-- **Everything runs on sample data.** No real AI is connected. Bot's lines are prepared ones for one sample case, a primary school, and the drawing is a simple sample.
-- **Sign-in is not connected.** Both buttons on the welcome page let you straight in.
+- **Bot's ideas are live.** The studio sends your brief and notes to a small server function, which asks an OpenAI model. No key is stored in this repo or in the page.
+- **If Bot cannot be reached, the app falls back to prepared lines** for one sample case, a primary school, and says so in the Sparks panel.
+- **Pictures are not live yet.** The image step is built but needs paid OpenAI credit, so the sketch screen shows a sample drawing for now.
+- **Guest sign-in works. Google sign-in is not connected yet**, so both buttons on the welcome page let you straight in.
 - **Saving is per browser.** An idea you save shows only on your own device for now.
+- There is a daily limit on how much each person, and the whole group, can ask Bot.
 - It is built for a Mac-sized screen. It works on a phone, but that is second-best.
 
 ## How to run it
 
-Open `index.html` in any browser. There is nothing to install. The whole app is that one file.
+Open `index.html` in any browser. There is nothing to install. The whole page is that one file; live answers need an internet connection.
 
 ## How to change something
 
@@ -35,4 +37,4 @@ Please keep to the rules the design follows: one main button per screen, plain w
 
 ## What comes next
 
-Real sign-in with Google, ideas saved to a shared database, live AI answers in the studio, and a real generated image on the sketch screen.
+Google sign-in, generated day, night and rain pictures, and ideas saved to a shared database.

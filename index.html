@@ -215,6 +215,15 @@ input[type=range]{width:100%;height:44px;accent-color:var(--wire);margin:0}
 .meter i{display:block;height:100%;background:var(--wire)}
 .side ol,.side ul{margin:8px 0 0;padding-left:20px}
 .side li{margin-bottom:4px}
+.know{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.kw{border-radius:10px;padding:12px 14px}
+.kw.known{border:2px solid var(--ink)}
+.kw.check{border:2px dashed var(--ink)}
+.kw h4{display:flex;align-items:center;gap:6px;font-size:15px;font-weight:700;margin:0 0 6px}
+.kw .q{width:16px;text-align:center;font-weight:700}
+.kw ul{margin:0;padding-left:18px!important}
+.kw li{margin-bottom:4px}
+@media (max-width:1100px){.know{grid-template-columns:1fr}}
 .fg{list-style:none;padding:0!important}
 .fg li{display:grid;grid-template-columns:76px 1fr;gap:8px;align-items:start;margin-bottom:8px}
 .fg .f,.fg .g{font:600 12px/24px var(--mono);text-align:center;border-radius:4px;letter-spacing:.04em}
@@ -222,6 +231,53 @@ input[type=range]{width:100%;height:44px;accent-color:var(--wire);margin:0}
 .fg .g{border:2px dashed var(--ink)}
 .weak{border-left:3px solid var(--wire);padding-left:12px;margin:8px 0 16px}
 .toast{position:fixed;left:50%;top:104px;transform:translateX(-50%);z-index:9;padding:12px 20px;font-weight:600;box-shadow:var(--float)}
+/* icons and image sizing */
+.ic{flex:none}
+.ib{width:44px;height:44px;border-radius:10px;border:0;background:transparent;color:inherit;display:inline-grid;place-items:center;cursor:pointer;flex:none}
+.ib:hover{background:var(--soft)}
+.list{grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
+.it{position:relative;display:block}
+.it .item{display:block;width:100%;padding:0;min-height:0;overflow:hidden;border-radius:14px}
+.thumb{display:block;aspect-ratio:3/2;background:var(--soft);border-bottom:var(--bw) solid var(--line)}
+.thumb svg,.thumb img{width:100%;height:100%;display:block;object-fit:cover}
+.meta{display:block;padding:12px 16px 14px}
+.it .del{position:absolute;top:8px;right:8px;width:44px;height:44px;border-radius:50%;border:var(--bw) solid var(--line);background:var(--panel);color:var(--ink);display:grid;place-items:center;cursor:pointer;box-shadow:var(--shadow)}
+.it .del:hover{background:var(--soft)}
+.sure{position:absolute;left:1px;right:1px;top:1px;aspect-ratio:3/2;margin:0;border-radius:13px 13px 0 0;background:var(--panel);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
+.yn{display:flex;gap:12px}
+.yn .ib{border:2px solid var(--ink);border-radius:50%}
+.yn .yes{background:var(--accent);color:var(--on-accent)}
+.row{display:grid;grid-template-columns:20px 1fr;column-gap:10px}
+.row .ic{grid-row:1/3;margin-top:3px;color:var(--muted)}
+.row span,.row textarea,.row select{grid-column:2}
+.spark i{color:#1C1C1E}
+.steer .ends span{display:inline-flex;align-items:center;gap:6px}
+.op{width:44px;padding:0;display:grid;place-items:center}
+.seg button{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 14px}
+.seg button[aria-pressed=true]::before{content:none}
+.seg button[aria-pressed=true]{box-shadow:inset 0 -3px 0 var(--wire)}
+.sketch{padding-bottom:0;grid-template-columns:minmax(0,1.22fr) minmax(360px,1fr)}
+.pic svg.ic,.hello svg.ic{width:20px;height:20px;flex:none;border:0;border-radius:0;margin:0;display:inline-block}
+.seg svg.ic{width:18px;height:18px}
+.pic img{aspect-ratio:16/10;object-fit:cover}
+.act{display:flex;align-items:center;gap:12px;margin-top:16px;padding-top:16px;border-top:var(--bw) solid var(--line);flex-wrap:wrap}
+.act p{flex:1;min-width:160px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.side section{padding:20px;font-size:15px}
+.side h3{display:flex;align-items:center;gap:8px;font-size:15px}
+.dialrow{display:flex;align-items:center;gap:16px}
+.dial{position:relative;width:92px;height:92px;flex:none}
+.dial svg{width:100%;height:100%;display:block}
+.dial .tr{fill:none;stroke:var(--soft);stroke-width:8}
+.dial .vl{fill:none;stroke:var(--wire);stroke-width:8;stroke-linecap:round}
+.dial b{position:absolute;inset:0;display:grid;place-items:center;font:var(--hw) 30px/1 var(--head);letter-spacing:-.02em}
+.fit{display:flex;align-items:center;gap:8px;margin:8px 0 4px;font-size:17px}
+.fi{width:28px;height:28px;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;flex:none}
+.more summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+.more ol{margin-top:0}
+.fixrow{display:flex;gap:8px;align-items:flex-start}
+.fixrow .ic{margin-top:2px}
+@media (max-width:960px){.duo{grid-template-columns:1fr}}
 @media (max-width:960px){
   main{margin:0 8px 8px;padding:8px;border-radius:16px}
   .work,.sketch{grid-template-columns:1fr}
@@ -302,6 +358,21 @@ function addNote(p,kind,t,x,par){const n={id:p.notes.length+1,kind,lbl:LBL[kind]
 function newness(p,n){const L=lay(p);return Math.min(95,NEW[n.kind]+(L.d[n.id]||0)*4+(n.kind==="flip"&&p.bold>=50?8:0))}
 
 /* drawings */
+const I=(d,z)=>`<svg class="ic" width="${z||20}" height="${z||20}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const IC={back:'<path d="M15 5l-7 7 7 7"/>',bin:'<path d="M4 7h16M10 7V4h4v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/>',tick:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',cross:'<path d="M6 6l12 12M18 6L6 18"/>',half:'<path d="M5 12h14"/>',
+ exit:'<path d="M10 4H5v16h5M14 8l4 4-4 4M18 12H9"/>',palette:'<path d="M12 3a9 9 0 100 18c1.5 0 2-1 2-2s-.5-1.5-.5-2.5S14.500 15 16 15h2a3 3 0 003-3c0-5-4-9-9-9z"/><circle cx="8" cy="10.500" r="1"/><circle cx="12" cy="7.500" r="1"/><circle cx="16" cy="10.500" r="1"/>',
+ person:'<circle cx="12" cy="8" r="4"/><path d="M4 20c1.500-4 5-5.500 8-5.500s6.500 1.500 8 5.500"/>',plus:'<path d="M12 5v14M5 12h14"/>',pencil:'<path d="M4 20l1-4L16 5l3 3L8 19l-4 1zM14 7l3 3"/>',bookmark:'<path d="M6 4h12v16l-6-4-6 4z"/>',
+ expand:'<path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/>',collapse:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M16 10l-2 2 2 2"/>',
+ sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.500 1.500M17.500 17.500L19 19M19 5l-1.500 1.500M6.500 17.500L5 19"/>',moon:'<path d="M20 14.500A8 8 0 119.500 4a6.500 6.500 0 0010.500 10.500z"/>',rain:'<path d="M7 15a4 4 0 010-8 5.500 5.500 0 0110.500 1.500A3.300 3.300 0 0117 15zM8 18l-1 3M12 18l-1 3M16 18l-1 3"/>',
+ flip:'<path d="M4 8h13l-3-3M20 16H7l3 3"/>',far:'<path d="M5 19L19 5M10 5h9v9"/>',argue:'<path d="M4 5h16v11H10l-5 4v-4H4zM12 8v3.500M12 13.800v.2"/>',merge:'<circle cx="9" cy="12" r="5"/><circle cx="15" cy="12" r="5"/>',
+ plan:'<rect x="4" y="4" width="16" height="16" rx="1"/><path d="M4 12h9M13 4v16M13 15h7"/>',eye:'<path d="M2 12s3.500-6.500 10-6.500S22 12 22 12s-3.500 6.500-10 6.500S2 12 2 12z"/><circle cx="12" cy="12" r="2.500"/>',shield:'<path d="M12 3l7 3v6c0 4.500-3 7.500-7 9-4-1.500-7-4.500-7-9V6z"/>',bolt:'<path d="M13 3L5 13h6l-1 8 8-10h-6z"/>',
+ pin:'<path d="M12 21s7-6 7-11a7 7 0 10-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.500"/>',slope:'<path d="M3 19h18M3 19L21 8v11"/>',compass:'<circle cx="12" cy="12" r="9"/><path d="M15.500 8.500l-2 5-5 2 2-5z"/>',
+ building:'<path d="M5 21V5l8-2v18M13 9h6v12M3 21h18M8 8h2M8 12h2M8 16h2"/>',ruler:'<path d="M3 17L17 3l4 4L7 21zM7 13l2 2M10 10l2 2M13 7l2 2"/>',list:'<path d="M10 6h10M10 12h10M10 18h10M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/>',
+ leaf:'<path d="M5 19c0-9 5-14 15-14 0 10-5 15-14 14M5 19c3-5 6-8 10-10"/>',lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/>',tag:'<path d="M4 4h8l8 8-8 8-8-8z"/><circle cx="8.500" cy="8.500" r="1.200"/>',case:'<rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V5h6v3M3 13h18"/>',
+ warn:'<path d="M12 4l9 16H3zM12 10v4M12 17v.2"/>',wrench:'<path d="M15 5.500a4 4 0 004 5L10.500 19a2.100 2.100 0 01-3-3L16 7.500"/><path d="M15 5.500l3 3"/>'};
+Object.keys(IC).forEach(k=>{IC[k]=IC[k].replace(/(\d)\.(\d)00/g,"$1.$2")});
+const RI={sur:"pin",plot:"slope",face:"compass",type:"building",size:"ruler",parts:"list",style:"leaf",rules:"lock"};
+const GMARK=`<svg class="ic" width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.880.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>`;
 const MARK=`<svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect x="2" y="2" width="24" height="24" rx="6" fill="var(--accent)"/><path d="M8 20V11l6-4 6 4v9M12 20v-5h4v5" fill="none" stroke="var(--on-accent)" stroke-width="2" stroke-linejoin="round"/></svg>`;
 const HERO=`<svg viewBox="0 0 1200 350" role="img" aria-label="A brief and site notes on the left flow along curved lines into a box holding the architect's first move, then on to a map of concept notes on the right">
 <defs><radialGradient id="g1"><stop offset="0" stop-color="#FF96D7" stop-opacity=".34"/><stop offset="1" stop-color="#FF96D7" stop-opacity="0"/></radialGradient>
@@ -359,28 +430,32 @@ function view(shape,cond){
  <path d="M0 364h800v136H0z" fill="${C.g}"/>${b}${glow}<path d="M0 364h800" stroke="${C.ln}" stroke-width="2"/>${tree(40,440,1.3)}${rain}</svg>`}
 
 /* screens */
-const delBtn=p=>S.del===p.id?`<span class="sure"><span class="small">Delete it for good?</span><button class="btn" data-act="delyes" data-id="${p.id}">Yes, delete</button><button class="btn quiet" data-act="delno">Keep</button></span>`:`<button class="btn quiet" data-act="del" data-id="${p.id}" aria-label="Delete ${esc(p.name)}">Delete</button>`;
+const delBtn=p=>S.del===p.id?`<span class="sure" role="group" aria-label="Delete this idea?"><b>Delete?</b><span class="yn"><button class="ib yes" data-act="delyes" data-id="${p.id}" title="Yes, delete" aria-label="Yes, delete">${I(IC.tick)}</button><button class="ib no" data-act="delno" title="Keep it" aria-label="Keep it">${I(IC.cross)}</button></span></span>`:`<button class="del" data-act="del" data-id="${p.id}" title="Delete" aria-label="Delete ${esc(p.name)}">${I(IC.bin,18)}</button>`;
+function thumb(p){if(p.saved){const n=N(p,p.pick),im=p.img&&p.img[n.id];return im&&im.day?`<img src="${esc(im.day)}" alt="">`:view(SHAPE[n.kind],"day")}
+ if(!p.notes.length)return `<svg viewBox="0 0 300 200" aria-hidden="true"><rect width="300" height="200" fill="var(--sheet)"/><path d="M150 82v36M132 100h36" fill="none" stroke="var(--muted)" stroke-width="2" stroke-linecap="round" opacity=".55"/></svg>`;
+ const L=lay(p),k=Math.min(276/L.W,176/L.H),ox=(300-L.W*k)/2,oy=(200-L.H*k)/2,X=id=>ox+L.pos[id].x*k,Y=id=>oy+L.pos[id].y*k;
+ return `<svg viewBox="0 0 300 200" aria-hidden="true"><rect width="300" height="200" fill="var(--sheet)"/>${p.notes.map(n=>n.par.map(i=>`<path d="M${X(i)+NW*k} ${Y(i)+NH*k/2}L${X(n.id)} ${Y(n.id)+NH*k/2}" stroke="var(--wire)" stroke-width="1.5"/>`).join("")).join("")}${p.notes.map(n=>`<rect x="${X(n.id)}" y="${Y(n.id)}" width="${NW*k}" height="${NH*k}" rx="3" fill="var(--n-${n.kind})" stroke="var(--line)"/>`).join("")}</svg>`}
 function topBar(){const p=P(),u=S.user;
- const back=S.scr===2?`<button class="btn quiet" data-act="back">‹ Your work</button>`:S.scr===3?`<button class="btn quiet" data-act="back">‹ ${S.from===2?"The table":"Your work"}</button>`:"";
+ const back=S.scr===2||S.scr===3?`<button class="ib" data-act="back" title="${S.scr===3&&S.from===2?"Back to the table":"Back to your work"}" aria-label="${S.scr===3&&S.from===2?"Back to the table":"Back to your work"}">${I(IC.back)}</button>`:"";
  const can=i=>i<S.scr&&(i===0||(i===1&&u)||(i===2&&S.from===2&&p&&!p.saved));
  const mid=`<nav class="trail" aria-label="Where you are"><ol>${["Welcome","Your work","Studio","Sketch"].map((t,i)=>`<li class="${i===S.scr?"cur":""}">${i===S.scr?`<span aria-current="step"><i>${i+1}</i>${t}</span>`:can(i)?`<button data-act="nav" data-n="${i}"><i>${i+1}</i>${t}</button>`:`<span class="off"><i>${i+1}</i>${t}</span>`}</li>`).join("")}</ol></nav>`;
  return `<header class="top panel">${back}<button class="brand" data-act="home" aria-label="Bot the Builder, go to the welcome page">${MARK}<span>Bot the Builder</span></button><div class="mid">${mid}</div>
- <button class="btn quiet" data-act="look">Look: Studio</button>
- ${u?`<div class="who"><i aria-hidden="true">${esc(u.name[0])}</i><span>${esc(u.name)}</span></div><button class="btn quiet" data-act="out">Sign out</button>`:""}</header>`}
+ <button class="ib" data-act="look" title="Change the look" aria-label="Change the look">${I(IC.palette)}</button>
+ ${u?`<div class="who"><i aria-hidden="true">${esc(u.name[0])}</i><span>${esc(u.name)}</span></div><button class="ib" data-act="out" title="Sign out" aria-label="Sign out">${I(IC.exit)}</button>`:""}</header>`}
 const SCR=[
 ()=>`<main class="home"><div class="hello"><h1>Your idea first.<br>Bot builds on it.</h1>
  <p class="lead">The working board where architects and Bot think, argue and draw together</p>
- ${S.user?`<div class="cta"><button class="btn main" data-act="work">Go to your work</button></div><p class="small">You are signed in as ${esc(S.user.name)}.</p>`:`<div class="cta"><button class="btn main" data-act="in">Sign in with Google</button><button class="btn" data-act="guest">Try as a guest</button></div>
+ ${S.user?`<div class="cta"><button class="btn main" data-act="work">Go to your work</button></div><p class="small">You are signed in as ${esc(S.user.name)}.</p>`:`<div class="cta"><button class="btn main" data-act="in">${GMARK}Sign in with Google</button><button class="btn" data-act="guest">${I(IC.person)}Try as a guest</button></div>
  <p class="small">${GOOGLE?"Sign in with your Google account, or look around as a guest.":"Google sign-in is not connected yet, so both buttons let you straight in."}</p>`}${HERO}</div></main>`,
 ()=>{const mine=S.projects.filter(p=>!p.saved),saved=S.projects.filter(p=>p.saved).sort((a,b)=>b.at-a.at);
- return `<main><div class="work"><section class="panel"><header><div><h2>Still growing</h2><p class="small">Ideas you have not finished yet.</p></div><button class="btn main" data-act="new">New idea</button></header>
- ${mine.length?`<ul class="list">${mine.map(p=>`<li class="it"><button class="item" data-act="open" data-id="${p.id}"><span class="chip" ></span><span><b>${esc(p.name)}</b><span class="small">${p.notes.length} note${p.notes.length===1?"":"s"} on the table · ${when(p.at)}</span></span><span class="go">Continue ›</span></button>${delBtn(p)}</li>`).join("")}</ul>`
-  :`<p class="empty small">Nothing here yet. Press <b>New idea</b> to start one.</p>`}</section>
+ const card=(p,act,mayDel)=>`<li class="it"><button class="item" data-act="${act}" data-id="${p.id}"><span class="thumb">${thumb(p)}</span><span class="meta"><b>${esc(p.name)}</b><span class="small">${p.saved?`${esc(p.by)} · ${when(p.at)}${p.sample?" · sample":""}`:`${p.notes.length} note${p.notes.length===1?"":"s"} · ${when(p.at)}`}</span></span></button>${mayDel?delBtn(p):""}</li>`;
+ return `<main><div class="work"><section class="panel"><header><div><h2>Still growing</h2><p class="small">Ideas you have not finished yet.</p></div><button class="btn main" data-act="new">${I(IC.plus)}New idea</button></header>
+ ${mine.length?`<ul class="list">${mine.map(p=>card(p,"open",1)).join("")}</ul>`:`<p class="empty small">Nothing here yet. Press <b>New idea</b> to start one.</p>`}</section>
  <section class="panel"><header><div><h2>Saved</h2><p class="small">Finished ideas, by name and by who made them.</p></div></header>
- <ul class="list">${saved.map(p=>{const n=N(p,p.pick);return `<li class="it"><button class="item" data-act="see" data-id="${p.id}"><span class="chip k-${n.kind}"></span><span><b>${esc(p.name)}</b><span class="small">${esc(p.by)} · ${when(p.at)}${p.sample?" · sample":""}</span></span><span class="go">Open ›</span></button>${p.sample||p.by!==S.user.name?"":delBtn(p)}</li>`}).join("")}</ul></section></div></main>`},
+ <ul class="list">${saved.map(p=>card(p,"see",!p.sample&&p.by===S.user.name)).join("")}</ul></section></div></main>`},
 ()=>{const p=P(),L=lay(p),sel=p.sel,one=sel.length===1,two=sel.length===2,busy=S.busy;
  const wires=p.notes.map(n=>n.par.map(i=>{const a=L.pos[i],b=L.pos[n.id];if(!a||!b)return"";const x1=a.x+NW,y1=a.y+NH/2,x2=b.x-6,y2=b.y+NH/2,m=(x2-x1)/2;const dm=(x,y)=>`<path class="dm" d="M${x-6} ${y}l6-6 6 6-6 6z"/>`;return `<path class="w" d="M${x1+8} ${y1}C${x1+m} ${y1} ${x2-m} ${y2} ${x2-6} ${y2}"/>`+dm(x1+8,y1)+dm(x2-6,y2)}).join("")).join("");
- const notes=p.notes.map(n=>`<div class="note k-${n.kind}${sel.includes(n.id)?" on":""}" data-id="${n.id}" style="left:${L.pos[n.id].x}px;top:${L.pos[n.id].y}px"><button class="pk" data-act="pick" data-id="${n.id}" aria-pressed="${sel.includes(n.id)}"><span class="tick" aria-hidden="true">✓</span><span class="tag">${esc(n.lbl)}</span><b>${esc(n.t)}</b><p>${esc(n.x)}</p></button><button class="op" data-act="read" data-id="${n.id}" aria-label="Open the note ${esc(n.t)} in full">Open ›</button></div>`).join("");
+ const notes=p.notes.map(n=>`<div class="note k-${n.kind}${sel.includes(n.id)?" on":""}" data-id="${n.id}" style="left:${L.pos[n.id].x}px;top:${L.pos[n.id].y}px"><button class="pk" data-act="pick" data-id="${n.id}" aria-pressed="${sel.includes(n.id)}"><span class="tick" aria-hidden="true">✓</span><span class="tag">${esc(n.lbl)}</span><b>${esc(n.t)}</b><p>${esc(n.x)}</p></button><button class="op" data-act="read" data-id="${n.id}" aria-label="Open the note ${esc(n.t)} in full" title="Open in full">${I(IC.expand,18)}</button></div>`).join("");
  const st=!p.notes.length?0:!sel.length?1:p.notes.length<=3||!one?2:3;
  const guide=`<div class="guide">${S.nb?`<button class="btn" data-act="nb">Show brief</button>`:""}<ol aria-label="What to do next">${["Write your move","Pick a note","Play a spark","Draw it"].map((t,i)=>`<li class="${i===st?"cur":""}"${i===st?' aria-current="step"':""}><i>${i<st?"✓":i+1}</i>${t}</li>`).join("")}</ol></div>`;
  const first=`<div class="first"><p class="tag">Your first move</p><h2 style="margin-top:8px">What would you do with this site?</h2>
@@ -390,42 +465,47 @@ const SCR=[
  const sp=(k,ic,bg,n,s,ok)=>`<button class="spark" data-act="spark" data-k="${k}" ${ok&&!busy?"":"disabled"}><i style="background:var(--n-${bg})" aria-hidden="true">${ic}</i><span><b>${n}</b><small>${s}</small></span></button>`;
  const hint=busy?"Bot is thinking…":!p.notes.length?"Write your first move to begin.":one?`“${esc(N(p,sel[0]).t)}” is picked.`:two?"Two notes picked. Combine them, or pick just one to draw.":"Pick a note to work on.";
  return `<main><div class="studio${S.nb?" nb":""}">
- ${S.nb?"":`<aside class="col panel brief" aria-label="The brief"><div class="bh"><h2>The brief</h2><button class="btn quiet" data-act="nb">Hide</button></div>
-  <label class="row"><span>Name of this idea</span><textarea rows="1" data-f="name">${esc(p.name)}</textarea></label>
-  ${BGROUPS.map(g=>`<h3>${g[0]}</h3>${g[1].map(k=>`<label class="row"><span>${BRIEF.find(b=>b[0]===k)[1]}</span><textarea rows="1" data-b="${k}">${esc(p.brief[k])}</textarea></label>`).join("")}`).join("")}
-  <h3>The firm</h3><label class="row"><span>Your firm</span><select data-f="firm">${FIRMS.map((f,i)=>`<option value="${i}" ${i==p.firm?"selected":""}>${esc(f.n)}</option>`).join("")}</select></label></aside>`}
+ ${S.nb?"":`<aside class="col panel brief" aria-label="The brief"><div class="bh"><h2>The brief</h2><button class="ib" data-act="nb" title="Hide the brief" aria-label="Hide the brief">${I(IC.collapse)}</button></div>
+  <label class="row">${I(IC.tag,18)}<span>Name of this idea</span><textarea rows="1" data-f="name">${esc(p.name)}</textarea></label>
+  ${BGROUPS.map(g=>`<h3>${g[0]}</h3>${g[1].map(k=>`<label class="row">${I(IC[RI[k]],18)}<span>${BRIEF.find(b=>b[0]===k)[1]}</span><textarea rows="1" data-b="${k}">${esc(p.brief[k])}</textarea></label>`).join("")}`).join("")}
+  <h3>The firm</h3><label class="row">${I(IC.case,18)}<span>Your firm</span><select data-f="firm">${FIRMS.map((f,i)=>`<option value="${i}" ${i==p.firm?"selected":""}>${esc(f.n)}</option>`).join("")}</select></label></aside>`}
  <div class="mid2">${guide}
  <section class="table" aria-label="The table" id="tb"><div class="plane" style="width:${p.notes.length?Math.max(L.W,520)+"px":"100%"};height:${Math.max(L.H,420)}px">
   <svg class="wires" width="${Math.max(L.W,520)}" height="${Math.max(L.H,420)}" aria-hidden="true"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--ink)"/></marker></defs>${wires}</svg>
   ${p.notes.length?notes:LINK+first}</div></section></div>
  <aside class="col panel" aria-label="Sparks"><h2>Sparks</h2><p class="small">${p.notes.length?"Pick a note, then play a spark on it.":"These wake up once your first move is down."}</p>
   <div class="banner" role="status">${S.live===1?"Bot is live. Its answers are written for your brief.":S.live===0?(/^cap/.test(S.why)?"Today's Bot limit is used up, so these are prepared lines.":"Bot is offline right now, so these are prepared lines."):"Bot answers live when it can reach the AI."}</div>
-  ${sp("flip","⇄","flip","Flip a limit","Make a rule the feature.",one)}${sp("borrow","↗","borrow","Borrow from far away","Hawker centre, reef, port.",one)}
-  ${sp("argue","!","argue","Argue against it","Bot pushes back.",one)}${sp("combine","+","combine","Combine two","Join two picked notes.",two)}
+  ${sp("flip",I(IC.flip),"flip","Flip a limit","Make a rule the feature.",one)}${sp("borrow",I(IC.far),"borrow","Borrow from far away","Hawker centre, reef, port.",one)}
+  ${sp("argue",I(IC.argue),"argue","Argue against it","Bot pushes back.",one)}${sp("combine",I(IC.merge),"combine","Combine two","Join two picked notes.",two)}
   <div class="steer"><h3>Steer Bot</h3>
-   <label>What matters more<input type="range" min="0" max="100" step="10" data-f="focus" value="${p.focus}" aria-label="From function to looks"><span class="ends"><span>Function</span><span>Looks</span></span></label>
-   <label>How far to push<input type="range" min="0" max="100" step="10" data-f="bold" value="${p.bold}" aria-label="From safe to bold"><span class="ends"><span>Safe</span><span>Bold</span></span></label></div></aside></div>
- <div class="dock panel"><p aria-live="polite">${hint}</p><button class="btn main" data-act="draw" ${one&&!busy?"":"disabled"}>Draw this one</button></div></main>`},
+   <label>What matters more<input type="range" min="0" max="100" step="10" data-f="focus" value="${p.focus}" aria-label="From function to looks"><span class="ends"><span>${I(IC.plan,16)}Function</span><span>Looks${I(IC.eye,16)}</span></span></label>
+   <label>How far to push<input type="range" min="0" max="100" step="10" data-f="bold" value="${p.bold}" aria-label="From safe to bold"><span class="ends"><span>${I(IC.shield,16)}Safe</span><span>Bold${I(IC.bolt,16)}</span></span></label></div></aside></div>
+ <div class="dock panel"><p aria-live="polite">${hint}</p><button class="btn main" data-act="draw" ${one&&!busy?"":"disabled"}>${I(IC.pencil)}Draw this one</button></div></main>`},
 ()=>{const p=P(),n=N(p,p.pick),rk=rootKind(p,n),sc=newness(p,n),f=FIRMS[p.firm],cl=CLAIMS[rk],fx=FIXES[rk],ro=p.saved&&p.by!==S.user.name;
  const k=p.chk&&p.chk[n.id],sc2=k?Math.max(0,Math.min(100,Math.round(k.score))):sc,scene=(p.scene&&p.scene[n.id])||n.x,drawn=p.saved||(p.drawn&&p.drawn[n.id]),word=sc2>=75?"Very new":sc2>=55?"Fresh":"Familiar";
  const V=k?{why:k.why,fit:k.fit.replace(/\.$/,""),fw:k.fitWhy,rt:k.routes,f:k.facts,g:k.guesses,w:k.weak,ft:k.fixT.replace(/\.$/,""),fx:k.fixX}:{why:`Sample check. A plain AI's first answer was “${PLAIN}” This idea sits further from that.`,fit:f.fit,fw:f.why,rt:ROUTES[rk],f:cl.f,g:cl.g,w:fx.w,ft:fx.t,fx:fx.x};
  const im=p.img&&p.img[n.id],src=im&&im[p.cond],waiting=im&&im.busy&&!src;
  const pic=src?`<img class="shot" src="${esc(src)}" alt="Bot's picture of ${esc(n.t)}, ${p.cond==="day"?"by day":p.cond==="night"?"at night":"in rain"}">`:waiting?`<div class="wait" role="status"><p><i aria-hidden="true"></i><b>Bot is drawing the ${p.cond} view…</b></p><p class="small">This can take a minute. Night and rain are made from the day picture, so they come after it.</p></div>`:view(SHAPE[n.kind],p.cond);
  const cap=src?"Drawn by the image AI from this description.":waiting?"":(im&&im.day?"Bot could not make this view, so this is a sample drawing.":im&&im.err?"Bot could not draw this time, so this is a sample drawing.":"Sample drawing. The real picture is made when Bot is live.");
+ const R=2*Math.PI*30,fitIc=/^yes/i.test(V.fit)?IC.tick:/^part/i.test(V.fit)?IC.half:IC.cross;
  return `<main><div class="sketch"><figure class="pic panel"><div class="bar"><div><p class="tag">${esc(p.name)} · ${esc(n.lbl)}</p><h2 style="margin-top:8px">${esc(n.t)}</h2></div>
-  ${drawn?`<div class="seg" role="group" aria-label="Light and weather">${["day","night","rain"].map(c=>`<button data-act="cond" data-c="${c}" aria-pressed="${p.cond===c}">${c[0].toUpperCase()+c.slice(1)}</button>`).join("")}</div>`:""}</div>
-  ${drawn?`${pic}<figcaption class="small">${esc(scene)}<br>${cap}${p.saved?"":` <button class="lnk" data-act="replan">Change what Bot draws</button>`}</figcaption>`
+  ${drawn?`<div class="seg" role="group" aria-label="Light and weather">${[["day","sun","Day"],["night","moon","Night"],["rain","rain","Rain"]].map(c=>`<button data-act="cond" data-c="${c[0]}" aria-pressed="${p.cond===c[0]}">${I(IC[c[1]],18)}${c[2]}</button>`).join("")}</div>`:""}</div>
+  ${drawn?`${pic}<figcaption class="small">${esc(scene)}${cap?"<br>"+cap:""}</figcaption>`
   :`<div class="plan"><p class="tag">Before Bot draws</p><h3>What Bot will draw</h3><p class="small">Read it and correct anything that is wrong. Bot draws exactly this.</p>
    <textarea id="sc" aria-label="What Bot will draw">${esc(scene)}</textarea>
-   <p class="small"><b>Always the same:</b> a view from the street at eye level, drawn once by day, then the same view at night and in rain. No words or faces in the picture.</p></div>`}</figure>
+   <p class="small"><b>Always the same:</b> a view from the street at eye level, drawn once by day, then the same view at night and in rain. No words or faces in the picture.</p></div>`}
+  <div class="act"><p class="small">${p.saved?`Saved by ${esc(p.by)} · ${when(p.at)}`:drawn?"Happy with it? Save it to your work.":"Check what Bot will draw, then draw it."}</p>
+  ${p.saved?`<button class="btn main" data-act="back">Back to your work</button>`:drawn?`<button class="btn" data-act="replan">${I(IC.pencil)}Change</button><button class="btn main" data-act="save">${I(IC.bookmark)}Save this idea</button>`:`<button class="btn main" data-act="make">${I(IC.pencil)}Draw it</button>`}</div></figure>
  <div class="side">
-  <section class="panel"><h3>Novelty score</h3><div class="score"><b>${sc2}</b><span class="small">out of 100 · ${word}</span></div><div class="meter" role="img" aria-label="${sc2} out of 100"><i style="width:${sc2}%"></i></div>
-   <p class="small">Bot's guess, not a measurement. ${esc(V.why)}</p></section>
-  <section class="panel"><h3>Can ${esc(f.n)} build it?</h3><p><b>${esc(V.fit)}.</b> ${esc(V.fw)}</p><p class="small" style="margin-top:8px">Three ways in:</p><ol>${V.rt.slice(0,3).map(r=>`<li>${esc(r)}</li>`).join("")}</ol></section>
-  <section class="panel"><h3>Fact or guess</h3><ul class="fg">${V.f.slice(0,3).map(x=>`<li><span class="f">✓ FACT</span><span>${esc(x)}</span></li>`).join("")}${V.g.slice(0,3).map(x=>`<li><span class="g">? GUESS</span><span>${esc(x)}</span></li>`).join("")}</ul></section>
-  <section class="panel"><h3>One weak spot</h3><p class="weak">${esc(V.w)}</p>${p.fixed?`<p><b>Fix added: ${esc(V.ft)}.</b> ${esc(V.fx)}</p>`:`<p class="small"><b>${esc(V.ft)}.</b> ${esc(V.fx)}</p>${ro?"":`<button class="btn" data-act="fix" style="margin-top:16px">Use this fix</button>`}`}</section>
- </div></div>
- <div class="dock panel"><p>${p.saved?`Saved by ${esc(p.by)} · ${when(p.at)}`:drawn?"Happy with it? Save it to your work.":"Check what Bot will draw, then draw it."}</p>${p.saved?`<button class="btn main" data-act="back">Back to your work</button>`:drawn?`<button class="btn main" data-act="save">Save this idea</button>`:`<button class="btn main" data-act="make">Draw it</button>`}</div></main>`}
+  <div class="duo"><section class="panel"><h3>Novelty</h3><div class="dialrow"><div class="dial" role="img" aria-label="${sc2} out of 100"><svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="30" class="tr"/><circle cx="40" cy="40" r="30" class="vl" stroke-dasharray="${(R*sc2/100).toFixed(1)} ${R.toFixed(1)}" transform="rotate(-90 40 40)"/></svg><b>${sc2}</b></div><p><b>${word}</b><br><span class="small">out of 100</span></p></div>
+   <details class="more"><summary>Why this score</summary><p class="small">Bot's guess, not a measurement. ${esc(V.why)}</p></details></section>
+  <section class="panel"><h3>${I(IC.building,18)}Can ${esc(f.n)} build it?</h3><p class="fit"><span class="fi">${I(fitIc,16)}</span><b>${esc(V.fit)}</b></p><p class="small">${esc(V.fw)}</p>
+   <details class="more"><summary>Three ways in</summary><ol>${V.rt.slice(0,3).map(r=>`<li>${esc(r)}</li>`).join("")}</ol></details></section></div>
+  <section class="panel"><h3>What do we know for sure?</h3><p class="small">Bot marks what is true today and what still needs checking.</p>
+   <div class="know"><div class="kw known"><h4>${I(IC.tick,16)}We know this</h4><ul>${V.f.slice(0,3).map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
+   <div class="kw check"><h4><span class="q" aria-hidden="true">?</span>Check this first</h4><ul>${V.g.slice(0,3).map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div></div></section>
+  <section class="panel"><h3>${I(IC.warn,18)}One weak spot</h3><p class="weak">${esc(V.w)}</p><p class="fixrow">${I(IC.wrench,18)}<span><b>${p.fixed?"Fix added: ":""}${esc(V.ft)}.</b> ${esc(V.fx)}</span></p>${p.fixed||ro?"":`<button class="btn" data-act="fix" style="margin-top:12px">${I(IC.wrench)}Use this fix</button>`}</section>
+ </div></div></main>`}
 ];
 function render(keepScroll){const tb=document.getElementById("tb"),sx=tb&&keepScroll?[tb.scrollLeft,tb.scrollTop]:null;
  document.documentElement.dataset.look=S.look;
